@@ -229,6 +229,16 @@
       "polls": [
         {
           "pollster": "CENSUS",
+          "date": "2026-11-29",
+          "sample": 14,
+          "weight": 1,
+          "shares": {
+            "approve": 0.7143,
+            "disapprove": 0.0
+          }
+        },
+        {
+          "pollster": "CENSUS",
           "date": "2026-10-08",
           "sample": 13,
           "weight": 1,
@@ -335,6 +345,16 @@
       "polls": [
         {
           "pollster": "CENSUS",
+          "date": "2026-11-29",
+          "sample": 14,
+          "weight": 1,
+          "shares": {
+            "approve": 0.6429,
+            "disapprove": 0.0
+          }
+        },
+        {
+          "pollster": "CENSUS",
           "date": "2026-11-04",
           "sample": 24,
           "weight": 1,
@@ -430,6 +450,16 @@
       "polls": [
         {
           "pollster": "CENSUS",
+          "date": "2026-11-29",
+          "sample": 14,
+          "weight": 1,
+          "shares": {
+            "approve": 0.6429,
+            "disapprove": 0.0
+          }
+        },
+        {
+          "pollster": "CENSUS",
           "date": "2026-11-04",
           "sample": 24,
           "weight": 1,
@@ -505,6 +535,16 @@
       "polls": [
         {
           "pollster": "CENSUS",
+          "date": "2026-11-29",
+          "sample": 14,
+          "weight": 1,
+          "shares": {
+            "approve": 0.5,
+            "disapprove": 0.2143
+          }
+        },
+        {
+          "pollster": "CENSUS",
           "date": "2026-11-04",
           "sample": 24,
           "weight": 1,
@@ -558,6 +598,16 @@
     "wip": {
       "name": "wiptes167",
       "polls": [
+        {
+          "pollster": "CENSUS",
+          "date": "2026-11-29",
+          "sample": 14,
+          "weight": 1,
+          "shares": {
+            "approve": 0.5,
+            "disapprove": 0.0
+          }
+        },
         {
           "pollster": "CENSUS",
           "date": "2026-11-04",
@@ -717,6 +767,16 @@
         }
       ],
       "polls": [
+        {
+          "pollster": "CENSUS",
+          "date": "2026-11-29",
+          "sample": 14,
+          "weight": 1,
+          "shares": {
+            "approve": 0.5,
+            "disapprove": 0.0714
+          }
+        },
         {
           "pollster": "CENSUS",
           "date": "2026-11-04",
@@ -886,6 +946,16 @@
       "polls": [
         {
           "pollster": "CENSUS",
+          "date": "2026-11-29",
+          "sample": 14,
+          "weight": 1,
+          "shares": {
+            "approve": 0.6429,
+            "disapprove": 0.0
+          }
+        },
+        {
+          "pollster": "CENSUS",
           "date": "2026-11-04",
           "sample": 24,
           "weight": 1,
@@ -899,6 +969,16 @@
     "nzb": {
       "name": "Nazibol1234",
       "polls": [
+        {
+          "pollster": "CENSUS",
+          "date": "2026-11-29",
+          "sample": 14,
+          "weight": 1,
+          "shares": {
+            "approve": 0.5714,
+            "disapprove": 0.1429
+          }
+        },
         {
           "pollster": "CENSUS",
           "date": "2026-11-04",
@@ -1051,6 +1131,16 @@
       "polls": [
         {
           "pollster": "CENSUS",
+          "date": "2026-11-29",
+          "sample": 14,
+          "weight": 1,
+          "shares": {
+            "approve": 0.5714,
+            "disapprove": 0.0714
+          }
+        },
+        {
+          "pollster": "CENSUS",
           "date": "2026-11-04",
           "sample": 24,
           "weight": 1,
@@ -1068,6 +1158,16 @@
       "yesLabel": "Right Track",
       "noLabel": "Wrong Track",
       "polls": [
+        {
+          "pollster": "CENSUS",
+          "date": "2026-11-29",
+          "sample": 14,
+          "weight": 1,
+          "shares": {
+            "approve": 0.5714,
+            "disapprove": 0.1429
+          }
+        },
         {
           "pollster": "CENSUS",
           "date": "2026-11-04",
@@ -1211,10 +1311,20 @@
       ]
     },
     "democracy": {
-      "name": "Is democracy beneficial to r/thespinroom?",
+      "name": "Are democracy/sub elections beneficial to TSR?",
       "yesLabel": "Yes",
       "noLabel": "No",
       "polls": [
+        {
+          "pollster": "CENSUS",
+          "date": "2026-11-29",
+          "sample": 14,
+          "weight": 1,
+          "shares": {
+            "approve": 0.7143,
+            "disapprove": 0.2143
+          }
+        },
         {
           "pollster": "CENSUS",
           "date": "2026-11-04",

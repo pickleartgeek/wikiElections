@@ -31,18 +31,63 @@
       "note": "Early poll: not all candidates included."
     },
     {
-      "id": "rf65-dec-1",
+      "id": "bt-1xmbqp3",
       "pollster": "Representative-Fee65",
-      "date": "2026-12-05",
-      "sample": 10,
+      "date": "2026-11-02",
+      "sample": 9,
       "weight": 1,
       "shares": {
-        "tmf": 0.4,
-        "filipino": 0.3,
-        "dvwb": 0.1
+        "filipino": 0.4444,
+        "tmf": 0.4444,
+        "dvwb": 0.1111
       },
-      "others": 0.2,
-      "note": "First-round shares; MaxFlares (20%) is not in the field. RCV final: Filipinowonderer2442 won. Hand-entered; replaced by the BallotTSR sync (with groups) when it appears."
+      "source": "ballottsr",
+      "sourceId": "poll_t3_1xmbqp3_1793658836326",
+      "status": "open",
+      "method": "rcv",
+      "permalink": "https://reddit.com/r/thespinroom/comments/t3_1xmbqp3",
+      "groups": {
+        "2": {
+          "sample": 1,
+          "shares": {
+            "filipino": 0,
+            "tmf": 1,
+            "dvwb": 0
+          }
+        },
+        "5": {
+          "sample": 3,
+          "shares": {
+            "filipino": 0.3333,
+            "tmf": 0.3333,
+            "dvwb": 0.3333
+          }
+        },
+        "6": {
+          "sample": 2,
+          "shares": {
+            "filipino": 0.5,
+            "tmf": 0.5,
+            "dvwb": 0
+          }
+        },
+        "7": {
+          "sample": 1,
+          "shares": {
+            "filipino": 1,
+            "tmf": 0,
+            "dvwb": 0
+          }
+        },
+        "9": {
+          "sample": 2,
+          "shares": {
+            "filipino": 0.5,
+            "tmf": 0.5,
+            "dvwb": 0
+          }
+        }
+      }
     }
   ]
 }

@@ -2,6 +2,19 @@
   "polls": [
     {
       "pollster": "CENSUS",
+      "date": "2026-11-29",
+      "sample": 14,
+      "weight": 1,
+      "shares": {
+        "ua": 0.0714,
+        "tsp": 0.5,
+        "udc": 0.2143,
+        "ndtsr": 0.0714,
+        "pps": 0.1429
+      }
+    },
+    {
+      "pollster": "CENSUS",
       "date": "2026-11-04",
       "sample": 24,
       "weight": 1,

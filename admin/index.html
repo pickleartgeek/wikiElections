@@ -57,10 +57,10 @@
 </head>
 <body>
 
-<div id="gateView" class="gate">
-  <h2 style="font-family:var(--font-display);">Admin Access</h2>
+<div id="gateView" class="gate" role="main">
+  <h1 style="font-family:var(--font-display);font-size:1.5em;">Admin Access</h1>
   <p class="small-muted">Input passphrase:</p>
-  <input type="password" id="gatePass" placeholder="Passphrase">
+  <input type="password" id="gatePass" placeholder="Passphrase" aria-label="Passphrase">
   <button class="btn" onclick="tryEnter()">Enter Admin</button>
 </div>
 
@@ -145,6 +145,11 @@
         <div class="field-row"><label>Precincts total</label><input id="fldTotal" type="number"></div>
       </div>
       <button class="btn" onclick="saveRoundStats()">Save round stats</button>
+
+      <div class="field-row" style="margin-top:18px"><label>Election description <span style="font-weight:400;opacity:.7">(a sentence or two; shown on TSR Elects and the Magic Wall)</span></label>
+        <textarea id="fldDesc" rows="2" maxlength="300" placeholder="e.g. Regular election for the Class 2 seats. Ranked-choice, one race."></textarea></div>
+      <button class="btn" onclick="saveElectionDesc()">Save description</button>
+      <div style="font-size:12px;opacity:.7;margin-top:4px">Saved in this browser for preview. To publish it, add <code>"description": "…"</code> to the election in <code>data/tsrelects-results.json</code>.</div>
 
       <h3 style="margin-top:22px;">Call this race</h3>
       <div class="field-grid">
@@ -599,6 +604,7 @@ function loadRaceEditors() {
   const roundData = TSR_getRoundData(currentElection, currentRoundKey);
   const raceData = TSR_getRaces(roundData)[currentRaceName] || {};
 
+  document.getElementById('fldDesc').value = currentElection.description || '';
   document.getElementById('fldTurnout').value = roundData?.turnout ?? currentElection.turnout ?? '';
   document.getElementById('fldReporting').value = roundData?.precincts_reporting ?? currentElection.precincts_reporting ?? '';
   document.getElementById('fldTotal').value = roundData?.precincts_total ?? currentElection.precincts_total ?? '';
@@ -722,6 +728,11 @@ async function cgCopy() {
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
     flashStatus('Image copied.');
   } catch (e) { flashStatus('Copy not allowed here — use Download PNG.'); }
+}
+
+function saveElectionDesc() {
+  OVR_setTsrMeta(currentElection.id, { description: document.getElementById('fldDesc').value.trim() });
+  flashStatus('Description saved locally.');
 }
 
 function saveRoundStats() {

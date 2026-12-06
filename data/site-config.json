@@ -1,20 +1,19 @@
 {
   "_comment": "Controls the wikiElections homepage. 'mode': 'active' shows the flashing red breaking-news banner, the LIVE results box, and an RCP-style poll-aggregate donut for activePollsId. 'mode': 'off-cycle' hides the banner and instead shows a scrollable carousel of RCP-style donuts (moderator approval if data/approval-polls.json has entries, otherwise recent-race snapshots). Admins can flip this from /admin/. 'activeElections' lists every race running at once ({pollsId}); the singular activePollsId is kept as a fallback and mirrors the first entry.",
-  "mode": "off-cycle",
+  "mode": "active",
   "activeElectionId": [
-    "Class 1 October 2026 Election",
-    "Class 2 October 2026 Special Election"
+    "December 2026 Class 2 Mod Election"
   ],
-  "activePollsId": "class1-2026-10",
+  "activePollsId": "class2-2026-12",
   "banner": {
-    "eyebrow": "BREAKING",
-    "headline": "One-Community-3753 projected to defeat Disguised_VW_Beetle, becoming second ever Class 1 moderator",
-    "subtext": "See who's going to become the next Class 1 and 2 moderator.",
+    "eyebrow": "ELECTION SEASON",
+    "headline": "The December 2026 Class 2 Mod Election is underway",
+    "subtext": "Follow the polling average and see who's running.",
     "link": "elects"
   },
   "liveBox": {
-    "label": "LIVE: Class 1&2 October 2026 Elections",
-    "text": "See all the details of the latest result release.",
+    "label": "CAMPAIGN: December 2026 Class 2 Mod Election",
+    "text": "Polling average and candidate tracker.",
     "link": "elects"
   },
   "offCycle": {
@@ -23,10 +22,7 @@
   },
   "activeElections": [
     {
-      "pollsId": "class1-2026-10"
-    },
-    {
-      "pollsId": "class2-2026-10"
+      "pollsId": "class2-2026-12"
     }
   ]
 }

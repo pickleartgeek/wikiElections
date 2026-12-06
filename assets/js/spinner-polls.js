@@ -44,12 +44,12 @@ function SpinnerPolls_renderCard(poll, candidateIds, registry) {
 
   return `
     <div class="sp-card">
-      <button class="sp-card-header" onclick="SpinnerPolls_toggle('${id}')">
+      <button class="sp-card-header" aria-expanded="false" aria-controls="${id}-sheet" onclick="SpinnerPolls_toggle('${id}')">
         <div class="sp-card-meta">
-          <div class="sp-card-pollster"><a href="pollster?p=Spinner%20Insights" onclick="event.stopPropagation()">${poll.pollster}</a></div>
+          <div class="sp-card-pollster">${poll.pollster}</div>
           <div class="sp-card-sub">${poll.date} · n=${poll.sample}${poll.weight !== 1 ? ` · weight ${poll.weight}` : ''}</div>
         </div>
-        <span class="sp-arrow" id="${id}-arrow">▸</span>
+        <span class="sp-arrow" id="${id}-arrow" aria-hidden="true">▸</span>
       </button>
       <div class="sp-bars">${barsHtml}</div>
       <div class="sp-sheet" id="${id}-sheet" style="display:none;">
@@ -67,6 +67,7 @@ function SpinnerPolls_toggle(id) {
   const open = sheet.style.display !== 'none';
   sheet.style.display = open ? 'none' : 'block';
   arrow.textContent = open ? '▸' : '▾';
+  arrow.parentElement.setAttribute('aria-expanded', String(!open));
 }
 
 if (typeof window !== 'undefined') {

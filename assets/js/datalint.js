@@ -10,6 +10,17 @@ async function DL_run(getJson, articles) {
   const dup = (a, w) => { const s = new Set(); a.forEach(x => { if (s.has(x)) err(`${w}: duplicate id "${x}"`); s.add(x); }); };
   idx.forEach(e => { if (!PAT.test(e.id)) err(`polls-index: "${e.id}" is not class<N>-<YYYY>-<MM>`); });
   res.forEach(e => { if (!PAT.test(e.id)) err(`results: "${e.id}" is not class<N>-<YYYY>-<MM>`); });
+  res.forEach(e => {
+    if (e.description != null && typeof e.description !== 'string') err(`results ${e.id}: description must be text`);
+    else if (e.description && e.description.length > 300) warn(`results ${e.id}: description is ${e.description.length} characters; keep it to a sentence or two`);
+    if (e.preview_hours != null && !(Number(e.preview_hours) >= 0)) err(`results ${e.id}: preview_hours must be a number of hours (0 or more)`);
+    if (e.grace_hours != null && !(Number(e.grace_hours) >= 0)) err(`results ${e.id}: grace_hours must be a number of hours (0 or more)`);
+    if (e.linger_minutes != null && !(Number(e.linger_minutes) >= 0)) err(`results ${e.id}: linger_minutes must be a number of minutes (0 or more)`);
+    const o = Date.parse(e.opens), c = Date.parse(e.closes);
+    if ((e.opens && !isFinite(o)) || (e.closes && !isFinite(c))) err(`results ${e.id}: opens/closes must be ISO 8601 with an offset, e.g. 2026-11-03T18:00:00-05:00`);
+    else if (!!e.opens !== !!e.closes) warn(`results ${e.id}: opens and closes both need to be set (one alone is ignored)`);
+    else if (e.opens && c <= o) err(`results ${e.id}: closes is not after opens`);
+  });
   dup(idx.map(e => e.id), 'polls-index'); dup(res.map(e => e.id), 'results'); dup(plain.map(e => e.id), 'plain-results');
 
   // each polled election: file exists, ids match, candidates known, poll shares sane

@@ -170,7 +170,8 @@ function parsePolls(raw, report, stats) {
       if (r.ignored) return;
       if (r.id && r.inField) { shares[r.id] = r4(votes[o.id] / n); ok++; } else unmapped.push(o.name + (r.id ? ` (=${r.id}, not in this field)` : ''));
     });
-    if (ok < 2 || ok / considered.length < 0.8) return skip(`options don't match ${el.data.id} field: ${unmapped.join(', ')}`);
+    const mappedShare = Object.values(shares).reduce((a, b) => a + b, 0);   // a poll that still includes one non-running candidate is fine if the running ones hold most of the first-round vote
+    if (ok < 2 || (ok / considered.length < 0.8 && mappedShare < 0.75)) return skip(`options don't match ${el.data.id} field: ${unmapped.join(', ')}`);
     if (unmapped.length) report.unmapped.push(`${p.id} -> ${el.data.id}: ${unmapped.join(', ')}`);
     const entry = { id: 'bt-' + p.id.replace(/^poll_t3_/, '').replace(/_\d+$/, ''), pollster: pollster(p), date: rec.date, sample: n, weight: 1.0, shares, source: 'ballottsr', sourceId: p.id, status: p.status, method: p.method, permalink: p.permalink };
     if (cfg.includeGroups && p.tally.groupPct) {

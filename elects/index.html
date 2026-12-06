@@ -88,12 +88,17 @@
   .nd-bar s { position: absolute; top: -3px; bottom: -3px; width: 2px; background: currentColor; } .nd-out .nd-nm, .nd-out .nd-tx { opacity: .55; }
 .gm-vs { display: flex; justify-content: space-between; gap: 6px; margin-top: 5px; font-size: 10.5px; line-height: 1.3; opacity: .85; } .gm-vs span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .gm-vs em { font-style: normal; opacity: .65; } .gm-vs b { font-weight: 800; white-space: nowrap; }
   .gm-vs.up b { color: #1f9d63; } .gm-vs.dn b { color: #d63a3a; }
-  .rc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 10px; } .rc-head h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: .02em; } .rc-head small { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-  .rc-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin-bottom: 12px; } .rc-tile { flex: 1 1 110px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; } .rc-tile span { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } .rc-tile b { font-family: var(--font-mono); font-size: 24px; font-weight: 800; } .rc-tile small { color: var(--muted); font-size: 11px; }
-  .rc-spark-wrap { flex: 2 1 260px; display: flex; flex-direction: column; justify-content: center; gap: 2px; } .rc-spark { width: 100%; max-width: 360px; height: auto; } .rc-spark-wrap small { color: var(--muted); font-size: 11px; }
-  .rc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 22px; } .rc-cols h4 { margin: 8px 0 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); } .rc-cols p, .rc-cols li { font-size: 13.5px; line-height: 1.45; margin: 0 0 4px; } .rc-cols ul { margin: 0; padding-left: 18px; } .rc-cols small { color: var(--muted); }
+  .rc-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px 16px; margin-bottom: 14px; } .rc-head h3 { margin: 0 0 2px; font-size: 16px; font-weight: 800; } .rc-head small { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; } .rc-head .fl-share { margin: 0; }
+  .rc-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 16px; } .rc-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; } .rc-big b { font-family: var(--font-mono); font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -.02em; } .rc-big span { font-size: 13px; color: var(--muted); max-width: 34ch; line-height: 1.3; } .rc-low { font-size: 12px; color: var(--muted); } .rc-low b { color: var(--ink); }
+  .rc-chart { position: relative; margin: 8px 0 4px; } .rc-chart svg { display: block; width: 100%; height: 64px; } .rc-ms { position: relative; height: 34px; } .rc-ms span { position: absolute; top: 4px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; line-height: 1.15; } .rc-ms small { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); } .rc-ms b { font-family: var(--font-mono); font-size: 14px; font-weight: 700; }
+  .rc-note, .rc-ch { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; } .rc-ch { padding-left: 18px; } .rc-ch b { color: var(--ink); }
+  .recap-panel h4 { margin: 18px 0 8px; font-family: var(--font-body, inherit); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } .recap-panel h4 small { font-weight: 500; letter-spacing: 0; text-transform: none; margin-left: 6px; }
+  .rc-track { position: relative; height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--line) 70%, transparent); } .rc-track i { position: absolute; top: 50%; } .rc-track .band { height: 10px; border-radius: 99px; transform: translateY(-50%); opacity: .28; } .rc-track .fc { width: 2px; height: 18px; background: var(--ink); transform: translate(-50%, -50%); } .rc-track .ac { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--surface, #fff); transform: translate(-50%, -50%); box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  .rc-fvt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; margin-top: 8px; font-size: 13px; } .rc-fvt b { font-family: var(--font-mono); } .rc-fvt .k1::before, .rc-fvt .k2::before { content: ""; display: inline-block; vertical-align: -2px; margin-right: 6px; } .rc-fvt .k1::before { width: 2px; height: 12px; background: var(--ink); } .rc-fvt .k2::before { width: 10px; height: 10px; border-radius: 50%; background: var(--c); } .rc-fvt small, .rc-g small { color: var(--muted); font-size: 11.5px; }
+  .rc-g { display: grid; grid-template-columns: 64px minmax(60px, 1fr) 38px; gap: 2px 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; } .rc-g:first-of-type { border-top: 0; } .rc-g .gn { font-weight: 700; } .rc-g .gd { text-align: right; font-family: var(--font-mono); } .rc-g small { grid-column: 2 / 4; margin-top: -2px; }
+  .rc-g .gb { position: relative; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--line) 60%, transparent); } .rc-g .gb::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); opacity: .6; } .rc-g .gb i { position: absolute; top: 0; bottom: 0; border-radius: 99px; } .rc-g .gb i.up { background: #1f9d63; } .rc-g .gb i.dn { background: #d63a3a; } .rc-g .gb i.eq { background: var(--muted); }
   .rc-up { color: #1f9d63; font-weight: 800; } .rc-dn { color: #d63a3a; font-weight: 800; } .rc-eq { color: var(--muted); font-weight: 800; }
-  .fl-share { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; } .fl-share button { font: inherit; font-size: 12.5px; font-weight: 700; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; } .fl-share button:hover { border-color: var(--ink); } .fl-share-msg { font-size: 12px; color: var(--muted); }
+  .fl-share { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-top: 10px; } .fl-share button { font: inherit; font-size: 12px; font-weight: 600; padding: 2px 0; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; } .fl-share button:hover, .fl-share button:focus-visible { color: var(--ink); border-bottom-color: currentColor; } .fl-share-msg { font-size: 12px; color: var(--muted); }
   .odds-note { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
   .nbc-chart { margin: 18px 0 8px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
 
@@ -169,6 +174,7 @@
   .em-check { font-weight: 900; }
   .elects-masthead h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.05; letter-spacing: -.01em; color: #fff; text-align: left; }
   .elects-masthead #callBadgeSlot { text-align: left; }
+  .em-desc { margin: -4px 0 12px; max-width: 62ch; color: rgba(255,255,255,.86); font-size: 16px; line-height: 1.45; } .em-desc.auto { font-size: 13px; letter-spacing: .02em; color: rgba(255,255,255,.7); } .em-desc:empty { display: none; }
   .elects-masthead .call-badge.uncalled { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.5); }
   @media (max-width: 760px) {
     .em-inner { flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 20px; padding-bottom: 22px; }
@@ -316,6 +322,7 @@
     <div class="em-info">
       <div class="em-kicker"><span class="em-dot"></span><span id="emKickerText">Live Results</span><span class="em-check">✓</span></div>
       <h1 id="raceTitle">Loading…</h1>
+      <p class="em-desc" id="raceDesc"></p>
       <div id="callBadgeSlot"></div>
     </div>
   </div>
@@ -328,7 +335,7 @@
   <div class="picker-row">
     <div class="field-row">
       <label>Election</label>
-      <select id="electionSelect"></select>
+      <select id="electionSelect" aria-label="Election"></select>
     </div>
     <div class="field-row" id="roundFieldWrap" style="display:none">
       <label>Round</label>
@@ -336,7 +343,7 @@
     </div>
     <div class="field-row" id="wallWrap">
       <label>Magic Wall</label>
-      <a class="replay-link" id="wallLink" href="wall">▦ Open the Wall</a>
+      <a class="replay-link" id="wallLink" href="wall"><img src="../assets/img/wall-icon.svg" alt="" width="18" height="18" style="vertical-align:-4px;margin-right:6px;border-radius:4px"> Open the Wall</a>
     </div>
     <div class="field-row" id="replayWrap" hidden>
       <label>Count replay</label>
@@ -443,7 +450,7 @@ async function load() {
 
   const cfg = (typeof OVR_getSiteConfig === 'function') ? OVR_getSiteConfig(siteCfg) : siteCfg;
   // live = listed in site-config, or still open on BallotTSR (voting hasn't closed)
-  liveIds = [...new Set([...SITE_electsIds(cfg).filter(id => allElections.some(e => e.id === id)), ...allElections.filter(e => e.live || TSR_isOpen(e)).map(e => e.id)])];
+  liveIds = [...new Set([...SITE_electsIds(cfg).filter(id => allElections.some(e => e.id === id)), ...allElections.filter(e => e.live || TSR_isOpen(e) || TSR_isPreview(e)).map(e => e.id)])];
   // Election night: the Magic Wall takes over from this page until the election is over. ?classic=1 keeps the standard view.
   if (liveIds.length && !params.has('classic')) { const want = params.get('election'); if (!want || liveIds.includes(want)) { location.replace('wall?election=' + encodeURIComponent(want || liveIds[0])); return; } }
   const isLive = e => liveIds.includes(e.id);
@@ -561,6 +568,7 @@ function render() {
   const { reportingPct, estTotal } = TSR_estimateVotes(roundData, currentElection, votesIn);
 
   document.getElementById('raceTitle').textContent = currentElection.title;
+  { const d = TSR_describe(currentElection), el = document.getElementById('raceDesc'); el.textContent = d.text; el.classList.toggle('auto', !d.hand); }
 
   document.querySelectorAll('.race-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.race === currentRaceName));
 

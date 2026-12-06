@@ -60,6 +60,45 @@ async function chForecast(cfg, registry, pidx) {
     body: `<div class="fcl">${rows}</div>`, note: `<span>${f.polls.length} polls · ${pols.size} pollsters · latest ${esc(dates[dates.length - 1])}</span><a href="guide">How is this calculated?</a>` , ids };
 }
 
+/** Campaign poll tracker: the polling average over time as a big line window (top candidates, end dots, lead pill). */
+async function chTrend(cfg, registry, pidx) {
+  const act = cfg.mode === 'active' && SITE_activeList(cfg).length, id = new URLSearchParams(location.search).get('el') || (act ? SITE_activeList(cfg)[0].pollsId : pidx.elections[0].id);
+  const f = await J(`data/elections/${id}.json`); if (!f.polls || !f.polls.length) return null;
+  const today = todayUTCString(), done = f.electionDate && f.electionDate < today, asOf = done ? f.electionDate : today;
+  const ids = BaseCalc_currentCandidates(f.polls, f.candidateIds), pts = BaseCalc_weightedTimeline(f.polls, ids, asOf, { anticipatedTurnout: f.anticipatedTurnout });
+  if (!pts.length) return null;
+  if (pts.length === 1) pts.unshift({ ...pts[0], date: new Date(new Date(pts[0].date).getTime() - 864e5).toISOString().slice(0, 10) });   // one poll so far: draw it as a flat line
+  const last = pts[pts.length - 1].averages, srt = ids.slice().sort((a, b) => (last[b] || 0) - (last[a] || 0)), tot = srt.reduce((a, k) => a + (last[k] || 0), 0) || 1, top = srt.filter((k, i) => i < 2 || (i < 4 && (last[k] || 0) / tot >= .06));
+  const share = (p, k) => { const t = top.reduce((a, q) => a + (p.averages[q] || 0), 0) || 1; return (p.averages[k] || 0) / t * 100; };
+  const V = new URLSearchParams(location.search).get('photo') || 'a';
+  const W = 760, H = 400, L = 30, R = V === 'a' || V === 'c' ? (top.length > 2 ? 300 : 240) : 46, T = 56, B = 34, pw = W - L - R, ph = H - T - B;
+  const t0 = new Date(pts[0].date).getTime(), t1 = new Date(pts[pts.length - 1].date).getTime(), span = Math.max(t1 - t0, 1);
+  const vals = pts.flatMap(p => top.map(k => share(p, k))), lo = Math.max(0, Math.floor(Math.min(...vals) / 10) * 10 - 10), hi = Math.min(100, Math.ceil(Math.max(...vals) / 10) * 10 + 10);
+  const X = p => L + (new Date(p.date).getTime() - t0) / span * pw, Y = v => T + (1 - (v - lo) / (hi - lo)) * ph;
+  const col = k => { let c = TSR_candidateColor(registry, k); if (!/^#[0-9a-f]{6}$/i.test(c)) return '#8f95a3'; const rgb = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), lum = (.299 * rgb[0] + .587 * rgb[1] + .114 * rgb[2]) / 255, m = lum < .5 ? (.5 - lum) * 1.1 : 0; return '#' + rgb.map(v => Math.round(v + (255 - v) * m).toString(16).padStart(2, '0')).join(''); };
+  const grid = []; for (let v = lo; v <= hi; v += 10) grid.push(`<line x1="${L}" x2="${L + pw}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="tr-grid"/><text x="${L - 6}" y="${(Y(v) + 4).toFixed(1)}" class="tr-ax" text-anchor="end">${v}</text>`);
+  const ends = top.map(k => ({ k, v: share(pts[pts.length - 1], k) })), ex = X(pts[pts.length - 1]);
+  const gap = 64; { const o = ends.slice().sort((p, q) => Y(p.v) - Y(q.v)); o.forEach((e, i) => { e.ly = Y(e.v); if (i && e.ly - o[i - 1].ly < gap) e.ly = o[i - 1].ly + gap; }); const sh = o.reduce((a, e) => a + (e.ly - Y(e.v)), 0) / o.length; if (o.some(e => Math.abs(e.ly - Y(e.v)) > 1)) o.forEach(e => e.ly -= sh); }
+  const lines = top.map((k, i) => { const c = col(k), d = pts.map((p, j) => `${j ? 'L' : 'M'}${X(p).toFixed(1)} ${Y(share(p, k)).toFixed(1)}`).join('');
+    return `<defs><linearGradient id="trg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${ex.toFixed(1)} ${T + ph}L${L} ${T + ph}Z" fill="url(#trg${i})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`; }).join('');
+  const dots = ends.map((e, i) => { const c = col(e.k), y = Y(e.v), ly = e.ly == null ? y : e.ly, ph = V === 'a' ? photoOf(registry, e.k) : '', multi = ends.length > 2, r = multi ? 26 : 30, lab = V === 'a' || V === 'c', ax = multi ? ex + 44 : ex, ay = multi ? ly : y, dx = V === 'a' ? (multi ? 86 : 48) : 20;
+    const avatar = ph ? `<defs><clipPath id="trc${i}"><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${r}"/></clipPath></defs><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${r + 4}" fill="#0d0f14" stroke="${c}" stroke-width="4"/><image href="${esc(ph)}" x="${(ax - r).toFixed(1)}" y="${(ay - r).toFixed(1)}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMin slice" clip-path="url(#trc${i})"/>` : '';
+    const dot = !ph || multi ? `<circle cx="${ex.toFixed(1)}" cy="${y.toFixed(1)}" r="${multi ? 7 : 9}" fill="${c}" stroke="#0d0f14" stroke-width="2"/>` : '', lead = multi && ph ? `<path d="M${ex.toFixed(1)} ${y.toFixed(1)}L${(ax - r - 4).toFixed(1)} ${ay.toFixed(1)}" stroke="${c}" stroke-width="2" fill="none" opacity=".7"/>` : '';
+    return `${lead}${dot}${avatar}${lab ? `<text x="${(ex + dx).toFixed(1)}" y="${(ly + 12).toFixed(1)}" class="tr-pct" fill="${c}">${e.v.toFixed(1)}%</text><text x="${(ex + dx).toFixed(1)}" y="${(ly - 20).toFixed(1)}" class="tr-nm">${esc(TSR_candidateName(registry, e.k))}</text>` : ''}`; }).join('');
+  const lead = ends[0].v - (ends[1] ? ends[1].v : 0), ld = ends[0], dl = pts.length < 3 ? [pts[0].date, '', pts[pts.length - 1].date] : [pts[0].date, pts[Math.floor(pts.length / 2)].date, pts[pts.length - 1].date];
+  const xl = dl.map((d, i) => `<text x="${(i === 0 ? L : i === 1 ? L + pw / 2 : L + pw).toFixed(1)}" y="${H - 8}" class="tr-ax" text-anchor="${i === 0 ? 'start' : i === 1 ? 'middle' : 'end'}">${esc(d)}</text>`).join('');
+  const pn = TSR_candidateName(registry, ld.k), gt = '+' + lead.toFixed(1), nw = pn.length * 10.4 + 26, gw = gt.length * 11 + 22, pwid = nw + gw + 8;
+  const pill = `<g class="tr-pill" transform="translate(${Math.min(ex - pwid / 2, W - pwid).toFixed(1)} 2)"><rect width="${pwid.toFixed(1)}" height="38" rx="19" fill="#fde29a"/><text x="14" y="25" class="tr-pn">${esc(pn)}</text><rect x="${(nw + 4).toFixed(1)}" y="5" width="${gw.toFixed(1)}" height="28" rx="14" fill="${col(ld.k)}"/><text x="${(nw + 4 + gw / 2).toFixed(1)}" y="25" class="tr-pg" text-anchor="middle">${gt}</text></g>`;
+  const note = TSR_candidateName(registry, top[0]);
+  return { id: 'trend', title: 'Poll Tracker', sub: 'Average over time', kick: `Decision Desk TSR · ${done ? 'Final' : act ? 'Live' : 'Polling'} average`, head: f.title, cta: { href: `ddtsr?election=${id}#probcalc`, label: 'View polls' },
+    body: (() => { const svgH = `<div class="trk"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Polling average over time for ${esc(f.title)}: ${esc(note)} ${ends[0].v.toFixed(1)}%">${grid.join('')}${lines}<line x1="${ex.toFixed(1)}" x2="${ex.toFixed(1)}" y1="${T - 6}" y2="${T + ph}" class="tr-now"/>${dots}${pill}${xl}</svg></div>`, pSrc = k => esc(photoOf(registry, k) || ''), cc = e => col(e.k);
+      if (V === 'b') return `<div class="vb">${svgH}<div class="vb-cards">${ends.map(e => `<div class="vb-card" style="--c:${cc(e)}"><img src="${pSrc(e.k)}" alt=""><div class="vb-cap"><span>${esc(TSR_candidateName(registry, e.k))}</span><b>${e.v.toFixed(1)}%</b></div></div>`).join('')}</div></div>`;
+      if (V === 'c') return `<div class="vc">${ends.map((e, i) => `<img class="vc-img ${i ? 'r' : 'l'}" style="--c:${cc(e)}" src="${pSrc(e.k)}" alt="">`).join('')}${svgH}</div>`;
+      if (V === 'd') return `<div class="vd">${ends.map((e, i) => `<div class="vd-s ${ends.length > 2 ? 'n' + ends.length : i ? 'r' : ''}" style="--c:${cc(e)}"><img src="${pSrc(e.k)}" alt=""><div><span>${esc(TSR_candidateName(registry, e.k))}</span><b>${e.v.toFixed(1)}%</b></div></div>`).join('')}</div>${svgH}`;
+      return svgH; })(),
+    note: `<span>${f.polls.length} ${f.polls.length === 1 ? 'poll' : 'polls'} · share of the ${top.length === 2 ? 'two-way' : 'top-' + top.length} average · latest ${esc(f.polls.map(p => p.date).sort().pop())}</span><a href="guide">How is this calculated?</a>` };
+}
+
 async function chMap(registry, elections, geo, pick) {
   let e, race;   // pick = { e, race, short }: the map for one specific live race (election night); otherwise the latest election with results
   if (pick) { e = pick.e; race = pick.race; } else {
@@ -267,6 +306,17 @@ function startNightRefresh(ctx, seconds) {
   }, seconds * 1000);
 }
 
+/** A one-line signpost to the Magic Wall while an election is open (or opens within the preview window). */
+function liveBar(elections, cfg) {
+  const ids = new Set(SITE_electsIds(cfg)), now = new Date();
+  const list = elections.filter(e => ids.has(e.id) || e.live || TSR_isOpen(e, now) || TSR_isPreview(e, now));
+  const old = document.getElementById('liveBar'); if (old) old.remove();
+  if (!list.length) return;
+  const e = list[0], pre = TSR_isPreview(e, now) && !TSR_isOpen(e, now) && !e.live;
+  const a = document.createElement('a'); a.id = 'liveBar'; a.className = 'live-bar' + (pre ? ' pre' : ''); a.href = 'elects/wall?election=' + encodeURIComponent(e.id);
+  a.innerHTML = `<img class="lb-ico" src="assets/img/wall-icon.svg" alt="" width="30" height="30"><b><span class="lb-dot" aria-hidden="true"></span>${pre ? 'Up next' : 'Live now'}</b><span class="lb-t">${(e.title || e.id).replace(/</g, '&lt;')}${list.length > 1 ? ` + ${list.length - 1} more` : ''}</span><span class="lb-go">Open the Magic Wall →</span>`;
+  const main = document.getElementById('main'); main.insertBefore(a, main.firstChild);
+}
 async function renderStage() {
   const [cfgBase, registry, pidx, tl, arts, hand, geo, bt] = await Promise.all([J('data/site-config.json'), J('data/registries.json'), J('data/polls-index.json'), J('data/timelines/index.json').catch(() => ({ timelines: [] })), J('data/articles.json').catch(() => ({ articles: [] })), J('data/tsrelects-results.json'), J('data/groups.geojson'), J('data/ballottsr/results.json').catch(() => ({ elections: [] }))]);
   const cfg = OVR_getSiteConfig(cfgBase), live = cfg.mode === 'active' && SITE_activeList(cfg).length, qs = new URLSearchParams(location.search);
@@ -275,6 +325,7 @@ async function renderStage() {
   NIGHT = EN_build({ elections, registry, cfg, demo });
   try { CA_init({ calls: NIGHT.calls, base: './', demo }); } catch (e) { console.warn('call alert failed', e); }   // first visit after a call goes up: the call graphic
   const night = NIGHT.night.length > 0, pm = {};
+  try { liveBar(elections, cfg); } catch (e) { console.warn('live bar failed', e); }
   let chs;
   if (night) {
     // results and calls take the polling windows' place while an election is on (or just finished)
@@ -282,9 +333,12 @@ async function renderStage() {
     chs = [...await nightPanels({ N: NIGHT, registry, geo, elections, pm }), await ok(chReplay(tl))].filter(Boolean);
     EN_wireItems(NIGHT.night, registry, pm).concat(ODDS_WIRE).forEach(w => wireAdd(w.tag, w.text, w.href, w));
   } else {
-    const got = await Promise.all([ok(chReplay(tl)), ok(chForecast(cfg, registry, pidx)), ok(chMap(registry, elections, geo)), ok(chRatings()), ok(chApproval(registry))]);
+    const got = await Promise.all([ok(chReplay(tl)), ok(chTrend(cfg, registry, pidx)), ok(chForecast(cfg, registry, pidx)), ok(chMap(registry, elections, geo)), ok(chRatings()), ok(chApproval(registry))]);
     chs = got.filter(Boolean);
-    if (live) chs.sort((a, b) => (b.id === 'forecast') - (a.id === 'forecast'));          // election on, nothing counted yet: the forecast leads
+    const ti = chs.findIndex(c => c.id === 'trend');
+    if (ti >= 0 && (live || qs.get('demo') === 'poll')) { const t = chs.splice(ti, 1)[0], h = document.getElementById('pollHero');   // campaign on: the poll tracker is the first thing on the page
+      h.innerHTML = `<div class="trk-head"><div><span class="sp-kick">${esc(t.kick)}</span><h2>${esc(t.head)}</h2></div><a class="sp-cta" href="${esc(t.cta.href)}">${esc(t.cta.label)} →</a></div>${t.body}<div class="sp-note">${t.note}</div>`; h.hidden = false; }
+    if (live) chs.sort((a, b) => (b.id === 'trend') * 2 + (b.id === 'forecast') - ((a.id === 'trend') * 2 + (a.id === 'forecast')));          // election on, nothing counted yet: the forecast leads
   }
   await ok(renderDeskStrip(arts));
   if (!live && !night) wireAdd('Status', `${cfg.offCycle.headline} · ${cfg.offCycle.text}`, 'elects/');
@@ -418,7 +472,7 @@ async function renderOffCycleHub(hub, registry) {
     const oldMods = formerKeys.map(k => ({ key: k, name: TSR_approvalDisplayName(approvalData.moderators[k]), photo: photoOf(registry, approvalData.moderators[k].candidateKey || k), asOf: endOf(k), former: true,
       polls: approvalData.moderators[k].polls.filter(p => p.date <= endOf(k)) }));
     let withFormer = false; try { withFormer = localStorage.getItem('wE-apprFormer') === '1'; } catch (e) { /* private mode */ }
-    const drawAppr = () => TK_renderApproval(document.getElementById('tkApproval'), { art: true, asOf, registry, colorFor, mods: withFormer ? curMods.concat(oldMods) : curMods,
+    const drawAppr = () => TK_renderApproval(document.getElementById('tkApproval'), { art: true, calm: true, asOf, registry, colorFor, mods: withFormer ? curMods.concat(oldMods) : curMods,
       toggle: formerKeys.length ? { label: `Include former moderators (${formerKeys.length}) · final approval at end of term`, on: withFormer, onChange: v => { withFormer = v; try { localStorage.setItem('wE-apprFormer', v ? '1' : '0'); } catch (e) { /* ignore */ } drawAppr(); } } : null });
     drawAppr();
     TK_renderQuestions(document.getElementById('tkQuestions'), {

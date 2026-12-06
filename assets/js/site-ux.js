@@ -151,6 +151,7 @@
       '<button type="button" class="sx-btn sx-icon" id="sxShare" aria-label="Copy link to this page" title="Copy link to this page"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 12l4-4M7.5 9.5l-2 2a3 3 0 004.2 4.2l2-2M12.5 10.5l2-2a3 3 0 00-4.2-4.2l-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
     const pill = $('#modePill', wrap);
     wrap.insertBefore(box, pill || $('.theme-toggle', wrap) || null);
+    try { const cur = document.querySelector('.main-nav-inline > a.current'); if (cur && cur.scrollIntoView) cur.parentElement.scrollLeft = Math.max(0, cur.offsetLeft - 24); } catch (e) {}
     $('#sxOpen', box).onclick = open; $('#sxShare', box).onclick = share;
   }
 

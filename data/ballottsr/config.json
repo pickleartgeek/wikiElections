@@ -40,7 +40,8 @@
   "supersede": [
     "c1-1",
     "c1-2",
-    "c2-1"
+    "c2-1",
+    "rf65-dec-1"
   ],
   "supersedeNote": "Hand-entered snapshots of polls that ballottsr now supplies automatically. Removed on first sync so they are not double counted.",
   "knownDiscrepancies": {

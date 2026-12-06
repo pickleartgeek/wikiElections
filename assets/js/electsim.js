@@ -74,15 +74,28 @@ function ES_affinity(L, canon, g) {
   return isFinite(a) ? Math.max(-.8, Math.min(.8, a)) : 0;
 }
 /** Turnout model: Beta(rate) around the recency-weighted historical mean. scenario: -1 low, 0 typical, 1 high. */
-function ES_turnoutParams(L, scenario = 0, E = L.E) {
-  const mu = Math.min(.9, Math.max(L.mu * .3, L.mu + scenario * L.sd)), k = mu * (1 - mu) / (L.sd ** 2) - 1;
-  return { mu, a: mu * k, b: (1 - mu) * k, E, sd: L.sd };
+function ES_turnoutParams(L, scenario = 0, E = L.E, muOver = null, method = 'rcv') {
+  const mu = muOver != null ? Math.min(.95, Math.max(.02, muOver)) : Math.min(.9, Math.max(L.mu * .3, L.mu + scenario * L.sd)), k = Math.max(2, mu * (1 - mu) / (L.sd ** 2) - 1);
+  return { mu, a: mu * k, b: (1 - mu) * k, E, sd: L.sd, method };
 }
 function ES_split(total, w, ids) { const raw = ids.map(g => w[g] * total), fl = raw.map(Math.floor); let rem = total - fl.reduce((a, b) => a + b, 0);
   raw.map((x, i) => [x - fl[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rem-- > 0) fl[i]++; }); return Object.fromEntries(ids.map((g, i) => [g, fl[i]])); }
 
 /** Calibration knobs (fit so simulated 1v1 margins match TSR's historical two-way races). */
 const ES_TUNE = { scale: 0.5, shock: 0.2, shockLow: 0.2, grp: 0.15, aff: 0.5 };
+
+
+/** Ballot arrival times, in hours after the first ballot, drawn from the real replay timelines (data/arrivals.json, built by
+ *  tools/build-arrivals.js). Each draw resamples one real delay and jitters it in log-time, so the curve keeps the real shape:
+ *  a burst in the first hour, a long shoulder, and a late wave around a day in. Timing is independent of group and of the
+ *  choice made: in the replay data neither group (permutation p = .22) nor early-vs-late lean shows a consistent effect. */
+function ES_arrivals(n, r, A) {
+  const out = new Array(n), hs = A && A.hours && A.hours.length ? A.hours : [0, 1, 3, 9, 26], mx = (A && A.max) || 48;
+  for (let i = 0; i < n; i++) out[i] = Math.min(mx, Math.max(0, Math.expm1(Math.log1p(hs[Math.floor(r() * hs.length)]) + 0.28 * ES_norm(r))));
+  return out.sort((a, b) => a - b);
+}
+/** Playback progress tau (0..1) -> elapsed hours. Log-warped so the busy first hours get screen time and the quiet tail does not drag. */
+function ES_clock(tau, A) { const mx = (A && A.max) || 48, h0 = .25; return h0 * Math.expm1(Math.min(1, Math.max(0, tau)) * Math.log1p(mx / h0)); }
 
 /** One full election. cands: [{id (registry id), canon, party}] -> {first, runoff?, turnout, rate} */
 function ES_simulate(L, cands, T, r) {
@@ -98,19 +111,39 @@ function ES_simulate(L, cands, T, r) {
     first[g] = v;
   });
   const tot = id => gids.reduce((a, g) => a + first[g][id], 0), all = gids.reduce((a, g) => a + cands.reduce((s, c) => s + first[g][c.id], 0), 0);
-  const rank = [...cands].sort((a, b) => tot(b.id) - tot(a.id) || r() - .5);
-  const out = { first, rank: rank.map(c => c.id), turnout: all / T.E, votes: all, el };
+  const rank = [...cands].sort((a, b) => tot(b.id) - tot(a.id) || r() - .5), method = T.method || 'rcv';
+  const out = { first, rank: rank.map(c => c.id), turnout: all / T.E, votes: all, el, method };
+  if (method === 'plurality') { out.winner = rank[0].id; out.outright = !!all && tot(rank[0].id) / all > .5; return out; }
   if (all && tot(rank[0].id) / all > .5) { out.winner = rank[0].id; out.outright = true; return out; }
-  const A = rank[0], B = rank[1], rho = Math.min(1, Math.max(.85, L.rho + .03 * ES_norm(r))); out.runoff = {};
-  gids.forEach(g => {
-    let a = 0, b = 0; const fa = first[g][A.id], fb = first[g][B.id];
-    a += ES_binom(fa, rho, r); b += ES_binom(fb, rho, r);
-    cands.filter(c => c !== A && c !== B).forEach(c => { const n = ES_binom(first[g][c.id], .85 * rho, r);
-      const q = ES_sig(1.2 * ((c.party !== 'ua' && c.party === A.party) - (c.party !== 'ua' && c.party === B.party)) + .5 * (A.s - B.s) + .35 * ES_norm(r)), na = ES_binom(n, q, r); a += na; b += n - na; });
-    out.runoff[g] = { [A.id]: a, [B.id]: b };
-  });
-  const ta = gids.reduce((s, g) => s + out.runoff[g][A.id], 0), tb = gids.reduce((s, g) => s + out.runoff[g][B.id], 0);
-  out.winner = ta === tb ? (r() < .5 ? A.id : B.id) : ta > tb ? A.id : B.id; return out;
+  const rho = Math.min(1, Math.max(.85, L.rho + .03 * ES_norm(r))); out.runoff = {};
+  /* How a dropped candidate's ballots move: stay in the count with prob `keep`, then split among the candidates still standing by shared party, the
+     candidate's strength, and a per-election noise term (same ingredients as the original two-round transfer model). */
+  const pull = (c, alive) => { const w = alive.map(k => Math.exp(1.2 * (c.party !== 'ua' && c.party === k.party ? 1 : 0) + .5 * k.s + .35 * ES_norm(r))); return w; };
+  const move = (n, w) => { const out = w.map(() => 0); let rem = n, ws = w.reduce((a, b) => a + b, 0); w.forEach((x, i) => { if (i === w.length - 1) out[i] = rem; else { const t = ES_binom(rem, x / ws, r); out[i] = t; rem -= t; ws -= x; } }); return out; };
+  if (method === 'two') {                      // two-round: top two go through, everyone else's voters pick between them
+    const A = rank[0], B = rank[1];
+    gids.forEach(g => {
+      let a = ES_binom(first[g][A.id], rho, r), b = ES_binom(first[g][B.id], rho, r);
+      cands.filter(c => c !== A && c !== B).forEach(c => { const n = ES_binom(first[g][c.id], .85 * rho, r);
+        const q = ES_sig(1.2 * ((c.party !== 'ua' && c.party === A.party) - (c.party !== 'ua' && c.party === B.party)) + .5 * (A.s - B.s) + .35 * ES_norm(r)), na = ES_binom(n, q, r); a += na; b += n - na; });
+      out.runoff[g] = { [A.id]: a, [B.id]: b };
+    });
+  } else {                                     // RCV: drop the weakest candidate, move their ballots, repeat until someone holds a majority of the live ballots
+    let alive = [...cands], cur = {}; out.elim = [];
+    gids.forEach(g => { cur[g] = { ...first[g] }; });
+    const keep = Math.min(1, .93 * rho), sum = id => gids.reduce((a, g) => a + cur[g][id], 0);
+    for (;;) {
+      const live = alive.reduce((a, c) => a + sum(c.id), 0), top = Math.max(...alive.map(c => sum(c.id)));
+      if (alive.length <= 2 || (live && top / live > .5)) break;
+      const low = Math.min(...alive.map(c => sum(c.id))), drop = alive.filter(c => sum(c.id) === low)[Math.floor(r() * alive.filter(c => sum(c.id) === low).length)];
+      alive = alive.filter(c => c !== drop); out.elim.push(drop.id);
+      const w = pull(drop, alive);
+      gids.forEach(g => { const n = ES_binom(cur[g][drop.id], keep, r), to = move(n, w); alive.forEach((c, i) => { cur[g][c.id] += to[i]; }); delete cur[g][drop.id]; });
+    }
+    gids.forEach(g => { out.runoff[g] = {}; alive.forEach(c => { out.runoff[g][c.id] = cur[g][c.id]; }); });
+  }
+  const ids = Object.keys(out.runoff[gids[0]]), tt = id => gids.reduce((s, g) => s + out.runoff[g][id], 0), best = Math.max(...ids.map(tt)), lead = ids.filter(id => tt(id) === best);
+  out.winner = lead[lead.length > 1 ? Math.floor(r() * lead.length) : 0]; return out;
 }
 function ES_odds(L, cands, T, n = 2000, seed = 11) {
   const r = ES_rng(seed), win = {}, sh = {}; let ro = 0, tv = [];
@@ -122,4 +155,4 @@ function ES_odds(L, cands, T, n = 2000, seed = 11) {
   cands.forEach(c => { out.win[c.id] = win[c.id] / n; out.share[c.id] = sh[c.id] / n; }); return out;
 }
 const gsum = (f, id) => Object.values(f).reduce((a, g) => a + (g[id] || 0), 0);
-if (typeof window !== 'undefined') Object.assign(window, { ES_canon, ES_rng, ES_learn, ES_score, ES_turnoutParams, ES_simulate, ES_odds });
+if (typeof window !== 'undefined') Object.assign(window, { ES_canon, ES_rng, ES_learn, ES_score, ES_turnoutParams, ES_simulate, ES_odds, ES_arrivals, ES_clock });

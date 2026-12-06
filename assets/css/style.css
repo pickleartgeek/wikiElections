@@ -1,42 +1,11 @@
+/* Design tokens. The brand layer (ink, paper, line, brand, fonts, radius, space...) is the second :root block further down and
+   is the one that applies; this first block only holds the extra colours the rest of the file still uses. */
 :root {
-  --ink: #111214;
-  --paper: #fdfdfb;
-  --paper-dim: #f2f1ea;
-  --line: #d8d6cb;
-  --muted: #6b6b62;
   --red: #cf1322;
   --red-dark: #93000f;
   --yellow: #f7e35c;
-  --pink: #e0447c;
-  --green: #2fa66a;
   --blue: #2e6fdb;
-  --font-display: Georgia, 'Times New Roman', serif;
-  /* DDTSR house fonts: Arimo (loaded from Google Fonts) + Aileron.
-     Aileron isn't a Google/CDN-hosted font, so it falls back to the
-     closest freely-available system sans (Helvetica Neue/Segoe/Roboto),
-     which is visually very close to it -- swap in a real Aileron
-     @font-face block here if you have licensed font files. */
-  --font-body: 'Arimo', 'Aileron', -apple-system, 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
-  /* Spinner Insights house font: Bridge. Bridge isn't freely
-     redistributable, so this substitutes a bold, high-impact Google
-     Font (Archivo Black for numerals/headlines, Barlow for table
-     text) with a similar sleek/modern feel to RealClearPolitics-style
-     branding. Swap in real Bridge @font-face files if you have them. */
-  --font-spinner-display: 'Archivo Black', 'Arimo', sans-serif;
-  --font-spinner-body: 'Barlow', 'Arimo', sans-serif;
-  /* TSR Elects house look: matches the actual brandmark (heavy block
-     caps for "TSR", bold letter-spaced caps on a solid bar for
-     "ELECTS ✓") -- Archivo Black for the big display type, Public Sans
-     for the bolder uppercase supporting text. */
-  --font-elects-display: 'Archivo Black', 'Arimo', sans-serif;
-  --font-elects-body: 'Public Sans', 'Arimo', sans-serif;
   --elects-pink: #ca1957;
-  /* Numbers used to be set in Courier New, which reads jarring next to the
-     Archivo Black / Public Sans brand type. Public Sans has real tabular
-     figures, so numeric columns still line up without falling back to a
-     monospace typeface -- kept the variable name so call sites don't change. */
-  --font-mono: 'Public Sans', 'Archivo Black', 'Arimo', sans-serif;
-  --radius: 4px;
 }
 
 * { box-sizing: border-box; }
@@ -797,6 +766,17 @@ img[src*="logo"]:not([src*="white"]), img[src*="wikielections"], .hero-wordmark 
   .main-nav-inline { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; gap: 4px; padding-bottom: 2px; scrollbar-width: none; }
   .main-nav-inline a { white-space: nowrap; flex-shrink: 0; }
   .masthead .mode-pill { display: none; }
+  .masthead .wrap { flex-wrap: wrap; justify-content: flex-start; align-items: center; row-gap: 6px; padding-top: 8px; padding-bottom: 6px; }
+  .masthead .site-logo { order: 1; flex: 1 1 auto; min-width: 0; flex-direction: row; justify-content: flex-start; }
+  .masthead .site-logo .name { font-size: 20px; }
+  .masthead .sx-btns { position: absolute; top: 12px; left: auto; right: 78px; } .masthead .sx-btns .sx-icon { display: none; }
+  .masthead .site-logo { margin: 0; padding-right: 120px; }
+  .masthead .site-logo .mark { height: 26px; } .masthead .site-logo .name { font-size: 18px; }
+  .masthead .theme-toggle { order: 3; }
+  .masthead .main-nav-inline { order: 4; flex: 0 0 100%; margin: 0 calc(var(--space) * -1); padding: 0 var(--space) 4px; }
+  .nav-more { position: static; }
+  .masthead { position: relative; }
+  .nav-menu { left: 12px; right: 12px; top: 100%; width: auto; transform: none; max-width: none; }
 }
 
 /* shift maps (shared) */
@@ -1172,7 +1152,7 @@ a.tk-row:hover { background: var(--paper-dim); }
 .pg-bias-bar b { position: absolute; top: 1px; bottom: 1px; border-radius: 2px; }
 .pg-bias em { font-style: normal; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
 .pg-over { color: #c0262d; } .pg-under { color: #2e6fdb; }
-@media (max-width: 760px) {
+@media (min-width: 641px) and (max-width: 760px) {
   .main-nav-inline { flex-wrap: wrap; overflow: visible; justify-content: center; row-gap: 2px; }
   .main-nav-inline a, .main-nav-inline .nav-more summary { padding: 7px 9px; font-size: 11px; }
   .nav-more { position: static; }
@@ -1541,3 +1521,21 @@ html.sx-open { overflow: hidden; }
 @media (max-width: 560px) { .ar-card { padding: 20px 14px 14px; border-radius: 14px; } .ar-btn { padding: 12px 20px; font-size: 16px; } .ar-badge { font-size: 15px; } .ar-badge span { font-size: 14px; } }
 .tk-card.ar-card { border: 0; padding: 28px 28px 18px; background: radial-gradient(120% 90% at 85% 0%, #36126b 0%, #1f0a40 45%, #14072b 100%); }
 @media (max-width: 560px) { .tk-card.ar-card { padding: 20px 14px 14px; } }
+
+/* tap targets: controls and standalone links stay at least 24px tall (padding on inline links grows the hit area, not the line) */
+.rcp-range button { min-height: 26px; min-width: 40px; }
+.wire-item, .wire-pause, .stage-pause, .tk-more, .more-links a, .sp-note a, .strip-head a, .hub-note a, .site-foot a, .wrap > span > a { padding-block: 5px; }
+.wire-pause, .stage-pause { min-height: 24px; }
+td > a { padding-block: 5px; }
+.seg button, .w-seg button, #nbcViewSeg button { min-height: 24px; }
+
+/* calm approval board (home page): neutral cards, one accent, no per-moderator colour */
+.tk-calm .tk-podium { gap: 12px; margin: 16px 0 14px; }
+.tk-calm .tk-pod { border-top: 1px solid var(--line); background: var(--paper); padding: 18px 14px 14px; box-shadow: none; }
+.tk-calm .tk-pod:nth-child(1) { transform: none; border-color: var(--ink); } .tk-calm .tk-pod:hover, .tk-calm .tk-pod:nth-child(1):hover { transform: none; box-shadow: 0 0 0 1px var(--ink); }
+.tk-calm .tk-pod-rank { right: 12px; top: 8px; font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: .04em; opacity: 1; color: var(--muted); } .tk-calm .tk-pod-rank::before { content: "No. "; }
+.tk-calm .tk-pod img { width: 72px; height: 72px; border: 1px solid var(--line); box-shadow: none; background: var(--line); }
+.tk-calm .tk-pod-net { font-size: 38px; } .tk-calm .tk-pod-bar { height: 6px; } .tk-calm .tk-pod-bar i { background: var(--ink); }
+.tk-calm .tk-split-d { background: var(--muted); opacity: .55; } .tk-calm .tk-c-bar .tk-d { color: var(--muted); }
+.tk-calm .tk-seat { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+@media (max-width:1500px) { .masthead .mode-pill { display:none; } }

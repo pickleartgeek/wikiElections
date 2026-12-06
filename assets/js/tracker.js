@@ -209,7 +209,7 @@ function TK_trend(el, cfg) {
     order.forEach(s => {
       s.vd.forEach(p => { const r = Math.min(6, 2.4 + Math.sqrt(p.n || 4) * 0.55), cx = X(p.t), cy = Y(p.v);
         g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${s.color}" fill-opacity="${s.faint ? .12 : .3}" stroke="${s.color}" stroke-opacity="${s.faint ? .3 : .75}" stroke-width="1" style="pointer-events:none"/>`;
-        if (p.pl) dotLinks += `<a href="${TK_esc(TK_pollsterHref(p.pl))}"><circle cx="${cx}" cy="${cy}" r="${Math.max(r, 7)}" fill="transparent" style="cursor:pointer"><title>${TK_esc(p.pl)} · ${TK_esc(tipFmt(p.v))} · ${TK_esc(p.d)}${p.n ? ' · n=' + p.n : ''} — open pollster rating</title></circle></a>`; });
+        if (p.pl) dotLinks += `<a href="${TK_esc(TK_pollsterHref(p.pl))}"><circle cx="${cx}" cy="${cy}" r="${Math.max(r, 12)}" fill="transparent" style="cursor:pointer"><title>${TK_esc(p.pl)} · ${TK_esc(tipFmt(p.v))} · ${TK_esc(p.d)}${p.n ? ' · n=' + p.n : ''} — open pollster rating</title></circle></a>`; });
     });
     const uid = ++TK_uid;
     if (cfg.art) g = `<defs><filter id="tkg${uid}" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` +
@@ -249,7 +249,7 @@ function TK_trend(el, cfg) {
     vis.filter(s => s.faint && s.former).forEach(s => { const p = s.vp[s.vp.length - 1], x = X(p.t), y = Y(p.v);   // a former mod's line stops where the term ended: mark and name it there
       g += `<circle cx="${x}" cy="${y}" r="3.4" fill="var(--surface,#fff)" stroke="${s.color}" stroke-width="2"/><text x="${x}" y="${y - 9}" text-anchor="${x > W - m.r - 90 ? 'end' : 'middle'}" class="tk-end" fill="${s.color}" style="font-size:10px;opacity:.85">${TK_esc(TK_clip(s.short || s.name, 16))} · ${s.tag || 'former'}</text>`; });
     g += `<line class="tk-cross" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" style="display:none"/><rect class="tk-hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>${dotLinks}`;
-    plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${TK_esc(cfg.label || 'Polling trend chart')}">${g}</svg>`;
+    plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${TK_esc(cfg.label || 'Polling trend chart')}">${g}</svg>`;
 
     const svg = plot.querySelector('svg'), cross = svg.querySelector('.tk-cross'), hit = svg.querySelector('.tk-hit');
     const move = ev => {
@@ -335,6 +335,9 @@ const TK_dayStr = () => { const n = new Date(); return TK_iso(Date.UTC(n.getUTCF
 
 /* ---------- Moderator approval ---------- */
 function _TK_approval(el, o) {
+  // calm: one restrained accent for the leader and slate greys for the rest, instead of a colour per moderator
+  const calmCols = ['#1f4e8c', '#334155', '#475569', '#566479', '#64748b', '#6f7d92', '#7a889c', '#85919f'], colorFor = o.calm ? (k, i) => calmCols[Math.min(i, calmCols.length - 1)] : o.colorFor;
+  el.classList.toggle('tk-calm', !!o.calm);
   const asOf = o.asOf || TK_dayStr();
   const rows = o.mods.map(m => {
     const mAsOf = m.asOf || asOf;
@@ -353,9 +356,9 @@ function _TK_approval(el, o) {
   const tg = o.toggle, tgHtml = tg ? `<label class="tk-toggle"><input type="checkbox" ${tg.on ? 'checked' : ''}><span class="tk-sw" aria-hidden="true"></span><span>${TK_esc(tg.label)}</span></label>` : '';
   const art = !!o.art;
   const podium = art ? `<div class="tk-podium">${rows.slice(0, 3).map((r, i) => `
-      <a class="tk-pod" href="approval?mod=${encodeURIComponent(r.key)}" style="--c:${TK_col(o.colorFor(r.key, i))}">
+      <a class="tk-pod" href="approval?mod=${encodeURIComponent(r.key)}" style="--c:${TK_col(colorFor(r.key, i))}">
         <span class="tk-pod-rank">${i + 1}</span>
-        <img class="white-filter-img" src="${r.photo}" alt="" loading="lazy">
+        <img class="${o.calm ? '' : 'white-filter-img'}" src="${r.photo}" alt="" loading="lazy">
         <span class="tk-pod-name">${TK_esc(r.name)}</span>
         <span class="tk-pod-net ${r.net < 0 ? 'neg' : ''}">${TK_net(r.net)}</span>
         <span class="tk-pod-bar"><i style="--w:${Math.max(0, Math.min(100, r.a * 100))}%"></i></span>
@@ -373,10 +376,10 @@ function _TK_approval(el, o) {
       ${tile('Polls tracked', nPolls, `latest ${newest}`)}
     </div>
     ${art ? podium + chartPanel : ''}
-    <div class="tk-board" role="table" aria-label="Moderator approval">
-      <div class="tk-row tk-hd" role="row"><span>Moderator</span><span class="tk-c-bar"><b>Approve</b><b>Disapprove</b></span><span class="tk-c-net">Net</span><span class="tk-c-sp">Trend</span><span class="tk-c-chg">14-day</span></div>
+    <div class="tk-board" role="group" aria-label="Moderator approval">
+      <div class="tk-row tk-hd" aria-hidden="true"><span>Moderator</span><span class="tk-c-bar"><b>Approve</b><b>Disapprove</b></span><span class="tk-c-net">Net</span><span class="tk-c-sp">Trend</span><span class="tk-c-chg">14-day</span></div>
       ${rows.map(r => `
-      <a class="tk-row" role="row" href="approval?mod=${encodeURIComponent(r.key)}">
+      <a class="tk-row" href="approval?mod=${encodeURIComponent(r.key)}">
         <span class="tk-who"><img src="${r.photo}" alt="" loading="lazy"><span class="tk-name">${TK_esc(r.name)}<small>${r.former ? `<b class="tk-seat prev" title="Final approval at end of term">Former</b> · ` : ''}${r.seat ? `<b class="tk-seat${r.carryOver ? ' prev' : ''}"${r.carryOver ? ' title="Previous term"' : ''}>${TK_esc(r.seat)}</b> · ` : ''}${r.polls.length} poll${r.polls.length === 1 ? '' : 's'}</small>${r.pending ? `<small class="tk-pend">Now ${TK_esc(r.pending)} · first poll pending</small>` : ''}</span></span>
         <span class="tk-c-bar"><em class="tk-a">${(r.a * 100).toFixed(1)}%</em>${TK_splitBar(r.a, r.d, 'Approve', 'Disapprove')}<em class="tk-d">${(r.d * 100).toFixed(1)}%</em></span>
         <span class="tk-c-net ${r.net < 0 ? 'neg' : ''}">${TK_net(r.net)}</span>
@@ -391,9 +394,9 @@ function _TK_approval(el, o) {
   TK_trend(el.querySelector('#tkApprChart'), {
     label: 'Net approval over time for each moderator', zero: true, ranges: [90, 180, 0], range: old.length ? 0 : 180,
     yFmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), tipFmt: v => TK_net(v),
-    art, area: false, series: cur.slice(0, 8).map((r, i) => ({ id: r.key, name: r.name, short: r.name, icon: r.photo, color: o.colorFor(r.key, i), pts: r.series, faint: false }))
-      .concat(cur.slice(0, 8).flatMap((r, i) => (r.earlier || []).filter(t => t.polls.length).map(t => ({ id: r.key + ':' + t.label, name: `${r.name} · ${t.label}`, short: t.label, tag: 'earlier tenure', color: o.colorFor(r.key, i), pts: TK_netSeries(t.polls, t.asOf || asOf), faint: true, former: true }))))
-      .concat(old.slice(0, 8).map((r, i) => ({ id: r.key, name: r.name + ' (former)', short: r.name, color: o.colorFor(r.key, cur.length + i), pts: r.series, faint: true, former: true })))
+    art, area: false, series: cur.slice(0, 8).map((r, i) => ({ id: r.key, name: r.name, short: r.name, icon: r.photo, color: colorFor(r.key, i), pts: r.series, faint: false }))
+      .concat(cur.slice(0, 8).flatMap((r, i) => (r.earlier || []).filter(t => t.polls.length).map(t => ({ id: r.key + ':' + t.label, name: `${r.name} · ${t.label}`, short: t.label, tag: 'earlier tenure', color: colorFor(r.key, i), pts: TK_netSeries(t.polls, t.asOf || asOf), faint: true, former: true }))))
+      .concat(old.slice(0, 8).map((r, i) => ({ id: r.key, name: r.name + ' (former)', short: r.name, color: colorFor(r.key, cur.length + i), pts: r.series, faint: true, former: true })))
   });
   if (art) { TK_reveal(el); TK_countUp(el); if (typeof PhotoFilter_applyAll === 'function') PhotoFilter_applyAll('.tk-pod .white-filter-img'); }
 }
@@ -517,7 +520,7 @@ function TK_arena(el, o) {
         `<text x="${cx + R + 16}" y="${l.my + big * .16 + 17}" class="ar-name">${TK_esc(TK_clip(s.name, narrow ? 12 : 20))}</text>`;
     });
     g += `<rect class="ar-hit" x="${m.l}" y="${m.t - 30}" width="${W - m.l - m.r + 20}" height="${H - m.t + 30 - m.b}" fill="transparent"/>`;
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${TK_esc(o.title)} polling average">${g}</svg>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${TK_esc(o.title)} polling average">${g}</svg>`;
     // lead badge above the cursor
     const a = lab[0].v >= lab[lab.length - 1].v ? lab[0] : lab[lab.length - 1], top2 = [...lab].sort((p, q) => q.v - p.v), lead = top2[0], runner = top2[1];
     if (runner) { const hsl = TK_hexToHsl(lead.s.raw); badge.hidden = false; badge.style.left = Math.min(W - 150, Math.max(80, cx)) + 'px';

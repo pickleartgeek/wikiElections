@@ -5,7 +5,7 @@
   "candidateIds": [
     "tmf",
     "mf1",
-    "fw2442"
+    "filipino"
   ],
   "electionDate": "2026-10-23",
   "anticipatedTurnout": 20,
@@ -18,7 +18,7 @@
       "sample": 11,
       "weight": 1,
       "shares": {
-        "fw2442": 0.2727,
+        "filipino": 0.2727,
         "tmf": 0.6364,
         "mf1": 0.0909
       }
@@ -30,7 +30,7 @@
       "sample": 11,
       "weight": 1,
       "shares": {
-        "fw2442": 0.2727,
+        "filipino": 0.2727,
         "tmf": 0.4545,
         "mf1": 0.2727
       },
@@ -43,7 +43,7 @@
         "2": {
           "sample": 2,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 1,
             "mf1": 0
           }
@@ -51,7 +51,7 @@
         "3": {
           "sample": 2,
           "shares": {
-            "fw2442": 0.5,
+            "filipino": 0.5,
             "tmf": 0,
             "mf1": 0.5
           }
@@ -59,7 +59,7 @@
         "4": {
           "sample": 1,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 0,
             "mf1": 1
           }
@@ -67,7 +67,7 @@
         "5": {
           "sample": 3,
           "shares": {
-            "fw2442": 0.3333,
+            "filipino": 0.3333,
             "tmf": 0.3333,
             "mf1": 0.3333
           }
@@ -75,7 +75,7 @@
         "6": {
           "sample": 2,
           "shares": {
-            "fw2442": 0.5,
+            "filipino": 0.5,
             "tmf": 0.5,
             "mf1": 0
           }
@@ -83,7 +83,7 @@
         "7": {
           "sample": 1,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 1,
             "mf1": 0
           }
@@ -97,7 +97,7 @@
       "sample": 12,
       "weight": 1,
       "shares": {
-        "fw2442": 0.25,
+        "filipino": 0.25,
         "tmf": 0.5833,
         "mf1": 0.1667
       },
@@ -110,7 +110,7 @@
         "2": {
           "sample": 2,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 1,
             "mf1": 0
           }
@@ -118,7 +118,7 @@
         "4": {
           "sample": 1,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 0,
             "mf1": 1
           }
@@ -126,7 +126,7 @@
         "5": {
           "sample": 4,
           "shares": {
-            "fw2442": 0.5,
+            "filipino": 0.5,
             "tmf": 0.5,
             "mf1": 0
           }
@@ -134,7 +134,7 @@
         "6": {
           "sample": 2,
           "shares": {
-            "fw2442": 0.5,
+            "filipino": 0.5,
             "tmf": 0.5,
             "mf1": 0
           }
@@ -142,7 +142,7 @@
         "7": {
           "sample": 2,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 1,
             "mf1": 0
           }
@@ -150,7 +150,7 @@
         "9": {
           "sample": 1,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 0,
             "mf1": 1
           }
@@ -164,7 +164,7 @@
       "sample": 12,
       "weight": 1,
       "shares": {
-        "fw2442": 0.3333,
+        "filipino": 0.3333,
         "tmf": 0.4167,
         "mf1": 0.25
       },
@@ -177,7 +177,7 @@
         "2": {
           "sample": 2,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 1,
             "mf1": 0
           }
@@ -185,7 +185,7 @@
         "5": {
           "sample": 3,
           "shares": {
-            "fw2442": 0.3333,
+            "filipino": 0.3333,
             "tmf": 0,
             "mf1": 0.6667
           }
@@ -193,7 +193,7 @@
         "6": {
           "sample": 4,
           "shares": {
-            "fw2442": 0.5,
+            "filipino": 0.5,
             "tmf": 0.25,
             "mf1": 0.25
           }
@@ -201,7 +201,7 @@
         "7": {
           "sample": 2,
           "shares": {
-            "fw2442": 0.5,
+            "filipino": 0.5,
             "tmf": 0.5,
             "mf1": 0
           }
@@ -209,7 +209,7 @@
         "8": {
           "sample": 1,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 1,
             "mf1": 0
           }
@@ -223,7 +223,7 @@
       "sample": 13,
       "weight": 1,
       "shares": {
-        "fw2442": 0.2308,
+        "filipino": 0.2308,
         "tmf": 0.5385,
         "mf1": 0.2308
       },
@@ -236,7 +236,7 @@
         "2": {
           "sample": 2,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 1,
             "mf1": 0
           }
@@ -244,7 +244,7 @@
         "4": {
           "sample": 1,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 0,
             "mf1": 1
           }
@@ -252,7 +252,7 @@
         "5": {
           "sample": 3,
           "shares": {
-            "fw2442": 0.6667,
+            "filipino": 0.6667,
             "tmf": 0.3333,
             "mf1": 0
           }
@@ -260,7 +260,7 @@
         "6": {
           "sample": 2,
           "shares": {
-            "fw2442": 0.5,
+            "filipino": 0.5,
             "tmf": 0.5,
             "mf1": 0
           }
@@ -268,7 +268,7 @@
         "7": {
           "sample": 3,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 0.6667,
             "mf1": 0.3333
           }
@@ -276,7 +276,7 @@
         "8": {
           "sample": 2,
           "shares": {
-            "fw2442": 0,
+            "filipino": 0,
             "tmf": 0.5,
             "mf1": 0.5
           }

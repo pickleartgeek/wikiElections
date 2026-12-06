@@ -1,0 +1,48 @@
+{
+  "id": "class2-2026-12",
+  "title": "December 2026 Class 2 Mod Election",
+  "subtitle": "r/thespinroom",
+  "candidateIds": [
+    "tmf",
+    "dvwb",
+    "abagel",
+    "gsx",
+    "filipino",
+    "eireann",
+    "pt6480",
+    "aftergroup"
+  ],
+  "electionDate": "2026-12-13",
+  "anticipatedTurnout": 20,
+  "electionId": "class2-2026-12",
+  "polls": [
+    {
+      "id": "uwpi-dec-1",
+      "pollster": "Union Wonderer Polling Institute",
+      "date": "2026-12-05",
+      "sample": 13,
+      "weight": 1,
+      "shares": {
+        "filipino": 0.5385,
+        "tmf": 0.3077,
+        "pt6480": 0.0769
+      },
+      "others": 0.0769,
+      "note": "Early poll: not all candidates included."
+    },
+    {
+      "id": "rf65-dec-1",
+      "pollster": "Representative-Fee65",
+      "date": "2026-12-05",
+      "sample": 10,
+      "weight": 1,
+      "shares": {
+        "tmf": 0.4,
+        "filipino": 0.3,
+        "dvwb": 0.1
+      },
+      "others": 0.2,
+      "note": "First-round shares; MaxFlares (20%) is not in the field. RCV final: Filipinowonderer2442 won. Hand-entered; replaced by the BallotTSR sync (with groups) when it appears."
+    }
+  ]
+}

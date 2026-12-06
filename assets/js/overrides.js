@@ -286,6 +286,15 @@ function OVR_setTsrRoundStats(electionId, roundKey, partial) {
   OVR_save(ovr);
 }
 
+/** Local-only edits to election-level fields (currently just `description`). The shipped copy lives in data/tsrelects-results.json. */
+function OVR_setTsrMeta(electionId, partial) {
+  const ovr = OVR_load();
+  ovr.tsrResults = ovr.tsrResults || {};
+  ovr.tsrResults[electionId] = ovr.tsrResults[electionId] || {};
+  ovr.tsrResults[electionId].meta = Object.assign({}, ovr.tsrResults[electionId].meta, partial);
+  OVR_save(ovr);
+}
+
 function OVR_setTsrRaceCall(electionId, roundKey, raceName, callObj) {
   OVR_setTsrRoundStats(electionId, roundKey, { race_calls: { [raceName]: callObj } });
 }
@@ -304,6 +313,7 @@ function OVR_getTsrElections(baseElections) {
     const eOvr = overridesByElection[election.id];
     if (!eOvr) return election;
     const cloned = JSON.parse(JSON.stringify(election));
+    if (eOvr.meta && typeof eOvr.meta.description === 'string') cloned.description = eOvr.meta.description;
     ['first_round', 'runoff_round'].forEach(roundKey => {
       const roundOvr = eOvr[roundKey];
       if (!roundOvr || !cloned[roundKey]) return;

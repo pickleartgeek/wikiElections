@@ -254,7 +254,7 @@ function render() { if (!cur) return; saveState(); svgText = build(); $('stage')
 
 /* ---- UI ---- */
 function renderCandBox() {
-  $('candBox').innerHTML = cands.map((c, i) => `<div class="mm-cand"><input type="color" value="${hexOk(c.color)}" data-i="${i}" data-f="color"><input type="text" value="${esc(c.name)}" data-i="${i}" data-f="name"></div>`).join('') || '<div class="small-muted">No votes recorded.</div>';
+  $('candBox').innerHTML = cands.map((c, i) => `<div class="mm-cand"><input type="color" aria-label="Colour for ${esc(c.name)}" value="${hexOk(c.color)}" data-i="${i}" data-f="color"><input type="text" aria-label="Candidate name" value="${esc(c.name)}" data-i="${i}" data-f="name"></div>`).join('') || '<div class="small-muted">No votes recorded.</div>';
   $('candBox').querySelectorAll('input').forEach(el => el.addEventListener('input', () => { cands[+el.dataset.i][el.dataset.f] = el.value; render(); }));
 }
 function fillRaces() {

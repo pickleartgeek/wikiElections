@@ -252,11 +252,29 @@
       "party": "ndtsr",
       "photo": "oc.png"
     },
-    "fw2442": {
+    "filipino": {
       "name": "Filipinowonderer2442",
       "color": "#b71212",
       "party": "tsp",
-      "photo": "fw2442.png"
+      "photo": "filipino.png"
+    },
+    "pt6480": {
+      "name": "Pale-Tower6480",
+      "color": "#f2c200",
+      "party": "ua",
+      "photo": "pt6480.png"
+    },
+    "eireann": {
+      "name": "eireannleft",
+      "color": "#1804D9",
+      "party": "ua",
+      "photo": "eireann.png"
+    },
+    "aftergroup": {
+      "name": "AfterGroup962",
+      "color": "#ec1d26",
+      "party": "ua",
+      "photo": "aftergroup.png"
     }
   },
   "parties": {
@@ -285,7 +303,7 @@
     },
     "ua": {
       "name": "Unaffiliated",
-      "shortName": "Ua.",
+      "shortName": "Unaffiliated",
       "color": "#bcc0c2"
     },
     "fumo": {

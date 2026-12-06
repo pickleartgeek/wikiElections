@@ -17,6 +17,10 @@
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 <style>
   body { background: var(--paper); }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; max-width:100%; flex-wrap:wrap; }
+  .seg button { font:inherit; font-size:13px; font-weight:700; padding:8px 14px; background:var(--paper,#fff); color:var(--ink); border:0; border-right:1px solid var(--line); cursor:pointer; min-height:40px; }
+  .seg button:last-child { border-right:0; } .seg button[aria-checked=true] { background:var(--ink); color:#fff; }
+  #turn { accent-color:var(--red); margin:6px 0 2px; }
   .picker-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -216,6 +220,62 @@
   .sim-run, .sim-btn { background: var(--brand); color: #fff; border: 0; border-radius: var(--radius); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 11px 20px; cursor: pointer; font-size: 13px; }
   .sim-run:disabled { opacity: .4; cursor: not-allowed; }
   .sim-btn.alt { background: var(--bar); } .sim-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  /* simulator setup — step cards */
+  .sim-setup { border:0; background:transparent; padding:0; margin:18px 0 24px; display:grid; gap:16px; }
+  .ss-card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 22px; box-shadow:0 1px 2px rgba(0,0,0,.04), 0 10px 28px rgba(0,0,0,.05); }
+  .ss-h { display:flex; align-items:center; gap:14px; margin-bottom:14px; } .ss-h > div { flex:1; min-width:0; }
+  .ss-h h3 { margin:0; font-family:var(--font-elects-display); font-size:20px; letter-spacing:-.01em; } .ss-h p { margin:2px 0 0; font-size:13px; color:var(--muted); }
+  .ss-n { flex:none; width:34px; height:34px; border-radius:50%; background:var(--ink); color:var(--paper); display:grid; place-items:center; font-family:var(--font-elects-display); font-weight:800; font-size:16px; }
+  .ss-count { flex:none; font-size:12px; font-weight:800; padding:5px 12px; border-radius:999px; background:var(--paper-dim, #eee); color:var(--muted); } .ss-count.ok { background:var(--red); color:#fff; }
+  .ss-search { width:100%; border-radius:999px; padding:10px 16px; }
+  .cand-grid { grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; max-height:360px; margin:6px -8px 0; padding:12px 8px 8px; }
+  .sim-cand { position:relative; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; gap:10px; transition:transform .12s, box-shadow .12s, border-color .12s; }
+  .sim-cand:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,.08); }
+  .sim-cand img { width:42px; height:42px; border:2px solid var(--c, var(--ink)); }
+  .sim-cand .n { font-size:13px; } .sim-cand small { font-size:11px; margin-top:1px; }
+  .sim-cand.on { border-color:var(--c); box-shadow:0 0 0 1px var(--c), 0 6px 18px color-mix(in srgb, var(--c) 22%, transparent); background:color-mix(in srgb, var(--c) 8%, var(--surface)); }
+  .sim-cand.on::after { content:"✓"; position:absolute; top:-7px; right:-7px; width:22px; height:22px; border-radius:50%; background:var(--c); color:#fff; font-size:13px; font-weight:800; display:grid; place-items:center; box-shadow:0 0 0 2px var(--surface); }
+  .sim-cand select { border:1px solid var(--line); border-radius:6px; padding:2px 4px; background:var(--surface); }
+  .ss-rules { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:14px; } .ss-box { border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:var(--paper); min-width:0; }
+  .ss-l { display:block; font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .ss-hint { font-size:12.5px; color:var(--muted); margin-top:9px; line-height:1.4; } .ss-big { font-family:var(--font-elects-display); font-size:34px; line-height:1; margin:-2px 0 6px; font-weight:800; }
+  .ss-in { width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; background:var(--surface); color:var(--ink); font-family:inherit; }
+  .seg { display:flex; width:100%; border-radius:999px; background:var(--surface); padding:3px; gap:2px; } .seg button { text-transform:none; letter-spacing:0; flex:1; border:0; border-radius:999px; padding:8px 6px; font-size:12.5px; min-height:38px; background:transparent; color:var(--ink); white-space:nowrap; }
+  .seg button:last-child { border-right:0; } .seg button[aria-checked=true] { background:var(--ink); color:var(--paper); box-shadow:0 2px 6px rgba(0,0,0,.2); }
+  #turn { width:100%; margin:4px 0 0; height:6px; }
+  .sim-odds { border:0; background:transparent; padding:0; margin:0 0 14px; font-size:13px; }
+  .od-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; } .od-chips span { background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:700; } .od-chips b { font-weight:800; }
+  .od-row { display:grid; grid-template-columns:38px minmax(120px,210px) 1fr 54px 96px; align-items:center; gap:12px; padding:7px 0; border-top:1px solid var(--line); }
+  .od-row img { width:34px; height:34px; border-radius:50%; border:2px solid var(--c); object-fit:cover; } .od-n { font-weight:800; font-size:14px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .od-n small { display:block; font-size:11px; color:var(--muted); font-weight:600; }
+  .od-bar { height:12px; border-radius:999px; background:var(--paper-dim, #eee); overflow:hidden; } .od-bar i { display:block; height:100%; border-radius:999px; min-width:3px; }
+  .od-p { font-family:var(--font-elects-display); font-weight:800; font-size:20px; text-align:right; } .od-s { font-size:11.5px; color:var(--muted); text-align:right; }
+  .sim-run { width:100%; padding:15px 20px; font-size:15px; border-radius:12px; box-shadow:0 8px 20px color-mix(in srgb, var(--brand) 35%, transparent); transition:transform .12s; } .sim-run:not(:disabled):hover { transform:translateY(-1px); }
+  @media (max-width:820px) { .cand-grid { grid-template-columns:repeat(2,minmax(0,1fr)); max-height:300px; } .sim-cand { padding:8px; gap:8px; } .sim-cand img { width:36px; height:36px; } .ss-rules { grid-template-columns:1fr; } .ss-card { padding:16px 14px; } .od-row { grid-template-columns:34px 1fr 52px; } .od-bar, .od-s { display:none; } .seg button { font-size:12px; } }
+  /* simulator hero */
+  .sim-hero2 { position:relative; overflow:hidden; isolation:isolate; width:100vw; margin:-8px 0 26px calc(50% - 50vw); padding:48px max(18px, calc(50vw - 496px)) 40px; background:#0d0f14; color:#fff; border-bottom:5px solid var(--red); }
+  .sh-bg { position:absolute; inset:-40%; z-index:-1; background:radial-gradient(circle at 18% 30%, rgba(211,16,42,.38), transparent 38%), radial-gradient(circle at 85% 70%, rgba(47,201,160,.22), transparent 36%), radial-gradient(circle at 62% 8%, rgba(255,212,0,.14), transparent 30%); animation:shDrift 18s ease-in-out infinite alternate; }
+  .sim-hero2::after { content:""; position:absolute; inset:0; z-index:-1; background-image:radial-gradient(rgba(255,255,255,.16) 1.4px, transparent 1.6px); background-size:26px 26px; -webkit-mask-image:linear-gradient(100deg, transparent 25%, #000 90%); mask-image:linear-gradient(100deg, transparent 25%, #000 90%); animation:shDots 40s linear infinite; }
+  @keyframes shDrift { to { transform:translate(4%,-3%) scale(1.08); } } @keyframes shDots { to { background-position:260px 130px; } }
+  .sh-top { display:flex; align-items:center; gap:12px; font-weight:800; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:#d8dbe4; } .sh-top img { border-radius:10px; } .sh-top > i { font-style:normal; background:var(--red); color:#fff; padding:4px 10px; border-radius:999px; letter-spacing:.1em; font-size:11px; }
+  .sim-hero2 h1 { font-family:var(--font-elects-display); font-size:clamp(38px,7.4vw,84px); line-height:.98; letter-spacing:-.025em; margin:18px 0 14px; color:#fff; border:0; padding:0; max-width:14ch; }
+  .sim-hero2 h1 em { font-style:normal; position:relative; display:inline-block; color:#fff; }
+  .sh-ul { position:absolute; left:-1%; bottom:-.2em; width:102%; height:.28em; overflow:visible; }
+  .sh-ul .u1 { opacity:0; stroke-dasharray:1; stroke-dashoffset:1; animation:shDraw .9s cubic-bezier(.65,0,.25,1) 1.05s forwards; }
+  .sh-ul .u2 { stroke-dasharray:.07 1; stroke-dashoffset:.07; opacity:0; animation:shGlint 3.2s ease-in-out 2.2s infinite; }
+  @keyframes shDraw { 0% { opacity:0; stroke-dashoffset:1; } 1% { opacity:1; stroke-dashoffset:1; } 100% { opacity:1; stroke-dashoffset:0; } } @keyframes shGlint { 0% { opacity:0; stroke-dashoffset:.07; } 6% { opacity:.9; } 55% { opacity:.9; stroke-dashoffset:-.95; } 60%,100% { opacity:0; stroke-dashoffset:-1; } }
+  .sim-hero2 .w { display:inline-block; animation:shIn .7s cubic-bezier(.2,.7,.2,1) calc(.15s + var(--i) * .09s) both; }
+  .sh-top { animation:shIn .6s cubic-bezier(.2,.7,.2,1) both; } .sh-sub { animation:shIn .7s cubic-bezier(.2,.7,.2,1) .6s both; }
+  .sh-chips span { animation:shIn .6s cubic-bezier(.2,.7,.2,1) calc(.8s + var(--c, 0) * .08s) both; } .sh-chips span:nth-child(2) { --c:1; } .sh-chips span:nth-child(3) { --c:2; } .sh-chips span:nth-child(4) { --c:3; }
+  .sim-hero2::after { animation:shFade 1.6s ease .3s both, shDots 40s linear infinite; } .sh-bg { animation:shFade 1.4s ease both, shDrift 18s ease-in-out infinite alternate; }
+  @keyframes shIn { from { opacity:0; transform:translateY(22px); } } @keyframes shFade { from { opacity:0; } }
+  .sh-sub { max-width:58ch; font-size:clamp(15px,1.9vw,18px); line-height:1.5; color:#c3c7d3; margin:0 0 22px; }
+  .sh-chips { display:flex; flex-wrap:wrap; gap:10px; } .sh-chips span { border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.06); backdrop-filter:blur(4px); border-radius:999px; padding:7px 14px; font-size:13px; color:#d8dbe4; } .sh-chips b { color:#fff; }
+  @media (prefers-reduced-motion:reduce) { .sh-bg, .sim-hero2::after, .sim-hero2 .w, .sh-top, .sh-sub, .sh-chips span, .sh-ul .u2 { animation:none; } .sh-ul .u1 { animation:none; stroke-dashoffset:0; } }
+  @media (max-width:720px) { .sim-hero2 { padding:30px 16px 28px; } .sh-chips span { font-size:12px; padding:6px 11px; } }
+  .sh-race { display:flex; flex-direction:column; justify-content:center; gap:4px; width:46px; height:40px; padding:0 8px; border-radius:12px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); }
+  .sh-race i { display:block; height:5px; border-radius:3px; background:var(--c); transform-origin:left; animation:shRace 4.4s ease-in-out var(--d) infinite; }
+  @keyframes shRace { 0%,100% { transform:scaleX(.35); } 30% { transform:scaleX(1); } 65% { transform:scaleX(.6); } }
+  @media (prefers-reduced-motion:reduce) { .sh-race i { animation:none; } .sh-race i:nth-child(1) { transform:scaleX(1); } .sh-race i:nth-child(2) { transform:scaleX(.75); } .sh-race i:nth-child(3) { transform:scaleX(.55); } .sh-race i:nth-child(4) { transform:scaleX(.4); } }
 </style>
 </head>
 <body>
@@ -255,26 +315,35 @@
 </header>
 
 <main class="wrap" id="main" tabindex="-1">
-  <section class="hero sim-hero">
-    <img src="../assets/img/brand/favicon-ddtsr.png" alt="Decision Desk TSR" class="sim-hero-logo">
-    <div>
-      <div class="elects-kicker" style="margin-bottom:8px; background:var(--brand);">Decision Desk TSR · Custom Election Simulator</div>
-      <h1 id="raceTitle" style="font-size:clamp(24px,4.5vw,32px); margin:0;">Simulate your own election</h1>
+  <section class="sim-hero2" aria-labelledby="raceTitle">
+    <div class="sh-bg" aria-hidden="true"></div>
+    <div class="sh-in">
+      <div class="sh-top"><span class="sh-race" aria-hidden="true"><i style="--c:#ff4d6a;--d:0s"></i><i style="--c:#ffd400;--d:-1.1s"></i><i style="--c:#2fc9a0;--d:-2.2s"></i><i style="--c:#6aa8ff;--d:-3.3s"></i></span><span>Decision Desk TSR</span><i>Simulator</i></div>
+      <h1 id="raceTitle"><span class="w" style="--i:0">Simulate</span> <span class="w" style="--i:1">your</span> <span class="w" style="--i:2">own</span> <span class="w" style="--i:3"><em>election<svg class="sh-ul" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="shUl" x1="0" x2="1"><stop offset="0" stop-color="#ff4d6a"/><stop offset=".55" stop-color="#ffd400"/><stop offset="1" stop-color="#2fc9a0"/></linearGradient></defs><path class="u1" pathLength="1" d="M3 10C40 3 78 14 118 8S196 4 237 9" fill="none" stroke="url(#shUl)" stroke-width="6" stroke-linecap="round"/><path class="u2" pathLength="1" d="M3 10C40 3 78 14 118 8S196 4 237 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></em></span></h1>
+      <p class="sh-sub">Pick a field, choose how the votes count, and watch a full TSR election night unfold: ballots arrive on the real replay clock while calls and win odds update live.</p>
+      <div class="sh-chips"><span><b>3</b> voting methods</span><span><b>Real</b> replay timing</span><span><b>Live</b> win probability</span><span><b>Shareable</b> replays</span></div>
     </div>
   </section>
 
   <section class="sim-setup" id="setup">
-    <h3 style="margin:0 0 4px;font-family:var(--font-elects-display)">1 · Pick your candidates (2 or more)</h3>
-    <div class="small-muted">Strength comes from past TSR election results and party records.</div>
-    <input class="map-search" id="candSearch" type="text" placeholder="Search candidates…">
-    <div class="cand-grid" id="candGrid"></div>
-    <div class="picker-row">
-      <div class="field-row"><label>Turnout scenario</label><select id="scen"><option value="-1">Low</option><option value="0" selected>Typical (historical)</option><option value="1">High</option></select></div>
-      <div class="field-row"><label>Eligible voters (turnout base)</label><input id="elec" type="number" min="10" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius)"></div>
-      <div class="field-row"><label>Playback</label><select id="speed"><option value="10">Fast</option><option value="25" selected>Normal</option><option value="50">Slow</option></select></div>
+    <div class="ss-card">
+      <header class="ss-h"><span class="ss-n">1</span><div><h3>Pick your candidates</h3><p>Strength comes from past TSR election results and party records.</p></div><span class="ss-count" id="selCount">0 selected</span></header>
+      <input class="map-search ss-search" id="candSearch" type="text" placeholder="Search candidates…" aria-label="Search candidates">
+      <div class="cand-grid" id="candGrid" tabindex="0" aria-label="Candidates"></div>
     </div>
-    <div class="sim-odds" id="oddsBox"></div>
-    <button class="sim-run" id="runBtn" disabled>Run election night ▶</button>
+    <div class="ss-card">
+      <header class="ss-h"><span class="ss-n">2</span><div><h3>Set the rules</h3><p>How votes count, and how many people show up.</p></div></header>
+      <div class="ss-rules">
+        <div class="ss-box"><label class="ss-l">Voting method</label><div class="seg" id="method" role="radiogroup" aria-label="Voting method"><button type="button" role="radio" data-m="rcv" aria-checked="true">Ranked-choice</button><button type="button" role="radio" data-m="plurality" aria-checked="false">Plurality</button><button type="button" role="radio" data-m="two" aria-checked="false">Two-round</button></div><div class="ss-hint" id="methodHint"></div></div>
+        <div class="ss-box"><label class="ss-l" for="turn">Turnout adjustment</label><div class="ss-big" id="turnV"></div><input id="turn" type="range" min="-60" max="150" step="5" value="0" aria-label="Turnout adjustment, percent versus typical"><div class="ss-hint" id="turnHint"></div></div>
+        <div class="ss-box"><label class="ss-l" for="elec">Eligible voters</label><input id="elec" class="ss-in" aria-label="Eligible voters" type="number" min="10"><label class="ss-l" for="speed" style="margin-top:12px">Playback speed</label><select id="speed" class="ss-in" aria-label="Playback speed"><option value="10">Fast</option><option value="25" selected>Normal</option><option value="50">Slow</option></select></div>
+      </div>
+    </div>
+    <div class="ss-card ss-odds">
+      <header class="ss-h"><span class="ss-n">3</span><div><h3>Pre-election odds</h3><p>Updates as you change the field and the rules.</p></div></header>
+      <div id="oddsBox" class="sim-odds"></div>
+      <button class="sim-run" id="runBtn" disabled>Run election night ▶</button>
+    </div>
   </section>
 
   <div id="night" style="display:none">
@@ -283,7 +352,7 @@
     <div class="sim-controls" style="justify-content:center"><button class="sim-btn alt" id="skipBtn">Skip to results</button><button class="sim-btn alt" id="againBtn">Re-run same field</button><button class="sim-btn alt" id="shareBtn">Share link</button><button class="sim-btn alt" id="copyBtn">Copy results</button><button class="sim-btn" id="editBtn">Change candidates</button></div>
     <div class="stats-row">
       <div class="stat-box"><div class="label">Turnout</div><div class="value" id="statTurnout">—</div></div>
-      <div class="stat-box"><div class="label">% Reporting</div><div class="value" id="statReporting">—</div></div>
+      <div class="stat-box"><div class="label">% Reporting <span id="simClock" style="font-weight:600;opacity:.7"></span></div><div class="value" id="statReporting">—</div></div>
       <div class="stat-box"><div class="label">Votes In</div><div class="value" id="statVotesIn">—</div></div>
       <div class="stat-box"><div class="label">Est. Total Votes</div><div class="value" id="statVotesTotal">—</div></div>
     </div>
@@ -323,18 +392,22 @@ const tpct = x => (x * 100).toFixed(x < .1 ? 1 : 0) + '%'; // turnout is ~2% of 
 (async function boot() {
   let plain;
   [registry, results, geo, plain] = await Promise.all(['../data/registries.json', '../data/tsrelects-results.json', '../data/groups.geojson', '../data/plain-results.json'].map(u => fetch(u).then(r => r.json())));
+  ARR = await fetch('../data/arrivals.json').then(r => r.json()).catch(() => null);
   Lr = ES_learn(results, registry, geo, new Date(), plain.elections);
   [...results].sort((a, b) => b.date.localeCompare(a.date)).forEach(e => Object.values(e).forEach(rd => rd && rd.races && Object.values(rd.races).forEach(r => Object.values(r).forEach(g => Object.keys(g).forEach(id => { if (registry.candidates[id] && !latest[ES_canon(id)]) latest[ES_canon(id)] = id; })))));
   Object.keys(registry.candidates).forEach(id => { const c = ES_canon(id); if (c !== 'wi' && !canons.includes(c)) canons.push(c); });
   canons.forEach(c => { if (!latest[c]) latest[c] = Object.keys(registry.candidates).filter(i => ES_canon(i) === c).pop(); });
   canons.sort((a, b) => ES_score(Lr, b, registry.candidates[latest[b]].party).score - ES_score(Lr, a, registry.candidates[latest[a]].party).score);
-  $('elec').value = Lr.E;
+  $('elec').value = Lr.E; $('turn').value = 0;
   const qs = new URLSearchParams(location.search);
   (qs.get('c') || '').split(',').filter(Boolean).forEach(entry => { const [id, pty] = entry.split(':'), c = ES_canon(id); if (canons.includes(c)) { const rid = registry.candidates[id] ? id : latest[c]; sel.set(c, { id: rid, party: registry.parties[pty] ? pty : registry.candidates[rid].party }); } });
-  if (qs.get('sc')) $('scen').value = qs.get('sc'); if (qs.get('e')) $('elec').value = qs.get('e');
+  if (qs.get('sc') != null) $('turn').value = Math.round(+qs.get('sc') * Lr.sd / Lr.mu * 20) * 5; if (qs.get('t')) $('turn').value = qs.get('t'); if (qs.get('e')) $('elec').value = qs.get('e');
+  setMethod(METHODS[qs.get('m')] ? qs.get('m') : 'rcv'); turnShow();
+  document.querySelectorAll('#method button').forEach(b => b.onclick = () => { setMethod(b.dataset.m); odds(); });
+  $('turn').oninput = () => { turnShow(); odds(); }; $('turn').ondblclick = () => { $('turn').value = 0; turnShow(); odds(); };
   drawGrid(); odds();
   ['candSearch'].forEach(i => $(i).oninput = drawGrid);
-  ['scen', 'elec'].forEach(i => $(i).onchange = odds);
+  ['elec'].forEach(i => $(i).onchange = odds);
   $('runBtn').onclick = () => run(); $('againBtn').onclick = () => run(); $('shareBtn').onclick = share; $('copyBtn').onclick = copyResults;
   SMi = SM_create({ resultsLabel: 'Results', controls: $('smBar'), panel: $('districtPanel'), registry, olds: SM_olds(results), layer: () => layer, getNew: () => lastGv, partyOf: id => (S && S.cs.find(c => c.id === id) || {}).party, onExit: () => paint() }); $('skipBtn').onclick = skip;
   if (qs.get('go') && sel.size >= 2) run(+qs.get('s'));
@@ -348,7 +421,7 @@ function copyText(t, btn, msg) {
   function fallback() { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) { prompt('Copy this:', t); } a.remove(); }
 }
 function shareUrl() {
-  const q = new URLSearchParams({ c: S.cs.map(c => c.id + ':' + c.party).join(','), sc: $('scen').value, e: S.T.E, s: S.seed, go: 1 });
+  const q = new URLSearchParams({ c: S.cs.map(c => c.id + ':' + c.party).join(','), t: $('turn').value, m: S.T.method, e: S.T.E, s: S.seed, go: 1 });
   return location.origin + location.pathname + '?' + q;
 }
 function share() { if (S) copyText(shareUrl(), $('shareBtn'), 'Link copied ✓'); }
@@ -357,7 +430,7 @@ function copyResults() {
   const line = (rd, title) => { const t = tally({ ...rd, done: true }), T = Object.values(t.tot).reduce((a, b) => a + b, 0);
     return `**${title}** (${T} votes)\n` + Object.entries(t.tot).sort((a, b) => b[1] - a[1]).map(([id, v], i) => `${i + 1}. ${C(id)} (${pt(id)}) — ${v} (${T ? (v / T * 100).toFixed(1) : '0.0'}%)`).join('\n'); };
   const txt = ['**Decision Desk TSR — Custom Election Simulation**', S.rounds.map(r => line(r, r.name)).join('\n\n'),
-    `🏆 ${C(S.sim.winner)} wins${S.sim.outright ? ' outright' : ' the runoff'} · turnout ${tpct(S.sim.turnout)}`, `Replay it: ${shareUrl()}`].join('\n\n');
+    `🏆 ${C(S.sim.winner)} wins${' ' + winHow(S.sim)} · turnout ${tpct(S.sim.turnout)}`, `Replay it: ${shareUrl()}`].join('\n\n');
   copyText(txt, $('copyBtn'), 'Copied ✓');
 }
 function drawGrid() {
@@ -368,6 +441,7 @@ function drawGrid() {
     return `<div class="sim-cand ${on ? 'on' : ''}" data-c="${c}" style="--c:${rc.color}"><img src="${photo(id)}" alt=""><div class="n">${rc.name}<small>${on ? '' : pShort(rc.party) + ' · '}rating ${Math.max(1, Math.min(99, Math.round(50 + sc.score * 30)))}</small>
       ${on ? `<select data-p="${c}">${parties.map(p => `<option value="${p}" ${p === on.party ? 'selected' : ''}>${pShort(p)}</option>`).join('')}</select>` : ''}</div></div>`;
   }).join('');
+  $('selCount').textContent = sel.size + ' selected'; $('selCount').classList.toggle('ok', sel.size >= 2);
   $('candGrid').querySelectorAll('.sim-cand').forEach(el => el.onclick = e => {
     if (e.target.tagName === 'SELECT') return; const c = el.dataset.c;
     if (sel.has(c)) sel.delete(c); else sel.set(c, { id: latest[c], party: registry.candidates[latest[c]].party });
@@ -376,23 +450,40 @@ function drawGrid() {
   $('candGrid').querySelectorAll('select').forEach(s => s.onchange = () => { sel.get(s.dataset.p).party = s.value; odds(); });
 }
 const candList = () => [...sel].map(([canon, v]) => ({ id: v.id, canon, party: v.party }));
-const tParams = () => ES_turnoutParams(Lr, +$('scen').value, Math.max(10, +$('elec').value || Lr.E));
+let ARR = null; // real ballot arrival times (data/arrivals.json)
+let METHOD = 'rcv';
+const METHODS = { rcv: ['Ranked-choice (RCV)', 'Voters rank candidates. The weakest candidate is dropped round by round and their ballots move to the next choice until someone has a majority.'], plurality: ['Plurality', 'Most first-choice votes wins, even without a majority.'], two: ['Two-round', 'Over 50% wins outright; otherwise the top two go to a separate runoff.'] };
+const winHow = sim => sim.outright ? 'outright' : sim.method === 'plurality' ? 'by plurality' : sim.method === 'two' ? 'the runoff' : 'on ranked-choice rounds';
+function setMethod(m) { METHOD = m; document.querySelectorAll('#method button').forEach(b => b.setAttribute('aria-checked', b.dataset.m === m)); $('methodHint').textContent = METHODS[m][1]; }
+const turnMu = () => Math.min(.95, Math.max(.01, Lr.mu * (1 + (+$('turn').value || 0) / 100)));
+function turnShow() { const a = +$('turn').value; $('turnV').textContent = (a > 0 ? '+' : '') + a + '%'; $('turnHint').textContent = 'Typical ' + tpct(Lr.mu) + (a ? ' → ' + tpct(turnMu()) + ' · double-click to reset' : ' of eligible voters'); }
+const tParams = () => ES_turnoutParams(Lr, 0, Math.max(10, +$('elec').value || Lr.E), turnMu(), METHOD);
 function odds() {
   $('runBtn').disabled = sel.size < 2; clearTimeout(oddsT);
   if (sel.size < 2) { $('oddsBox').innerHTML = 'Select at least two candidates to see pre-election odds.'; return; }
   oddsT = setTimeout(() => {
     const cs = candList(), T = tParams(), o = ES_odds(Lr, cs, T, 1500), E = T.E;
-    $('oddsBox').innerHTML = `<b>Pre-election odds</b> · runoff likely ${pct(o.runoff, 0)} · expected turnout ${tpct(o.turnout.p50)} (~${Math.round(o.turnout.p50 * E)} votes; 80% range ${tpct(o.turnout.p10)}–${tpct(o.turnout.p90)})` +
-      [...cs].sort((a, b) => o.win[b.id] - o.win[a.id]).map(c => `<div class="district-row" style="padding:5px 0;border:0"><span class="swatch" style="background:${registry.candidates[c.id].color}"></span><span class="n">${registry.candidates[c.id].name} <span class="small-muted">${pShort(c.party)}</span></span><span class="v">${pct(o.win[c.id], 0)} win · ${pct(o.share[c.id], 0)} 1st-rd</span></div>`).join('');
+    const lead = Math.max(...cs.map(c => o.win[c.id])) || 1;
+    $('oddsBox').innerHTML = `<div class="od-chips">${METHOD === 'plurality' ? '' : `<span>${METHOD === 'rcv' ? 'Ranked-choice rounds' : 'Runoff'} likely <b>${pct(o.runoff, 0)}</b></span>`}<span>Expected turnout <b>${tpct(o.turnout.p50)}</b> · ~${Math.round(o.turnout.p50 * E)} votes</span><span>80% range ${tpct(o.turnout.p10)}–${tpct(o.turnout.p90)}</span></div>` +
+      [...cs].sort((a, b) => o.win[b.id] - o.win[a.id]).map(c => { const rc = registry.candidates[c.id]; return `<div class="od-row" style="--c:${rc.color}"><img src="${photo(c.id)}" alt=""><div class="od-n">${rc.name}<small>${pShort(c.party)}</small></div><div class="od-bar"><i style="width:${(o.win[c.id] / lead * 100).toFixed(1)}%;background:${rc.color}"></i></div><div class="od-p">${pct(o.win[c.id], 0)}</div><div class="od-s">${pct(o.share[c.id], 0)} 1st-choice</div></div>`; }).join('');
   }, 120);
 }
 
 function run(seed) {
   clearInterval(timer); const cs = candList(), T = tParams(), sd = (seed >>> 0) || ((Math.random() * 4294967296) >>> 0), r = ES_rng(sd);
-  const sim = ES_simulate(Lr, cs, T, r), gids = Lr.geoIds, mk = (key, name, votes, cids) => ({ key, name, votes, cids, tau: 0, done: false, st: Object.fromEntries(gids.map(g => [g, r() * .55])), du: Object.fromEntries(gids.map(g => [g, .25 + r() * .2])) });
+  const sim = ES_simulate(Lr, cs, T, r), gids = Lr.geoIds, mk = (key, name, votes, cids) => {
+    // ballot-level: every vote gets an arrival time drawn from the real replay timelines; a group's tally at any moment is the prefix of its shuffled ballots that have arrived
+    const tm = {}, cum = {};
+    gids.forEach(g => {
+      const a = []; cids.forEach(id => { for (let i = 0; i < votes[g][id]; i++) a.push(id); });
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      tm[g] = ES_arrivals(a.length, r, ARR); const c = {}; cids.forEach(id => { c[id] = new Uint32Array(a.length + 1); }); a.forEach((id, k) => cids.forEach(x => { c[x][k + 1] = c[x][k] + (x === id ? 1 : 0); })); cum[g] = c;
+    });
+    return { key, name, votes, cids, tau: 0, done: false, tm, cum };
+  };
   const finalists = sim.runoff ? Object.keys(sim.runoff[gids[0]]) : null;
   S = { sim, cs, T, seed: sd, hist: {}, view: 0, rounds: [mk('first', 'First Round', sim.first, cs.map(c => c.id))] };
-  if (sim.runoff) S.rounds.push(mk('runoff', 'Runoff', sim.runoff, finalists));
+  if (sim.runoff) S.rounds.push(mk('runoff', sim.method === 'rcv' ? 'Ranked-choice rounds' : 'Runoff', sim.runoff, finalists));
   S.rounds[0].started = true; mapSel = null;
   $('night').style.display = 'block'; $('raceTitle').textContent = 'Custom Election — Simulated'; $('night').scrollIntoView({ behavior: 'smooth' });
   initMap(); timer = setInterval(tick, 100); paint();
@@ -407,16 +498,20 @@ function skip() { S.rounds.forEach(r => { r.started = true; r.done = true; r.tau
 
 function tally(rd) {
   const gv = {}, tot = {}; let rep = 0, all = 0; rd.cids.forEach(id => tot[id] = 0);
-  Lr.geoIds.forEach(g => { const f = rd.done ? 1 : Math.floor(Math.min(1, Math.max(0, (rd.tau - rd.st[g]) / rd.du[g])) * 4) / 4; gv[g] = {}; let n = 0;
-    rd.cids.forEach(id => { const v = Math.floor(rd.votes[g][id] * f + 1e-9); gv[g][id] = v; tot[id] += v; n += rd.votes[g][id]; }); rep += f * n; all += n; });
-  return { gv, tot, rep: all ? rep / all : 1 };
+  const hrs = rd.done ? Infinity : ES_clock(rd.tau, ARR);
+  Lr.geoIds.forEach(g => {
+    const tm = rd.tm[g], n = tm.length; let lo = 0, hi = n; if (!rd.done) { while (lo < hi) { const m = (lo + hi) >> 1; if (tm[m] <= hrs) lo = m + 1; else hi = m; } } else lo = n;
+    gv[g] = {}; rd.cids.forEach(id => { const v = rd.cum[g][id][lo]; gv[g][id] = v; tot[id] += v; }); rep += lo; all += n;
+  });
+  return { gv, tot, rep: all ? rep / all : 1, hrs: rd.done ? null : hrs };
 }
 function status(rd, t) {
   const sorted = Object.entries(t.tot).sort((a, b) => b[1] - a[1]), T = sorted.reduce((a, x) => a + x[1], 0);
-  if (rd.done) return rd.key === 'first' && S.sim.runoff ? { s: 'runoff' } : { s: 'winner', w: S.sim.winner, outright: rd.key === 'first' };
+  if (rd.done) return rd.key === 'first' && S.sim.runoff ? { s: 'runoff' } : { s: 'winner', w: S.sim.winner, outright: rd.key === 'first' && S.sim.outright };
   if (t.rep < .6 || T < 8) return { s: 'uncalled' };
   const lead = sorted[0][1] - sorted[1][1], rem = T / t.rep - T, z = lead / Math.sqrt(T), sh = sorted[0][1] / T, se = 1.96 * Math.sqrt(.25 / T);
   if (rd.key === 'runoff') return (lead > rem || z > 2.5) ? { s: 'winner', w: sorted[0][0] } : { s: 'uncalled' };
+  if (S.sim.method === 'plurality') return (lead > rem || (t.rep >= .75 && z > 2.5)) ? { s: 'winner', w: sorted[0][0], outright: sh > .5 } : { s: 'uncalled' };
   if (t.rep >= .75 && sh - se > .5 && z > 2.5) return { s: 'winner', w: sorted[0][0], outright: true };
   if (t.rep >= .75 && sh + se < .5) return { s: 'runoff' };
   return { s: 'uncalled' };
@@ -427,10 +522,10 @@ function paint() {
   $('raceTabs').innerHTML = S.rounds.map((r, i) => r.started ? `<button class="race-tab-btn ${i === S.view ? 'active' : ''}" data-i="${i}">${r.name}</button>` : '').join('');
   $('raceTabs').querySelectorAll('button').forEach(b => b.onclick = () => { S.view = +b.dataset.i; paint(); });
   const wName = st.w ? C(st.w).name : '', title = 'Custom Election';
-  $('callBadgeSlot').innerHTML = st.s === 'winner' ? `<span class="call-badge winner">✓ ${wName} — ${st.outright ? 'called outright' : 'wins runoff'}</span>` : st.s === 'runoff' ? `<span class="call-badge runoff">Heads to runoff${rd.done && S.sim.runoff ? ': ' + S.rounds[1].cids.map(i => C(i).name).join(' vs ') : ''}</span>` : '<span class="call-badge uncalled">Race not yet called</span>';
-  $('statTurnout').textContent = tpct(est / E); $('statReporting').textContent = pct(t.rep); $('statVotesIn').textContent = T; $('statVotesTotal').textContent = est;
+  $('callBadgeSlot').innerHTML = st.s === 'winner' ? `<span class="call-badge winner">✓ ${wName} — ${st.outright ? 'called outright' : S.sim.method === 'plurality' ? 'wins by plurality' : S.sim.method === 'rcv' ? 'wins on ranked-choice rounds' : 'wins runoff'}</span>` : st.s === 'runoff' ? `<span class="call-badge runoff">${S.sim.method === 'rcv' ? 'Goes to ranked-choice rounds' : 'Heads to runoff'}${rd.done && S.sim.runoff ? (S.sim.method === 'rcv' && S.sim.elim.length ? ': ' + S.sim.elim.map(i => C(i).name).join(', ') + ' eliminated' : ': ' + S.rounds[1].cids.map(i => C(i).name).join(' vs ')) : ''}</span>` : '<span class="call-badge uncalled">Race not yet called</span>';
+  $('statTurnout').textContent = tpct(est / E); $('statReporting').textContent = pct(t.rep); $('simClock').textContent = t.hrs == null ? '' : '· hour ' + (t.hrs < 10 ? t.hrs.toFixed(1) : Math.round(t.hrs)); $('statVotesIn').textContent = T; $('statVotesTotal').textContent = est;
   const pb = $('projectedBanner');
-  if (st.s === 'winner') { pb.className = 'projected-banner show'; pb.innerHTML = `<div class="flag"><span>Projected Winner ✓</span><img class="flag-icon" src="../assets/img/brand/favicon-ddtsr.png" alt=""></div><div class="call-line"><div class="headline">${wName} wins ${title}</div><img src="${photo(st.w)}" alt=""></div>`; } else pb.className = 'projected-banner';
+  if (st.s === 'winner') { pb.className = 'projected-banner show'; pb.innerHTML = `<div class="flag"><span>Projected Winner ✓</span><img class="flag-icon" src="../assets/img/brand/dd-mark.svg" alt=""></div><div class="call-line"><div class="headline">${wName} wins ${title}</div><img src="${photo(st.w)}" alt=""></div>`; } else pb.className = 'projected-banner';
   $('nbcChart').innerHTML = Object.entries(t.tot).sort((a, b) => b[1] - a[1]).map(([id, v]) => { const c = C(id), p = T ? v / T : 0, lead = st.w === id;
     return `<div class="nbc-row ${lead ? 'leading' : ''}" style="${lead ? 'background:' + c.color : ''}"><div class="nbc-avatar"><img src="${photo(id)}" alt=""></div><div class="nbc-cand"><span class="nbc-name">${c.name}</span> <span class="nbc-party">(${party(id)})</span>${lead ? '<span class="nbc-check">✓</span>' : ''}</div>
       <div class="nbc-votes">${v}</div><div class="nbc-bar-track"><div class="nbc-bar-fill" style="width:${p * 100}%;background:${lead ? '#fff' : c.color}"></div></div><div class="nbc-pct">${pct(p)}</div></div>`; }).join('');

@@ -32,6 +32,24 @@ function TSR_electionType(e) {
   return 'Regular';
 }
 
+/**
+ * One short line of context for an election. A hand-written `description` on the election wins; otherwise a plain
+ * summary built only from the data ("Regular election · 23 Oct 2026 · 1 race · 22 votes"), so nothing is invented.
+ * Returns { text, hand }.
+ */
+function TSR_describe(e) {
+  if (!e) return { text: '', hand: false };
+  const d = typeof e.description === 'string' ? e.description.trim() : '';
+  if (d) return { text: d, hand: true };
+  const parts = [TSR_electionType(e) + ' election'], t = Date.parse(e.date);
+  if (isFinite(t)) parts.push(new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
+  const rd = TSR_getRoundData(e, 'first_round'), races = rd ? Object.keys(TSR_getRaces(rd)) : [], votes = rd ? TSR_roundVoteSum(rd) : 0;
+  if (races.length > 1) parts.push(races.length + ' races');
+  if (votes) parts.push(votes.toLocaleString('en-US') + ' vote' + (votes === 1 ? '' : 's'));
+  if (e.runoff_round && TSR_roundVoteSum(e.runoff_round) > 0) parts.push('went to a runoff');
+  return { text: parts.join(' · '), hand: false };
+}
+
 /** Sum of every vote in a round object (used to tell if a runoff round has actually been held yet). */
 function TSR_roundVoteSum(roundData) {
   if (!roundData) return 0;
@@ -61,12 +79,45 @@ function TSR_getRaces(roundData) {
 }
 
 /**
- * An election may carry `opens` and `closes` (ISO 8601 with offset). Between the two it is live, with no config flip needed.
- * Both are required: a lone `opens` is ignored so a half-filled record never sticks a finished election in live mode.
+ * The day before voting opens (`preview_hours`, default 24; 0 turns it off) the Wall can already stand in for Elects:
+ * an empty map, a countdown and the pre-election forecast. Needs `opens` and `closes`, like TSR_isOpen.
  */
+function TSR_isPreview(e, now) {
+  if (!e) return false; const t = now == null ? Date.now() : now, o = Date.parse(e.opens);
+  if (!isFinite(o) || !isFinite(Date.parse(e.closes))) return false;
+  const h = e.preview_hours == null ? 24 : Number(e.preview_hours);
+  return isFinite(h) && h > 0 && t < o && t >= o - h * 36e5;
+}
+
+/** True once every race in the first round has a call (a winner, or advancing to a runoff). */
+function TSR_allCalled(e) {
+  const rd = e && TSR_getRoundData(e, 'first_round'), races = rd ? Object.keys(TSR_getRaces(rd)) : [];
+  return races.length > 0 && races.every(r => !!TSR_getRaceCall(rd, r));
+}
+
+/**
+ * An election may carry `opens` and `closes` (ISO 8601 with offset). From `opens` it is live, with no config flip needed.
+ * Polls closing is when the counting gets interesting, so it stays live after `closes` until every race is called,
+ * capped at `grace_hours` after closing (default 2) so a race that is never called cannot hold it forever.
+ * After the last call it lingers `linger_minutes` (default 15, 0 to disable) when the calls carry a `calledAt` stamp.
+ * Both `opens` and `closes` are required: a lone one is ignored so a half-filled record never sticks an election in live mode.
+ */
+/** When the most recent first-round call went up (ms), from the admin-stamped `calledAt`; 0 when none is stamped. */
+function TSR_lastCallAt(e) {
+  const rd = e && TSR_getRoundData(e, 'first_round'); if (!rd) return 0;
+  return Object.keys(TSR_getRaces(rd)).reduce((m, r) => { const c = TSR_getRaceCall(rd, r), t = c && c.calledAt ? Date.parse(c.calledAt) : 0; return isFinite(t) && t > m ? t : m; }, 0);
+}
+
 function TSR_isOpen(e, now) {
   if (!e) return false; const t = now == null ? Date.now() : now, o = Date.parse(e.opens), c = Date.parse(e.closes);
-  return isFinite(o) && isFinite(c) && t >= o && t < c;
+  if (!isFinite(o) || !isFinite(c) || t < o) return false;
+  if (t < c) return true;
+  const g = e.grace_hours == null ? 2 : Number(e.grace_hours);
+  if (isFinite(g) && t < c + g * 36e5 && !TSR_allCalled(e)) return true;
+  // once the last race is called it lingers for `linger_minutes` (default 15) so viewers see the result land
+  // instead of the page dropping out of live mode the instant it does; needs a stamped `calledAt`
+  const l = e.linger_minutes == null ? 15 : Number(e.linger_minutes), last = TSR_lastCallAt(e);
+  return isFinite(l) && l > 0 && last > 0 && TSR_allCalled(e) && t < last + l * 6e4;
 }
 
 function TSR_getRaceCall(roundData, raceName) {

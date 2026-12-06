@@ -2,6 +2,11 @@
   "_comment": "Every polling dataset available on polls.html, most recent first.",
   "elections": [
     {
+      "id": "class2-2026-12",
+      "title": "December 2026 Class 2 Mod Election",
+      "order": "2026-12-01"
+    },
+    {
       "id": "class1-2026-10",
       "title": "Class 1 October 2026 Election",
       "order": "2026-10-19"

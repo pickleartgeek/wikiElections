@@ -71,12 +71,13 @@ const htmlPages = (dir = '') => fs.readdirSync(path.join(ROOT, dir), { withFileT
 
   p = await open('/elects/simulate.html');
   for (let i = 0; i < 3; i++) { await p.locator('#candGrid > *').nth(i).click(); await p.waitForTimeout(150); }
-  await p.click('#runBtn'); await p.waitForTimeout(800); await p.click('#skipBtn'); await p.waitForTimeout(1200);
+  await p.click('#runBtn'); await p.waitForTimeout(800); ok(/hour \d/i.test(await p.locator('#simClock').innerText()), 'Simulator counts ballots in on a real-time clock (arrival times from the replay data)'); await p.click('#skipBtn'); await p.waitForTimeout(1200);
   ok(await p.locator('#oddsPanel:not([hidden]) .odds-pill').count() === 1 && /final/i.test(await p.locator('#oddsPanel .odds-pill').innerText()), 'Simulator shows the win-probability meter and settles on Final'); ok(!p.errs.length, 'no errors' + (p.errs.length ? ': ' + p.errs[0] : '')); await p.ctx.close();
 
   console.log('3d. former mods toggle on the homepage');
+  p = await open('/index.html'); if (!(await p.locator('#tkApproval').count())) { console.log('  skip approval toggle (campaign mode: home shows the active-race hub instead)'); await p.ctx.close(); } else {
   p = await open('/index.html'); const before = await p.locator('#tkApproval .tk-row:not(.tk-hd)').count(); await p.locator('#tkApproval .tk-toggle').click(); await p.waitForTimeout(900);
-  ok(await p.locator('#tkApproval .tk-row:not(.tk-hd)').count() > before && await p.locator('#tkApproval .tk-seat:has-text("Former")').count() >= 1, 'toggle adds former moderators (tagged) to the board and graph'); ok(!p.errs.length, 'no errors'); await p.ctx.close();
+  ok(await p.locator('#tkApproval .tk-row:not(.tk-hd)').count() > before && await p.locator('#tkApproval .tk-seat:has-text("Former")').count() >= 1, 'toggle adds former moderators (tagged) to the board and graph'); ok(!p.errs.length, 'no errors'); await p.ctx.close(); }
 
   console.log('3c. approval pages');
   p = await open('/approval.html?mod=pag'); ok(/PickleArtGeek/.test(await p.locator('#pageTitle').innerText()), "Pickle's page is named after him, not the office");
@@ -123,7 +124,7 @@ const htmlPages = (dir = '') => fs.readdirSync(path.join(ROOT, dir), { withFileT
   await p.waitForSelector('#recapPanel:not([hidden])', { timeout: 60000 }).catch(() => {});
   ok(await p.isVisible('#recapPanel') && /Election recap/i.test(await p.textContent('#recapPanel')), 'finished election shows the recap box');
   ok(await p.locator('#recapPanel .fl-share button').count() === 2, 'recap has copy-link and save-image buttons');
-  const pre = await p.evaluate(async () => { const pf = await fetch('../data/elections/class2-2026-10.json').then(r => r.json()); const x = FL_preview({ pf, geo: geojsonCache, elections: allElections.filter(y => y.id !== 'class2-2026-10'), date: '2026-10-20', keys: ['tmf', 'mf1', 'fw2442'] }); return { share: x.o.share.tmf.mean, html: FL_previewHTML(x, k => k, k => '#888').length }; });
+  const pre = await p.evaluate(async () => { const pf = await fetch('../data/elections/class2-2026-10.json').then(r => r.json()); const x = FL_preview({ pf, geo: geojsonCache, elections: allElections.filter(y => y.id !== 'class2-2026-10'), date: '2026-10-20', keys: ['tmf', 'mf1', 'filipino'] }); return { share: x.o.share.tmf.mean, html: FL_previewHTML(x, k => k, k => '#888').length }; });
   ok(pre.share > 0.3 && pre.html > 500, 'pre-election outlook works with zero ballots counted'); await p.ctx.close();
   p = await open('/admin/index.html', D, async page => page.addInitScript(() => sessionStorage.setItem('wikiElections_admin_ok', '1')));
   await p.evaluate(() => { const t = [...document.querySelectorAll('button,a,.tab')].find(x => /article/i.test(x.textContent) && x.onclick); t && t.click(); });
@@ -187,10 +188,15 @@ const htmlPages = (dir = '') => fs.readdirSync(path.join(ROOT, dir), { withFileT
 
   console.log('9a. magic wall on a phone');
   p = await open('/elects/wall.html?election=class1-2026-10', { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
-  await p.waitForSelector('.w-cand', { timeout: 8000 });
+  await p.waitForSelector('#wMap .w-grp path', { timeout: 8000 });
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: no horizontal page overflow');
+  const vis = async sel => p.locator(sel).first().isVisible();
+  ok(await vis('#wTabs') && await vis('#wMap') && !(await vis('#wRail .w-cand')), 'phone tabs: Map tab shows the map only');
+  await p.tap('#wTabs [data-tab=cand]'); ok(await vis('#wRail .w-cand') && !(await vis('#wMap')), 'phone tabs: Candidates tab lists the candidates, map hidden');
+  await p.tap('#wTabs [data-tab=more]'); ok(/Overview/i.test(await p.locator('#wSide').innerText()) && !(await vis('#wMap')) && !(await vis('#wRail .w-cand')), 'phone tabs: Details tab shows overview');
+  await p.tap('#wTabs [data-tab=map]'); ok(await vis('#wMap'), 'phone tabs: back to the map');
   await p.tap('.w-grp[data-g="8"] path', { force: true }); await p.waitForTimeout(500);
-  ok(await p.evaluate(() => { const r = document.getElementById('wSide').getBoundingClientRect(); return document.getElementById('wSide').classList.contains('w-sheet') && r.bottom >= innerHeight - 2 && r.height < innerHeight * .5; }), 'phone: tapping a group opens a bottom sheet (not a panel off-screen)');
+  ok(await p.evaluate(() => { const r = document.getElementById('wSide').getBoundingClientRect(); return document.getElementById('wSide').classList.contains('w-sheet') && r.bottom >= innerHeight - 70 && r.bottom <= innerHeight - 40 && r.height < innerHeight * .5; }), 'phone: tapping a group opens a bottom sheet (not a panel off-screen)');
   await p.tap('#wClose'); ok(await p.evaluate(() => !document.getElementById('wSide').classList.contains('w-sheet')), 'phone: sheet closes');
   ok(!p.errs.length, 'phone wall: no errors' + (p.errs.length ? ': ' + p.errs[0] : '')); await p.ctx.close();
 
@@ -209,17 +215,38 @@ const htmlPages = (dir = '') => fs.readdirSync(path.join(ROOT, dir), { withFileT
   await p.waitForTimeout(800);
   ok(/\/elects\/wall/.test(p.url()), 'live election: /elects redirects to the Magic Wall (' + p.url().replace(/^https?:\/\/[^/]+/, '') + ')' + (p.errs.length ? ' ' + p.errs[0] : ''));
   await p.waitForSelector('.w-cand', { timeout: 8000 });
-  ok(await p.locator('#wLivePill').isVisible() && /Magic Wall/i.test(await p.locator('.w-brand small').innerText()), 'wall shows TSR Elects Magic Wall branding with a LIVE pill');
+  ok(await p.locator('#wLivePill').isVisible() && /LIVE/.test(await p.locator('#wLivePill').innerText()), 'wall shows a LIVE pill');
   ok(await p.locator('#wScrub.live').count() === 1 && await p.evaluate(() => __wall.tl === null), 'live mode: scrubber replaced by live bar, no replay');
   { const t = await p.locator('#wCall').innerText().catch(() => '?'); ok(/Race not yet called/.test(t), 'uncalled race says so (' + t + ')'); }
   ok(/turnout/.test(await p.locator('#wSide').innerText()), 'overview carries turnout');
   p._calls.on = true; await p.click('#wRefresh'); await p.waitForSelector('#wCallBanner.show', { timeout: 8000 });
   ok(/PROJECTED WINNER/.test(await p.locator('#wCallBanner').innerText()), 'a call appearing on refresh pops the big projected-winner banner');
   ok(/projected winner/i.test(await p.locator('#wCall').innerText()) && await p.locator('.w-tag:visible', { hasText: 'PROJECTED WINNER' }).count() >= 1, 'callout and rail show the call');
-  ok(await p.locator('#wOdds .w-orow').count() >= 2, 'win probability panel renders');
+  ok(await p.locator('#wOdds .w-dial').count() === 1 && await p.locator('#wOdds .w-dsides .pc').count() >= 1, 'win probability panel renders');
   await p.goto(origin + '/elects/?classic=1&election=class1-2026-10'); await p.waitForTimeout(1500);
   ok(/\/elects\/(\?|$)/.test(p.url().replace(origin, '')) && await p.locator('#electionSelect').count() === 1, '?classic=1 keeps the standard Elects page');
   ok(!p.errs.length, 'live wall: no errors' + (p.errs.length ? ': ' + p.errs[0] : '')); await p.ctx.close();
+
+  console.log('9e. pull-up viewer');
+  p = await open('/elects/wall.html?election=class2-2026-10'); await p.waitForSelector('#wPull', { timeout: 8000 });
+  await p.click('#wPull'); { const t = await p.locator('#wZoom').innerText(); ok(/now/i.test(t) && /\d+\.\d%/.test(t) && /previous/i.test(t) && /before that/i.test(t), 'pull-up: leader and runner-up percentages plus the last two elections'); }
+  await p.keyboard.press('Escape'); ok(await p.evaluate(() => document.getElementById('wZoom').hidden), 'pull-up: Esc closes it');
+  await p.dblclick('.w-grp[data-g="6"] path'); ok(/Group 6/.test(await p.locator('#wZoom').innerText()), 'pull-up: double-click a group opens it for that group');
+  await p.waitForSelector('#mFc:not([hidden])', { timeout: 8000 }); await p.click('#mFc'); ok(/pre-election forecast/.test(await p.locator('#wLegend').innerText()) && /^[+−]\d+$/.test((await p.locator('.w-glab[data-g="6"] .m').innerHTML()).trim()), 'vs forecast: finished elections can colour the map by the winner against the forecast, in points');
+  await p.evaluate(() => document.getElementById('mLead').click());
+  await p.click('#wPenBtn'); await p.keyboard.press('Escape'); ok(await p.evaluate(() => document.getElementById('wPen').hidden), 'pen: Esc leaves pen mode');
+  await p.click('#wZClose'); ok(!p.errs.length, 'pull-up: no errors' + (p.errs.length ? ': ' + p.errs[0] : '')); await p.ctx.close();
+
+  console.log('9d. election descriptions');
+  const descSetup = async page => { await page.route('**/data/tsrelects-results.json*', async r => { const j = await (await r.fetch()).json(); j.find(x => x.id === 'class2-2026-10').description = 'A test description of the election.'; r.fulfill({ json: j }); }); };
+  p = await open('/elects/?election=class2-2026-10', D, descSetup); await p.waitForSelector('#raceDesc', { timeout: 8000 }); await p.waitForTimeout(600);
+  ok(/A test description/.test(await p.locator('#raceDesc').innerText()), 'Elects shows the hand-written description');
+  const p2 = await open('/elects/?election=class1-2026-10'); await p2.waitForTimeout(800);
+  { const t = await p2.locator('#raceDesc').innerText(); ok(/^Regular election · \d+ \w+ 20\d\d/.test(t) && !/led|won/.test(t), 'without one, Elects shows a plain data line (' + t + ')'); } await p2.ctx.close();
+  await p.ctx.close();
+  p = await open('/elects/wall.html?election=class2-2026-10', D, descSetup); await p.waitForSelector('.w-cand', { timeout: 8000 });
+  ok(/A test description/.test(await p.locator('#wSide .w-desc').innerText()), 'Wall overview shows the description');
+  await p.ctx.close();
 
   console.log('9c. wall: rehearsal, stream, save image, tipping point, RCV rounds, opens/closes');
   p = await open('/elects/wall.html?rehearse=1&election=class1-2026-10');
@@ -256,7 +283,42 @@ const htmlPages = (dir = '') => fs.readdirSync(path.join(ROOT, dir), { withFileT
   ok(/Polls close in 2h|Polls close in 3h/.test(await p.locator('#wLiveClose').innerText()), 'live bar counts down to polls closing: ' + (await p.locator('#wLiveClose').innerText()));
   await p.ctx.close();
   p = await open('/elects/?election=class1-2026-10', D, openSetup(-5, -1)); await p.waitForTimeout(800);
-  ok(/\/elects\/(\?|$)/.test(p.url().replace(origin, '')), 'opens/closes: after closing, /elects is the normal page again');
+  ok(/\/elects\/(\?|$)/.test(p.url().replace(origin, '')), 'opens/closes: closed and every race called -> /elects is the normal page again');
+  await p.ctx.close();
+  const preSetup = (opensIn, extra) => async page => { await page.route('**/data/tsrelects-results.json*', async r => { const j = await (await r.fetch()).json(), e = j.find(x => x.id === 'class1-2026-10'); e.opens = new Date(Date.now() + opensIn * 36e5).toISOString(); e.closes = new Date(Date.now() + (opensIn + 24) * 36e5).toISOString(); const z = o => { Object.keys(o).forEach(k => typeof o[k] === 'number' ? o[k] = 0 : z(o[k])); }; Object.values(e.first_round.races).forEach(z); e.first_round.race_calls = {}; delete e.runoff_round; Object.assign(e, extra || {}); r.fulfill({ json: j }); }); };
+  p = await open('/elects/?election=class1-2026-10', D, preSetup(5)); await p.waitForTimeout(800);
+  ok(/\/elects\/wall/.test(p.url()), 'pre-election: the day before voting, /elects hands over to the Wall');
+  await p.waitForSelector('#wMap .w-grp path', { timeout: 8000 });
+  ok(/UP NEXT/.test(await p.locator('#wLivePill').innerText()) && /Polls open in (4|5)h/.test(await p.locator('#wLiveClose').innerText()), 'pre-election: UP NEXT pill and a countdown');
+  ok(/the map fills in/.test(await p.locator('#wCall').innerText()) && await p.locator('#wRail .w-cand').count() >= 2, 'pre-election: empty map with the candidates listed');
+  await p.waitForTimeout(2500); ok(!(await p.locator('#wOdds').innerText()).trim() && await p.evaluate(() => !document.querySelector('.w-grp path').style.fill), 'pre-election: no forecast, map stays empty until ballots arrive');
+  ok(!p.errs.length, 'pre-election: no errors' + (p.errs.length ? ': ' + p.errs[0] : '')); await p.ctx.close();
+  p = await open('/elects/?election=class1-2026-10', D, preSetup(30)); await p.waitForTimeout(800);
+  ok(/\/elects\/(\?|$)/.test(p.url().replace(origin, '')), 'pre-election: more than a day out, Elects is untouched');
+  await p.ctx.close();
+  p = await open('/elects/?election=class1-2026-10', D, preSetup(5, { preview_hours: 0 })); await p.waitForTimeout(800);
+  ok(/\/elects\/(\?|$)/.test(p.url().replace(origin, '')), 'pre-election: preview_hours 0 turns the preview off');
+  await p.ctx.close();
+  const uncalled = (close_, extra) => async page => { await page.route('**/data/tsrelects-results.json*', async r => { const j = await (await r.fetch()).json(), e = j.find(x => x.id === 'class1-2026-10'); e.opens = new Date(Date.now() - 6 * 36e5).toISOString(); e.closes = new Date(Date.now() + close_ * 36e5).toISOString(); e.first_round.race_calls = {}; Object.assign(e, extra || {}); r.fulfill({ json: j }); }); };
+  p = await open('/elects/?election=class1-2026-10', D, uncalled(-1)); await p.waitForTimeout(800);
+  ok(/\/elects\/wall/.test(p.url()), 'opens/closes: polls closed but races uncalled -> the Wall stays up');
+  await p.waitForSelector('#wLiveClose', { timeout: 8000 }); ok(/waiting on calls/.test(await p.locator('#wLiveClose').innerText()), 'live bar says polls closed, waiting on calls');
+  await p.ctx.close();
+  p = await open('/elects/?election=class1-2026-10', D, uncalled(-3)); await p.waitForTimeout(800);
+  ok(/\/elects\/(\?|$)/.test(p.url().replace(origin, '')), 'opens/closes: the 2 h cap hands back to Elects even if uncalled');
+  await p.ctx.close();
+  const calledAgo = (mins, extra) => async page => { await page.route('**/data/tsrelects-results.json*', async r => { const j = await (await r.fetch()).json(), e = j.find(x => x.id === 'class1-2026-10'); e.opens = new Date(Date.now() - 8 * 36e5).toISOString(); e.closes = new Date(Date.now() - 4 * 36e5).toISOString(); Object.values(e.first_round.race_calls).forEach(c => { c.calledAt = new Date(Date.now() - mins * 6e4).toISOString(); }); Object.assign(e, extra || {}); r.fulfill({ json: j }); }); };
+  p = await open('/elects/?election=class1-2026-10', D, calledAgo(3)); await p.waitForTimeout(800);
+  ok(/\/elects\/wall/.test(p.url()), 'opens/closes: just after the last call the Wall lingers instead of dropping out of live');
+  await p.ctx.close();
+  p = await open('/elects/?election=class1-2026-10', D, calledAgo(30)); await p.waitForTimeout(800);
+  ok(/\/elects\/(\?|$)/.test(p.url().replace(origin, '')), 'opens/closes: the linger ends 15 min after the last call');
+  await p.ctx.close();
+  p = await open('/elects/?election=class1-2026-10', D, calledAgo(3, { linger_minutes: 0 })); await p.waitForTimeout(800);
+  ok(/\/elects\/(\?|$)/.test(p.url().replace(origin, '')), 'opens/closes: linger_minutes 0 turns the linger off');
+  await p.ctx.close();
+  p = await open('/elects/?election=class1-2026-10', D, uncalled(-1, { grace_hours: 0 })); await p.waitForTimeout(800);
+  ok(/\/elects\/(\?|$)/.test(p.url().replace(origin, '')), 'opens/closes: grace_hours 0 ends it at closes');
   await p.ctx.close();
 
   await browser.close(); server.close(); console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed'); process.exit(fails ? 1 : 0);

@@ -150,9 +150,9 @@ function normaliseNewExport(raw) {
   );
 
   const options = optionRows.map((row, i) => ({
-    id: `opt_${i}`,
-    name: String(row[0])
-  }));
+  id: `opt_${i}`,
+  name: String(row[0]).split(/\s+—\s+/)[0].trim()
+}));
 
   const totalRow = rows.find(row =>
     Array.isArray(row) && row[0] === 'Total ballots cast'

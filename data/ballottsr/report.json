@@ -1,14 +1,12 @@
 {
-  "unmapped": [],
+  "unmapped": [
+    "poll_t3_1y9s9os_1796094863720 -> class2-2026-12: MaxFlares (Indy) (=mf1, not in this field)"
+  ],
   "skippedPolls": [
     "poll_t3_1x6whop_1792095771387 \"Class 1 Poll\": options don't match class1-2026-10 field: Junglejumpersfan (=tmf, not in this field), Paleolithic-Money91 (=pm, not in this field)",
     "poll_t3_1x6wjd2_1792095869473 \"Class 2 Poll\": options don't match class2-2026-10 field: Disguised_VW_Beetle (=dvwb, not in this field), One-Community-3753 (=oc, not in this field)",
     "poll_t3_1x97pls_1792341581310 \"Class 1 Poll\": options don't match class1-2026-10 field: u/JungleJumpersfan (=tmf, not in this field)",
-    "poll_t3_1xdlv73_1792780118400 \"Which person would you prefer be Prime Minister?\": RCV first-round results unavailable in export",
-    "poll_t3_1xmbqp3_1793658836326 \"Way Too Early Class 2 Poll\": RCV first-round results unavailable in export",
-    "poll_t3_1xp32tf_1793937111228 \"2026 United States Senate election in Maine\": RCV first-round results unavailable in export",
-    "poll_t3_1y9s9os_1796094863720 \"Class 2 Poll\": RCV first-round results unavailable in export",
-    "poll_t3_1yfatxm_1796668579486 \"Class 2 Mod Election Poll\": RCV first-round results unavailable in export"
+    "poll_t3_1yfatxm_1796668579486 \"Class 2 Mod Election Poll\": options don't match class2-2026-12 field: u/Disguised_VW_Beetle — Beetle's Spinroom, u/iowa-orangejuice — Unaffiliated, u/gunsmokexeon — Advertising Dianaland Party, u/Filipinowonderer2442 — The Spinner Party, u/eireannleft — Unaffiliated, u/Max_flares — Montana Independence Party"
   ],
   "skippedElections": [
     "poll_t3_1xdh8jo_1792769780435 \"Official Class 1 Election + Ballot Propositions\": resultsEmbargoed -- not published"

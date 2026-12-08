@@ -31,7 +31,7 @@
       "status": "open",
       "ballots": 10,
       "included": false,
-      "reason": "RCV first-round results unavailable in export"
+      "reason": "options don't match class2-2026-12 field: u/Disguised_VW_Beetle — Beetle's Spinroom, u/iowa-orangejuice — Unaffiliated, u/gunsmokexeon — Advertising Dianaland Party, u/Filipinowonderer2442 — The Spinner Party, u/eireannleft — Unaffiliated, u/Max_flares — Montana Independence Party"
     },
     {
       "id": "poll_t3_1y9s9os_1796094863720",
@@ -41,8 +41,14 @@
       "method": "rcv",
       "status": "closed",
       "ballots": 10,
-      "included": false,
-      "reason": "RCV first-round results unavailable in export"
+      "included": true,
+      "electionId": "class2-2026-12",
+      "pollster": "Representative-Fee65",
+      "shares": {
+        "filipino": 0.3,
+        "tmf": 0.4,
+        "dvwb": 0.1
+      }
     },
     {
       "id": "poll_t3_1y5bk06_1795623879399",
@@ -97,7 +103,7 @@
       "status": "open",
       "ballots": 17,
       "included": false,
-      "reason": "RCV first-round results unavailable in export"
+      "reason": "not a class race poll"
     },
     {
       "id": "poll_t3_1xlj5fi_1793579695639",
@@ -118,8 +124,14 @@
       "method": "rcv",
       "status": "open",
       "ballots": 9,
-      "included": false,
-      "reason": "RCV first-round results unavailable in export"
+      "included": true,
+      "electionId": "class2-2026-12",
+      "pollster": "Representative-Fee65",
+      "shares": {
+        "filipino": 0.4444,
+        "tmf": 0.4444,
+        "dvwb": 0.1111
+      }
     },
     {
       "id": "poll_t3_1xkkbju_1793478060523",
@@ -174,7 +186,7 @@
       "status": "open",
       "ballots": 12,
       "included": false,
-      "reason": "RCV first-round results unavailable in export"
+      "reason": "not a class race poll"
     },
     {
       "id": "poll_t3_1xct991_1792699597158",

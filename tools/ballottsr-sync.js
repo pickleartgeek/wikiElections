@@ -235,13 +235,11 @@ function normaliseNewExport(raw) {
       groupBallotCount,
       groupWinners
     } : {}),
-    ...(method === 'fptp' ? {
-      rounds: [{
-        round: 1,
-        tallies,
-        exhausted: 0
-      }]
-    } : {})
+    rounds: [{
+  round: 1,
+  tallies,
+  exhausted: 0
+  }]
   };
 
   return {

@@ -142,6 +142,12 @@ const isManaged = el => (cfg.managed || []).includes(el.id) || (el.polls || []).
 function parsePolls(raw, report, stats) {
   const elections = loadElections(), parsed = [], byElection = {};
   raw.filter(p => !isOfficial(p)).forEach(p => {
+    if (!Number.isFinite(new Date(p.createdAt).getTime())) {
+    report.skippedPolls.push(
+    `${p.id} "${p.title}": invalid createdAt`
+    );
+  return;
+    }
     const rec = { id: p.id, title: p.title, createdBy: p.createdBy, date: isoDate(p.createdAt), method: p.method, status: p.status, ballots: (p.tally || {}).totalBallots || 0, included: false };
     const skip = why => { rec.reason = why; parsed.push(rec); if (!/^not a class|hypothetical|embargo|already held|no ballots|excluded|not a vote-intention/.test(why)) report.skippedPolls.push(`${p.id} "${p.title}": ${why}`); };
     const cls = classOf(p.title);
@@ -201,6 +207,12 @@ function parseElections(raw, report, stats) {
   const elections = loadElections(), results = [], official = [];
   let baseResults = []; try { baseResults = readJSON(P('data', 'tsrelects-results.json')); } catch (e) {}
   raw.filter(isOfficial).forEach(p => {
+    if (!Number.isFinite(new Date(p.createdAt).getTime())) {
+    report.skippedElections.push(
+    `${p.id} "${p.title}": invalid createdAt`
+  );
+  return;
+  }
     const t = p.tally || {}, nm = Object.fromEntries(p.options.map(o => [o.id, o.name]));
     const rec = { id: p.id, title: p.title, createdBy: p.createdBy, date: isoDate(p.createdAt), method: p.method, status: p.status, ballots: t.totalBallots || 0 };
     if (p.resultsEmbargoed) { report.skippedElections.push(`${p.id} "${p.title}": resultsEmbargoed -- not published`); return; }
@@ -259,6 +271,13 @@ if (arg('resolve', false)) {
   const report = { unmapped: [], skippedPolls: [], skippedElections: [], crossChecks: [] };
   await mirror(stats);
   const raw = readRaw();
+  raw.forEach(p => {
+  if (!Number.isFinite(new Date(p.createdAt).getTime())) {
+    console.error(
+      `[ballottsr] INVALID DATE: ${p.id} | ${p.title} | createdAt=${JSON.stringify(p.createdAt)}`
+    );
+  }
+});
   if (KIND !== 'elections') parsePolls(raw, report, stats);
   if (KIND !== 'polls') parseElections(raw, report, stats);
   // report keeps the other kind's findings when only one kind runs

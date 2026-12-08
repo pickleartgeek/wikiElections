@@ -1,28 +1,6 @@
 {
   "polls": [
     {
-      "id": "poll_t3_1xkkdta_1793478198233",
-      "title": "Who will polls overestimate?",
-      "createdBy": "PickleArtGeek",
-      "date": "2026-10-31",
-      "method": "fptp",
-      "status": "closed",
-      "ballots": 18,
-      "included": false,
-      "reason": "not a class race poll"
-    },
-    {
-      "id": "poll_t3_1xhkq0m_1793184664966",
-      "title": "How much do you approve of US President Donald Trump?",
-      "createdBy": "PickleArtGeek",
-      "date": "2026-10-28",
-      "method": "fptp",
-      "status": "closed",
-      "ballots": 19,
-      "included": false,
-      "reason": "not a class race poll"
-    },
-    {
       "id": "poll_t3_1xdloqc_1792779592099",
       "title": "Which party do you trust more to lead government?",
       "createdBy": "wiptes167",
@@ -30,17 +8,6 @@
       "method": "fptp",
       "status": "closed",
       "ballots": 14,
-      "included": false,
-      "reason": "not a class race poll"
-    },
-    {
-      "id": "poll_t3_1xdlv73_1792780118400",
-      "title": "Which person would you prefer be Prime Minister?",
-      "createdBy": "wiptes167",
-      "date": "2026-10-23",
-      "method": "rcv",
-      "status": "closed",
-      "ballots": 12,
       "included": false,
       "reason": "not a class race poll"
     },

@@ -1,0 +1,191 @@
+{
+  "poll": {
+    "id": "poll_t3_1y5bk06_1795623879399",
+    "title": "How do you view the electoral prospects of Democrats in 2027?",
+    "method": "fptp",
+    "status": "open",
+    "createdBy": "PickleArtGeek",
+    "official": false
+  },
+  "tables": [
+    {
+      "name": "Overall Results",
+      "rows": [
+        [
+          "Option",
+          "Votes",
+          "Vote Share %",
+          "Winner"
+        ],
+        [
+          "Democrats win all 3 gubernatorial elections",
+          13,
+          28.89,
+          ""
+        ],
+        [
+          "Democrats win 2 gubernatorial elections",
+          20,
+          44.44,
+          "Winner"
+        ],
+        [
+          "Democrats win 1 gubernatorial election",
+          10,
+          22.22,
+          ""
+        ],
+        [
+          "Democrats win 0 gubernatorial elections",
+          2,
+          4.44,
+          ""
+        ],
+        [],
+        [
+          "Total ballots cast",
+          45
+        ],
+        [
+          "Method",
+          "FPTP"
+        ]
+      ]
+    },
+    {
+      "name": "By Group",
+      "rows": [
+        [
+          "Group",
+          "Ballots Cast",
+          "Democrats win all 3 gubernatorial elections Votes",
+          "Democrats win all 3 gubernatorial elections %",
+          "Democrats win 2 gubernatorial elections Votes",
+          "Democrats win 2 gubernatorial elections %",
+          "Democrats win 1 gubernatorial election Votes",
+          "Democrats win 1 gubernatorial election %",
+          "Democrats win 0 gubernatorial elections Votes",
+          "Democrats win 0 gubernatorial elections %",
+          "Winner"
+        ],
+        [
+          1,
+          6,
+          2,
+          33.33,
+          2,
+          33.33,
+          2,
+          33.33,
+          0,
+          0,
+          ""
+        ],
+        [
+          2,
+          3,
+          0,
+          0,
+          3,
+          100,
+          0,
+          0,
+          0,
+          0,
+          "Democrats win 2 gubernatorial elections"
+        ],
+        [
+          3,
+          4,
+          2,
+          50,
+          1,
+          25,
+          1,
+          25,
+          0,
+          0,
+          "Democrats win all 3 gubernatorial elections"
+        ],
+        [
+          4,
+          5,
+          3,
+          60,
+          1,
+          20,
+          1,
+          20,
+          0,
+          0,
+          "Democrats win all 3 gubernatorial elections"
+        ],
+        [
+          5,
+          7,
+          4,
+          57.14,
+          1,
+          14.29,
+          2,
+          28.57,
+          0,
+          0,
+          "Democrats win all 3 gubernatorial elections"
+        ],
+        [
+          6,
+          3,
+          0,
+          0,
+          2,
+          66.67,
+          0,
+          0,
+          1,
+          33.33,
+          "Democrats win 2 gubernatorial elections"
+        ],
+        [
+          7,
+          5,
+          1,
+          20,
+          1,
+          20,
+          3,
+          60,
+          0,
+          0,
+          "Democrats win 1 gubernatorial election"
+        ],
+        [
+          8,
+          9,
+          1,
+          11.11,
+          6,
+          66.67,
+          1,
+          11.11,
+          1,
+          11.11,
+          "Democrats win 2 gubernatorial elections"
+        ],
+        [
+          9,
+          3,
+          0,
+          0,
+          3,
+          100,
+          0,
+          0,
+          0,
+          0,
+          "Democrats win 2 gubernatorial elections"
+        ]
+      ]
+    }
+  ]
+}

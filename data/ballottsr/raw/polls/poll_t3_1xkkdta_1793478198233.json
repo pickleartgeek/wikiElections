@@ -1,116 +1,172 @@
 {
-  "id": "poll_t3_1xkkdta_1793478198233",
-  "title": "Who will polls overestimate?",
-  "createdBy": "PickleArtGeek",
-  "createdAt": 1793478198233,
-  "permalink": "https://reddit.com/r/thespinroom/comments/t3_1xkkdta",
-  "method": "fptp",
-  "isOfficialElection": false,
-  "status": "closed",
-  "votingClosesAt": 1793650998233,
-  "propositionsOnly": false,
-  "options": [
-    {
-      "id": "opt_0_0rcdla",
-      "name": "Overestimate Democrats by 5 or more",
-      "color": "#e9141d"
-    },
-    {
-      "id": "opt_1_rzdl97",
-      "name": "Overestimate Democrats by 2 or more",
-      "color": "#f2a38f"
-    },
-    {
-      "id": "opt_2_1q10mp",
-      "name": "No systemic polling error",
-      "color": "#edce2f"
-    },
-    {
-      "id": "opt_3_lor6bb",
-      "name": "Overestimate Republicans by 2 or more",
-      "color": "#0087dc"
-    },
-    {
-      "id": "opt_4_5py16o",
-      "name": "Overestimate Republicans by 5 or more",
-      "color": "#0015bc"
-    }
-  ],
-  "propositions": [],
-  "resultsEmbargoed": false,
-  "tally": {
+  "poll": {
+    "id": "poll_t3_1xkkdta_1793478198233",
+    "title": "Who will polls overestimate?",
     "method": "fptp",
-    "totalBallots": 18,
-    "finalPct": {
-      "opt_0_0rcdla": 5.555555555555555,
-      "opt_1_rzdl97": 61.111111111111114,
-      "opt_2_1q10mp": 22.22222222222222,
-      "opt_3_lor6bb": 11.11111111111111,
-      "opt_4_5py16o": 0
-    },
-    "winnerId": "opt_1_rzdl97",
-    "cacheVersion": 2,
-    "groupWinners": {
-      "4": "opt_2_1q10mp",
-      "5": "opt_1_rzdl97",
-      "6": "opt_1_rzdl97",
-      "7": "opt_1_rzdl97",
-      "8": "opt_2_1q10mp",
-      "9": "opt_2_1q10mp"
-    },
-    "groupPct": {
-      "4": {
-        "opt_0_0rcdla": 0,
-        "opt_1_rzdl97": 33.33333333333333,
-        "opt_2_1q10mp": 66.66666666666666,
-        "opt_3_lor6bb": 0,
-        "opt_4_5py16o": 0
-      },
-      "5": {
-        "opt_0_0rcdla": 20,
-        "opt_1_rzdl97": 60,
-        "opt_2_1q10mp": 0,
-        "opt_3_lor6bb": 20,
-        "opt_4_5py16o": 0
-      },
-      "6": {
-        "opt_0_0rcdla": 0,
-        "opt_1_rzdl97": 100,
-        "opt_2_1q10mp": 0,
-        "opt_3_lor6bb": 0,
-        "opt_4_5py16o": 0
-      },
-      "7": {
-        "opt_0_0rcdla": 0,
-        "opt_1_rzdl97": 100,
-        "opt_2_1q10mp": 0,
-        "opt_3_lor6bb": 0,
-        "opt_4_5py16o": 0
-      },
-      "8": {
-        "opt_0_0rcdla": 0,
-        "opt_1_rzdl97": 0,
-        "opt_2_1q10mp": 50,
-        "opt_3_lor6bb": 50,
-        "opt_4_5py16o": 0
-      },
-      "9": {
-        "opt_0_0rcdla": 0,
-        "opt_1_rzdl97": 0,
-        "opt_2_1q10mp": 100,
-        "opt_3_lor6bb": 0,
-        "opt_4_5py16o": 0
-      }
-    },
-    "groupBallotCount": {
-      "4": 3,
-      "5": 5,
-      "6": 3,
-      "7": 4,
-      "8": 2,
-      "9": 1
-    }
+    "status": "open",
+    "createdBy": "PickleArtGeek",
+    "official": false
   },
-  "propositionResults": {},
-  "exitPoll": null
+  "tables": [
+    {
+      "name": "Overall Results",
+      "rows": [
+        [
+          "Option",
+          "Votes",
+          "Vote Share %",
+          "Winner"
+        ],
+        [
+          "Overestimate Democrats by 5 or more",
+          1,
+          5.56,
+          ""
+        ],
+        [
+          "Overestimate Democrats by 2 or more",
+          11,
+          61.11,
+          "Winner"
+        ],
+        [
+          "No systemic polling error",
+          4,
+          22.22,
+          ""
+        ],
+        [
+          "Overestimate Republicans by 2 or more",
+          2,
+          11.11,
+          ""
+        ],
+        [
+          "Overestimate Republicans by 5 or more",
+          0,
+          0,
+          ""
+        ],
+        [],
+        [
+          "Total ballots cast",
+          18
+        ],
+        [
+          "Method",
+          "FPTP"
+        ]
+      ]
+    },
+    {
+      "name": "By Group",
+      "rows": [
+        [
+          "Group",
+          "Ballots Cast",
+          "Overestimate Democrats by 5 or more Votes",
+          "Overestimate Democrats by 5 or more %",
+          "Overestimate Democrats by 2 or more Votes",
+          "Overestimate Democrats by 2 or more %",
+          "No systemic polling error Votes",
+          "No systemic polling error %",
+          "Overestimate Republicans by 2 or more Votes",
+          "Overestimate Republicans by 2 or more %",
+          "Overestimate Republicans by 5 or more Votes",
+          "Overestimate Republicans by 5 or more %",
+          "Winner"
+        ],
+        [
+          4,
+          3,
+          0,
+          0,
+          1,
+          33.33,
+          2,
+          66.67,
+          0,
+          0,
+          0,
+          0,
+          "No systemic polling error"
+        ],
+        [
+          5,
+          5,
+          1,
+          20,
+          3,
+          60,
+          0,
+          0,
+          1,
+          20,
+          0,
+          0,
+          "Overestimate Democrats by 2 or more"
+        ],
+        [
+          6,
+          3,
+          0,
+          0,
+          3,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "Overestimate Democrats by 2 or more"
+        ],
+        [
+          7,
+          4,
+          0,
+          0,
+          4,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "Overestimate Democrats by 2 or more"
+        ],
+        [
+          8,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          50,
+          1,
+          50,
+          0,
+          0,
+          ""
+        ],
+        [
+          9,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          100,
+          0,
+          0,
+          0,
+          0,
+          "No systemic polling error"
+        ]
+      ]
+    }
+  ]
 }

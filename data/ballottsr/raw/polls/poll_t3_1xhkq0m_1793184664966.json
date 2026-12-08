@@ -1,134 +1,202 @@
 {
-  "id": "poll_t3_1xhkq0m_1793184664966",
-  "title": "How much do you approve of US President Donald Trump?",
-  "createdBy": "PickleArtGeek",
-  "createdAt": 1793184664966,
-  "permalink": "https://reddit.com/r/thespinroom/comments/t3_1xhkq0m",
-  "method": "fptp",
-  "isOfficialElection": false,
-  "status": "closed",
-  "votingClosesAt": 1793357464966,
-  "propositionsOnly": false,
-  "options": [
-    {
-      "id": "opt_0_3szwtk",
-      "name": "Strongly approve",
-      "color": "#345e1e"
-    },
-    {
-      "id": "opt_1_davozp",
-      "name": "Approve",
-      "color": "#32a852"
-    },
-    {
-      "id": "opt_2_78ioat",
-      "name": "Unsure / Neutral",
-      "color": "#bcc0c2"
-    },
-    {
-      "id": "opt_3_coyp77",
-      "name": "Disapprove",
-      "color": "#b71212"
-    },
-    {
-      "id": "opt_4_8jg0v9",
-      "name": "Strongly disapprove",
-      "color": "#4d0000"
-    }
-  ],
-  "propositions": [],
-  "resultsEmbargoed": false,
-  "tally": {
+  "poll": {
+    "id": "poll_t3_1xhkq0m_1793184664966",
+    "title": "How much do you approve of US President Donald Trump?",
     "method": "fptp",
-    "totalBallots": 19,
-    "finalPct": {
-      "opt_0_3szwtk": 0,
-      "opt_1_davozp": 5.263157894736842,
-      "opt_2_78ioat": 0,
-      "opt_3_coyp77": 5.263157894736842,
-      "opt_4_8jg0v9": 89.47368421052632
-    },
-    "winnerId": "opt_4_8jg0v9",
-    "cacheVersion": 2,
-    "groupWinners": {
-      "1": "opt_4_8jg0v9",
-      "3": "opt_4_8jg0v9",
-      "4": "opt_4_8jg0v9",
-      "5": "opt_4_8jg0v9",
-      "6": "opt_4_8jg0v9",
-      "7": "opt_3_coyp77",
-      "8": "opt_4_8jg0v9",
-      "9": "opt_4_8jg0v9"
-    },
-    "groupPct": {
-      "1": {
-        "opt_0_3szwtk": 0,
-        "opt_1_davozp": 20,
-        "opt_2_78ioat": 0,
-        "opt_3_coyp77": 0,
-        "opt_4_8jg0v9": 80
-      },
-      "3": {
-        "opt_0_3szwtk": 0,
-        "opt_1_davozp": 0,
-        "opt_2_78ioat": 0,
-        "opt_3_coyp77": 0,
-        "opt_4_8jg0v9": 100
-      },
-      "4": {
-        "opt_0_3szwtk": 0,
-        "opt_1_davozp": 0,
-        "opt_2_78ioat": 0,
-        "opt_3_coyp77": 0,
-        "opt_4_8jg0v9": 100
-      },
-      "5": {
-        "opt_0_3szwtk": 0,
-        "opt_1_davozp": 0,
-        "opt_2_78ioat": 0,
-        "opt_3_coyp77": 0,
-        "opt_4_8jg0v9": 100
-      },
-      "6": {
-        "opt_0_3szwtk": 0,
-        "opt_1_davozp": 0,
-        "opt_2_78ioat": 0,
-        "opt_3_coyp77": 0,
-        "opt_4_8jg0v9": 100
-      },
-      "7": {
-        "opt_0_3szwtk": 0,
-        "opt_1_davozp": 0,
-        "opt_2_78ioat": 0,
-        "opt_3_coyp77": 100,
-        "opt_4_8jg0v9": 0
-      },
-      "8": {
-        "opt_0_3szwtk": 0,
-        "opt_1_davozp": 0,
-        "opt_2_78ioat": 0,
-        "opt_3_coyp77": 0,
-        "opt_4_8jg0v9": 100
-      },
-      "9": {
-        "opt_0_3szwtk": 0,
-        "opt_1_davozp": 0,
-        "opt_2_78ioat": 0,
-        "opt_3_coyp77": 0,
-        "opt_4_8jg0v9": 100
-      }
-    },
-    "groupBallotCount": {
-      "1": 5,
-      "3": 1,
-      "4": 1,
-      "5": 4,
-      "6": 3,
-      "7": 1,
-      "8": 3,
-      "9": 1
-    }
+    "status": "open",
+    "createdBy": "PickleArtGeek",
+    "official": false
   },
-  "propositionResults": {},
-  "exitPoll": null
+  "tables": [
+    {
+      "name": "Overall Results",
+      "rows": [
+        [
+          "Option",
+          "Votes",
+          "Vote Share %",
+          "Winner"
+        ],
+        [
+          "Strongly approve",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Approve",
+          1,
+          5.26,
+          ""
+        ],
+        [
+          "Unsure / Neutral",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Disapprove",
+          1,
+          5.26,
+          ""
+        ],
+        [
+          "Strongly disapprove",
+          17,
+          89.47,
+          "Winner"
+        ],
+        [],
+        [
+          "Total ballots cast",
+          19
+        ],
+        [
+          "Method",
+          "FPTP"
+        ]
+      ]
+    },
+    {
+      "name": "By Group",
+      "rows": [
+        [
+          "Group",
+          "Ballots Cast",
+          "Strongly approve Votes",
+          "Strongly approve %",
+          "Approve Votes",
+          "Approve %",
+          "Unsure / Neutral Votes",
+          "Unsure / Neutral %",
+          "Disapprove Votes",
+          "Disapprove %",
+          "Strongly disapprove Votes",
+          "Strongly disapprove %",
+          "Winner"
+        ],
+        [
+          1,
+          5,
+          0,
+          0,
+          1,
+          20,
+          0,
+          0,
+          0,
+          0,
+          4,
+          80,
+          "Strongly disapprove"
+        ],
+        [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          100,
+          "Strongly disapprove"
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          100,
+          "Strongly disapprove"
+        ],
+        [
+          5,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          100,
+          "Strongly disapprove"
+        ],
+        [
+          6,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          100,
+          "Strongly disapprove"
+        ],
+        [
+          7,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          100,
+          0,
+          0,
+          "Disapprove"
+        ],
+        [
+          8,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          100,
+          "Strongly disapprove"
+        ],
+        [
+          9,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          100,
+          "Strongly disapprove"
+        ]
+      ]
+    }
+  ]
 }

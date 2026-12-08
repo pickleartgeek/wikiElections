@@ -1,0 +1,175 @@
+{
+  "poll": {
+    "id": "poll_t3_1yg03lr_1796744075083",
+    "title": "Would you rather have AOC run for President instead?",
+    "method": "fptp",
+    "status": "open",
+    "createdBy": "PickleArtGeek",
+    "official": false
+  },
+  "tables": [
+    {
+      "name": "Overall Results",
+      "rows": [
+        [
+          "Option",
+          "Votes",
+          "Vote Share %",
+          "Winner"
+        ],
+        [
+          "Yes(Democrat)",
+          3,
+          42.86,
+          ""
+        ],
+        [
+          "Yes(Independent)",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Yes(Republican)",
+          0,
+          0,
+          ""
+        ],
+        [
+          "No(Democrat)",
+          2,
+          28.57,
+          ""
+        ],
+        [
+          "No(Independent)",
+          0,
+          0,
+          ""
+        ],
+        [
+          "No(Republican)",
+          2,
+          28.57,
+          ""
+        ],
+        [],
+        [
+          "Total ballots cast",
+          7
+        ],
+        [
+          "Method",
+          "FPTP"
+        ]
+      ]
+    },
+    {
+      "name": "By Group",
+      "rows": [
+        [
+          "Group",
+          "Ballots Cast",
+          "Yes(Democrat) Votes",
+          "Yes(Democrat) %",
+          "Yes(Independent) Votes",
+          "Yes(Independent) %",
+          "Yes(Republican) Votes",
+          "Yes(Republican) %",
+          "No(Democrat) Votes",
+          "No(Democrat) %",
+          "No(Independent) Votes",
+          "No(Independent) %",
+          "No(Republican) Votes",
+          "No(Republican) %",
+          "Winner"
+        ],
+        [
+          5,
+          2,
+          1,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          50,
+          ""
+        ],
+        [
+          6,
+          1,
+          1,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "Yes(Democrat)"
+        ],
+        [
+          7,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          100,
+          "No(Republican)"
+        ],
+        [
+          8,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          100,
+          0,
+          0,
+          0,
+          0,
+          "No(Democrat)"
+        ],
+        [
+          9,
+          1,
+          1,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "Yes(Democrat)"
+        ]
+      ]
+    }
+  ]
+}

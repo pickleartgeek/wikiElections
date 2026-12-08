@@ -1,0 +1,152 @@
+{
+  "poll": {
+    "id": "poll_t3_1y9s9os_1796094863720",
+    "title": "Class 2 Poll",
+    "method": "rcv",
+    "status": "closed",
+    "createdBy": "Representative-Fee65",
+    "official": false
+  },
+  "tables": [
+    {
+      "name": "Overall Results",
+      "rows": [
+        [
+          "Option",
+          "Votes",
+          "Vote Share %",
+          "Winner"
+        ],
+        [
+          "Filipinowonderer2442 (TSP)",
+          3,
+          30,
+          "Winner"
+        ],
+        [
+          "Junglejumpersfan (UDC)",
+          4,
+          40,
+          ""
+        ],
+        [
+          "Disguised_VW_Beetle (Indy)",
+          1,
+          10,
+          ""
+        ],
+        [
+          "MaxFlares (Indy)",
+          2,
+          20,
+          ""
+        ],
+        [],
+        [
+          "Total ballots cast",
+          10
+        ],
+        [
+          "Method",
+          "RCV"
+        ]
+      ]
+    },
+    {
+      "name": "By Group",
+      "rows": [
+        [
+          "Group",
+          "Ballots Cast",
+          "Filipinowonderer2442 (TSP) Votes",
+          "Filipinowonderer2442 (TSP) %",
+          "Junglejumpersfan (UDC) Votes",
+          "Junglejumpersfan (UDC) %",
+          "Disguised_VW_Beetle (Indy) Votes",
+          "Disguised_VW_Beetle (Indy) %",
+          "MaxFlares (Indy) Votes",
+          "MaxFlares (Indy) %",
+          "Winner"
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          ""
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          1,
+          100,
+          0,
+          0,
+          0,
+          0,
+          "Junglejumpersfan (UDC)"
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          1,
+          100,
+          0,
+          0,
+          0,
+          0,
+          "Junglejumpersfan (UDC)"
+        ],
+        [
+          5,
+          3,
+          2,
+          66.67,
+          1,
+          33.33,
+          0,
+          0,
+          0,
+          0,
+          "Filipinowonderer2442 (TSP)"
+        ],
+        [
+          6,
+          3,
+          2,
+          66.67,
+          1,
+          33.33,
+          0,
+          0,
+          0,
+          0,
+          "Filipinowonderer2442 (TSP)"
+        ],
+        [
+          7,
+          1,
+          1,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "Filipinowonderer2442 (TSP)"
+        ]
+      ]
+    }
+  ]
+}

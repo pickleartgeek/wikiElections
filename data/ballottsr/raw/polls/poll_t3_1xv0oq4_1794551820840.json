@@ -1,0 +1,139 @@
+{
+  "poll": {
+    "id": "poll_t3_1xv0oq4_1794551820840",
+    "title": "Who do you support for Senate Majority Leader?",
+    "method": "fptp",
+    "status": "open",
+    "createdBy": "PickleArtGeek",
+    "official": false
+  },
+  "tables": [
+    {
+      "name": "Overall Results",
+      "rows": [
+        [
+          "Option",
+          "Votes",
+          "Vote Share %",
+          "Winner"
+        ],
+        [
+          "Chuck Schumer (NY - incumbent)",
+          20,
+          24.69,
+          ""
+        ],
+        [
+          "Chris Van Hollen (MD)",
+          61,
+          75.31,
+          "Winner"
+        ],
+        [],
+        [
+          "Total ballots cast",
+          81
+        ],
+        [
+          "Method",
+          "FPTP"
+        ]
+      ]
+    },
+    {
+      "name": "By Group",
+      "rows": [
+        [
+          "Group",
+          "Ballots Cast",
+          "Chuck Schumer (NY - incumbent) Votes",
+          "Chuck Schumer (NY - incumbent) %",
+          "Chris Van Hollen (MD) Votes",
+          "Chris Van Hollen (MD) %",
+          "Winner"
+        ],
+        [
+          1,
+          10,
+          3,
+          30,
+          7,
+          70,
+          "Chris Van Hollen (MD)"
+        ],
+        [
+          2,
+          9,
+          4,
+          44.44,
+          5,
+          55.56,
+          "Chris Van Hollen (MD)"
+        ],
+        [
+          3,
+          6,
+          3,
+          50,
+          3,
+          50,
+          ""
+        ],
+        [
+          4,
+          5,
+          1,
+          20,
+          4,
+          80,
+          "Chris Van Hollen (MD)"
+        ],
+        [
+          5,
+          7,
+          1,
+          14.29,
+          6,
+          85.71,
+          "Chris Van Hollen (MD)"
+        ],
+        [
+          6,
+          9,
+          3,
+          33.33,
+          6,
+          66.67,
+          "Chris Van Hollen (MD)"
+        ],
+        [
+          7,
+          10,
+          2,
+          20,
+          8,
+          80,
+          "Chris Van Hollen (MD)"
+        ],
+        [
+          8,
+          15,
+          2,
+          13.33,
+          13,
+          86.67,
+          "Chris Van Hollen (MD)"
+        ],
+        [
+          9,
+          10,
+          1,
+          10,
+          9,
+          90,
+          "Chris Van Hollen (MD)"
+        ]
+      ]
+    }
+  ]
+}

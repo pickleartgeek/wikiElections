@@ -2,6 +2,66 @@
   "subreddit": "thespinroom",
   "polls": [
     {
+      "id": "poll_t3_1yg03lr_1796744075083",
+      "title": "Would you rather have AOC run for President instead?",
+      "status": "open",
+      "createdAt": 1796744075083,
+      "method": "fptp",
+      "isOfficialElection": false,
+      "resultsEmbargoed": false,
+      "file": "polls/poll_t3_1yg03lr_1796744075083.json"
+    },
+    {
+      "id": "poll_t3_1yfatxm_1796668579486",
+      "title": "Class 2 Mod Election Poll",
+      "status": "open",
+      "createdAt": 1796668579486,
+      "method": "rcv",
+      "isOfficialElection": false,
+      "resultsEmbargoed": false,
+      "file": "polls/poll_t3_1yfatxm_1796668579486.json"
+    },
+    {
+      "id": "poll_t3_1yfad7e_1796667495527",
+      "title": "Which Party Caucus Do You Align With?",
+      "status": "open",
+      "createdAt": 1796667495527,
+      "method": "star",
+      "isOfficialElection": false,
+      "resultsEmbargoed": false,
+      "file": "polls/poll_t3_1yfad7e_1796667495527.json"
+    },
+    {
+      "id": "poll_t3_1y9s9os_1796094863720",
+      "title": "Class 2 Poll",
+      "status": "closed",
+      "createdAt": 1796094863720,
+      "method": "rcv",
+      "isOfficialElection": false,
+      "resultsEmbargoed": false,
+      "file": "polls/poll_t3_1y9s9os_1796094863720.json"
+    },
+    {
+      "id": "poll_t3_1y5bk06_1795623879399",
+      "title": "How do you view the electoral prospects of Democrats in 2027?",
+      "status": "open",
+      "createdAt": 1795623879399,
+      "method": "fptp",
+      "isOfficialElection": false,
+      "resultsEmbargoed": false,
+      "file": "polls/poll_t3_1y5bk06_1795623879399.json"
+    },
+    {
+      "id": "poll_t3_1xv0oq4_1794551820840",
+      "title": "Who do you support for Senate Majority Leader?",
+      "status": "open",
+      "createdAt": 1794551820840,
+      "method": "fptp",
+      "isOfficialElection": false,
+      "resultsEmbargoed": false,
+      "file": "polls/poll_t3_1xv0oq4_1794551820840.json"
+    },
+    {
       "id": "poll_t3_1xsw00e_1794338596333",
       "title": "2025 New York City Mock Election",
       "status": "open",
@@ -54,7 +114,7 @@
     {
       "id": "poll_t3_1xkkdta_1793478198233",
       "title": "Who will polls overestimate?",
-      "status": "closed",
+      "status": "open",
       "createdAt": 1793478198233,
       "method": "fptp",
       "isOfficialElection": false,
@@ -74,7 +134,7 @@
     {
       "id": "poll_t3_1xhkq0m_1793184664966",
       "title": "How much do you approve of US President Donald Trump?",
-      "status": "closed",
+      "status": "open",
       "createdAt": 1793184664966,
       "method": "fptp",
       "isOfficialElection": false,
@@ -84,7 +144,7 @@
     {
       "id": "poll_t3_1xdlv73_1792780118400",
       "title": "Which person would you prefer be Prime Minister?",
-      "status": "closed",
+      "status": "open",
       "createdAt": 1792780118400,
       "method": "rcv",
       "isOfficialElection": false,

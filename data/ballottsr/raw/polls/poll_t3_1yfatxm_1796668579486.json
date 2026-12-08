@@ -1,0 +1,193 @@
+{
+  "poll": {
+    "id": "poll_t3_1yfatxm_1796668579486",
+    "title": "Class 2 Mod Election Poll",
+    "method": "rcv",
+    "status": "open",
+    "createdBy": "Filipinowonderer2442",
+    "official": false
+  },
+  "tables": [
+    {
+      "name": "Overall Results",
+      "rows": [
+        [
+          "Option",
+          "Votes",
+          "Vote Share %",
+          "Winner"
+        ],
+        [
+          "u/JungleJumpersfan (inc.) — Union of the Democratic Center",
+          1,
+          10,
+          ""
+        ],
+        [
+          "u/Disguised_VW_Beetle — Beetle's Spinroom",
+          0,
+          0,
+          ""
+        ],
+        [
+          "u/iowa-orangejuice — Unaffiliated",
+          3,
+          30,
+          ""
+        ],
+        [
+          "u/gunsmokexeon — Advertising Dianaland Party",
+          0,
+          0,
+          ""
+        ],
+        [
+          "u/Filipinowonderer2442 — The Spinner Party",
+          4,
+          40,
+          ""
+        ],
+        [
+          "u/eireannleft — Unaffiliated",
+          1,
+          10,
+          ""
+        ],
+        [
+          "u/Max_flares — Montana Independence Party",
+          1,
+          10,
+          ""
+        ],
+        [],
+        [
+          "Total ballots cast",
+          10
+        ],
+        [
+          "Method",
+          "RCV"
+        ]
+      ]
+    },
+    {
+      "name": "By Group",
+      "rows": [
+        [
+          "Group",
+          "Ballots Cast",
+          "u/JungleJumpersfan (inc.) — Union of the Democratic Center Votes",
+          "u/JungleJumpersfan (inc.) — Union of the Democratic Center %",
+          "u/Disguised_VW_Beetle — Beetle's Spinroom Votes",
+          "u/Disguised_VW_Beetle — Beetle's Spinroom %",
+          "u/iowa-orangejuice — Unaffiliated Votes",
+          "u/iowa-orangejuice — Unaffiliated %",
+          "u/gunsmokexeon — Advertising Dianaland Party Votes",
+          "u/gunsmokexeon — Advertising Dianaland Party %",
+          "u/Filipinowonderer2442 — The Spinner Party Votes",
+          "u/Filipinowonderer2442 — The Spinner Party %",
+          "u/eireannleft — Unaffiliated Votes",
+          "u/eireannleft — Unaffiliated %",
+          "u/Max_flares — Montana Independence Party Votes",
+          "u/Max_flares — Montana Independence Party %",
+          "Winner"
+        ],
+        [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          ""
+        ],
+        [
+          5,
+          3,
+          0,
+          0,
+          0,
+          0,
+          1,
+          33.33,
+          0,
+          0,
+          2,
+          66.67,
+          0,
+          0,
+          0,
+          0,
+          "u/Filipinowonderer2442 — The Spinner Party"
+        ],
+        [
+          6,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          50,
+          0,
+          0,
+          1,
+          50,
+          0,
+          0,
+          0,
+          0,
+          ""
+        ],
+        [
+          7,
+          3,
+          0,
+          0,
+          0,
+          0,
+          2,
+          66.67,
+          0,
+          0,
+          1,
+          33.33,
+          0,
+          0,
+          0,
+          0,
+          "u/iowa-orangejuice — Unaffiliated"
+        ],
+        [
+          9,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          100,
+          0,
+          0,
+          0,
+          0,
+          "u/Filipinowonderer2442 — The Spinner Party"
+        ]
+      ]
+    }
+  ]
+}

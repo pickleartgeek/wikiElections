@@ -13,7 +13,8 @@
   ],
   "aliases": {
     "_comment": "normalised ballot name (lowercase, letters+digits only, no u/) -> registry id. Same-name registry siblings (tmf/tmf1) are picked per election automatically.",
-    "junglejumpersfan": "tmf"
+    "junglejumpersfan": "tmf",
+    "iowa-orangejuice": "abagel"
   },
   "pollsterRules": [
     {
@@ -35,6 +36,10 @@
     {
       "createdBy": "One-Community-3753",
       "pollster": "Spinroom Analytics"
+    },
+    {
+      "createdBy": "FilipinoWonderer2442",
+      "pollster": "Union Wonderer Polling Institute"
     }
   ],
   "supersede": [

@@ -1,97 +1,139 @@
 {
-  "id": "poll_t3_1xp17gn_1793931410748",
-  "title": "2025 New York City Mayoral Mock Election Democratic Primary",
-  "createdBy": "Representative-Fee65",
-  "createdAt": 1793931410748,
-  "permalink": "https://reddit.com/r/thespinroom/comments/t3_1xp17gn",
-  "method": "fptp",
-  "isOfficialElection": false,
-  "status": "open",
-  "votingClosesAt": null,
-  "propositionsOnly": false,
-  "options": [
-    {
-      "id": "opt_0_qpombj",
-      "name": "Andrew Cuomo",
-      "color": "#0015bc"
-    },
-    {
-      "id": "opt_1_pll94e",
-      "name": "Alexandria Ocasio-Cortez",
-      "color": "#32a852"
-    }
-  ],
-  "propositions": [],
-  "resultsEmbargoed": false,
-  "tally": {
+  "poll": {
+    "id": "poll_t3_1xp17gn_1793931410748",
+    "title": "2025 New York City Mayoral Mock Election Democratic Primary",
     "method": "fptp",
-    "totalBallots": 42,
-    "finalPct": {
-      "opt_0_qpombj": 14.285714285714285,
-      "opt_1_pll94e": 85.71428571428571
-    },
-    "cacheVersion": 2,
-    "groupWinners": {
-      "1": "opt_1_pll94e",
-      "2": "opt_1_pll94e",
-      "3": "opt_0_qpombj",
-      "4": "opt_1_pll94e",
-      "5": "opt_1_pll94e",
-      "6": "opt_1_pll94e",
-      "7": "opt_1_pll94e",
-      "8": "opt_1_pll94e",
-      "9": "opt_1_pll94e"
-    },
-    "groupPct": {
-      "1": {
-        "opt_0_qpombj": 25,
-        "opt_1_pll94e": 75
-      },
-      "2": {
-        "opt_0_qpombj": 16.666666666666664,
-        "opt_1_pll94e": 83.33333333333334
-      },
-      "3": {
-        "opt_0_qpombj": 100,
-        "opt_1_pll94e": 0
-      },
-      "4": {
-        "opt_0_qpombj": 0,
-        "opt_1_pll94e": 100
-      },
-      "5": {
-        "opt_0_qpombj": 0,
-        "opt_1_pll94e": 100
-      },
-      "6": {
-        "opt_0_qpombj": 40,
-        "opt_1_pll94e": 60
-      },
-      "7": {
-        "opt_0_qpombj": 20,
-        "opt_1_pll94e": 80
-      },
-      "8": {
-        "opt_0_qpombj": 0,
-        "opt_1_pll94e": 100
-      },
-      "9": {
-        "opt_0_qpombj": 0,
-        "opt_1_pll94e": 100
-      }
-    },
-    "groupBallotCount": {
-      "1": 4,
-      "2": 6,
-      "3": 1,
-      "4": 7,
-      "5": 7,
-      "6": 5,
-      "7": 5,
-      "8": 3,
-      "9": 4
-    }
+    "status": "open",
+    "createdBy": "Representative-Fee65",
+    "official": false
   },
-  "propositionResults": {},
-  "exitPoll": null
+  "tables": [
+    {
+      "name": "Overall Results",
+      "rows": [
+        [
+          "Option",
+          "Votes",
+          "Vote Share %",
+          "Winner"
+        ],
+        [
+          "Andrew Cuomo",
+          6,
+          14.29,
+          ""
+        ],
+        [
+          "Alexandria Ocasio-Cortez",
+          36,
+          85.71,
+          ""
+        ],
+        [],
+        [
+          "Total ballots cast",
+          42
+        ],
+        [
+          "Method",
+          "FPTP"
+        ]
+      ]
+    },
+    {
+      "name": "By Group",
+      "rows": [
+        [
+          "Group",
+          "Ballots Cast",
+          "Andrew Cuomo Votes",
+          "Andrew Cuomo %",
+          "Alexandria Ocasio-Cortez Votes",
+          "Alexandria Ocasio-Cortez %",
+          "Winner"
+        ],
+        [
+          1,
+          4,
+          1,
+          25,
+          3,
+          75,
+          "Alexandria Ocasio-Cortez"
+        ],
+        [
+          2,
+          6,
+          1,
+          16.67,
+          5,
+          83.33,
+          "Alexandria Ocasio-Cortez"
+        ],
+        [
+          3,
+          1,
+          1,
+          100,
+          0,
+          0,
+          "Andrew Cuomo"
+        ],
+        [
+          4,
+          7,
+          0,
+          0,
+          7,
+          100,
+          "Alexandria Ocasio-Cortez"
+        ],
+        [
+          5,
+          7,
+          0,
+          0,
+          7,
+          100,
+          "Alexandria Ocasio-Cortez"
+        ],
+        [
+          6,
+          5,
+          2,
+          40,
+          3,
+          60,
+          "Alexandria Ocasio-Cortez"
+        ],
+        [
+          7,
+          5,
+          1,
+          20,
+          4,
+          80,
+          "Alexandria Ocasio-Cortez"
+        ],
+        [
+          8,
+          3,
+          0,
+          0,
+          3,
+          100,
+          "Alexandria Ocasio-Cortez"
+        ],
+        [
+          9,
+          4,
+          0,
+          0,
+          4,
+          100,
+          "Alexandria Ocasio-Cortez"
+        ]
+      ]
+    }
+  ]
 }

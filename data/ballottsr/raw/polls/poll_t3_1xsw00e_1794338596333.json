@@ -1,142 +1,217 @@
 {
-  "id": "poll_t3_1xsw00e_1794338596333",
-  "title": "2025 New York City Mock Election",
-  "createdBy": "Representative-Fee65",
-  "createdAt": 1794338596333,
-  "permalink": "https://reddit.com/r/thespinroom/comments/t3_1xsw00e",
-  "method": "fptp",
-  "isOfficialElection": false,
-  "status": "open",
-  "votingClosesAt": null,
-  "propositionsOnly": false,
-  "options": [
-    {
-      "id": "opt_0_fznhax",
-      "name": "Alexandria Ocasio-Cortez (Democratic)",
-      "color": "#0015bc"
-    },
-    {
-      "id": "opt_1_ddr2qv",
-      "name": "Curtis Sliwa (Republican)",
-      "color": "#e9141d"
-    },
-    {
-      "id": "opt_2_nzwdae",
-      "name": "Andrew Cuomo (Fight And Deliver)",
-      "color": "#32a852"
-    },
-    {
-      "id": "opt_3_l38l2q",
-      "name": "Zohran Mamdani (Independent)",
-      "color": "#e4003b"
-    },
-    {
-      "id": "opt_4_32sdrx",
-      "name": "Harvey Epstein (Independent)",
-      "color": "#991a5a"
-    }
-  ],
-  "propositions": [],
-  "resultsEmbargoed": false,
-  "tally": {
+  "poll": {
+    "id": "poll_t3_1xsw00e_1794338596333",
+    "title": "2025 New York City Mock Election",
     "method": "fptp",
-    "totalBallots": 87,
-    "finalPct": {
-      "opt_0_fznhax": 19.54022988505747,
-      "opt_1_ddr2qv": 24.137931034482758,
-      "opt_2_nzwdae": 4.597701149425287,
-      "opt_3_l38l2q": 42.5287356321839,
-      "opt_4_32sdrx": 9.195402298850574
-    },
-    "cacheVersion": 2,
-    "groupWinners": {
-      "1": "opt_0_fznhax",
-      "2": "opt_3_l38l2q",
-      "3": "opt_3_l38l2q",
-      "4": "opt_1_ddr2qv",
-      "5": "opt_0_fznhax",
-      "6": "opt_1_ddr2qv",
-      "7": "opt_1_ddr2qv",
-      "8": "opt_3_l38l2q",
-      "9": "opt_3_l38l2q"
-    },
-    "groupPct": {
-      "1": {
-        "opt_0_fznhax": 33.33333333333333,
-        "opt_1_ddr2qv": 33.33333333333333,
-        "opt_2_nzwdae": 11.11111111111111,
-        "opt_3_l38l2q": 22.22222222222222,
-        "opt_4_32sdrx": 0
-      },
-      "2": {
-        "opt_0_fznhax": 10,
-        "opt_1_ddr2qv": 30,
-        "opt_2_nzwdae": 0,
-        "opt_3_l38l2q": 50,
-        "opt_4_32sdrx": 10
-      },
-      "3": {
-        "opt_0_fznhax": 16.666666666666664,
-        "opt_1_ddr2qv": 16.666666666666664,
-        "opt_2_nzwdae": 0,
-        "opt_3_l38l2q": 66.66666666666666,
-        "opt_4_32sdrx": 0
-      },
-      "4": {
-        "opt_0_fznhax": 20,
-        "opt_1_ddr2qv": 46.666666666666664,
-        "opt_2_nzwdae": 0,
-        "opt_3_l38l2q": 33.33333333333333,
-        "opt_4_32sdrx": 0
-      },
-      "5": {
-        "opt_0_fznhax": 27.27272727272727,
-        "opt_1_ddr2qv": 9.090909090909092,
-        "opt_2_nzwdae": 18.181818181818183,
-        "opt_3_l38l2q": 18.181818181818183,
-        "opt_4_32sdrx": 27.27272727272727
-      },
-      "6": {
-        "opt_0_fznhax": 12.5,
-        "opt_1_ddr2qv": 37.5,
-        "opt_2_nzwdae": 12.5,
-        "opt_3_l38l2q": 37.5,
-        "opt_4_32sdrx": 0
-      },
-      "7": {
-        "opt_0_fznhax": 18.181818181818183,
-        "opt_1_ddr2qv": 27.27272727272727,
-        "opt_2_nzwdae": 0,
-        "opt_3_l38l2q": 27.27272727272727,
-        "opt_4_32sdrx": 27.27272727272727
-      },
-      "8": {
-        "opt_0_fznhax": 22.22222222222222,
-        "opt_1_ddr2qv": 0,
-        "opt_2_nzwdae": 0,
-        "opt_3_l38l2q": 77.77777777777779,
-        "opt_4_32sdrx": 0
-      },
-      "9": {
-        "opt_0_fznhax": 12.5,
-        "opt_1_ddr2qv": 0,
-        "opt_2_nzwdae": 0,
-        "opt_3_l38l2q": 75,
-        "opt_4_32sdrx": 12.5
-      }
-    },
-    "groupBallotCount": {
-      "1": 9,
-      "2": 10,
-      "3": 6,
-      "4": 15,
-      "5": 11,
-      "6": 8,
-      "7": 11,
-      "8": 9,
-      "9": 8
-    }
+    "status": "open",
+    "createdBy": "Representative-Fee65",
+    "official": false
   },
-  "propositionResults": {},
-  "exitPoll": null
+  "tables": [
+    {
+      "name": "Overall Results",
+      "rows": [
+        [
+          "Option",
+          "Votes",
+          "Vote Share %",
+          "Winner"
+        ],
+        [
+          "Alexandria Ocasio-Cortez (Democratic)",
+          17,
+          18.89,
+          ""
+        ],
+        [
+          "Curtis Sliwa (Republican)",
+          21,
+          23.33,
+          ""
+        ],
+        [
+          "Andrew Cuomo (Fight And Deliver)",
+          4,
+          4.44,
+          ""
+        ],
+        [
+          "Zohran Mamdani (Independent)",
+          40,
+          44.44,
+          ""
+        ],
+        [
+          "Harvey Epstein (Independent)",
+          8,
+          8.89,
+          ""
+        ],
+        [],
+        [
+          "Total ballots cast",
+          90
+        ],
+        [
+          "Method",
+          "FPTP"
+        ]
+      ]
+    },
+    {
+      "name": "By Group",
+      "rows": [
+        [
+          "Group",
+          "Ballots Cast",
+          "Alexandria Ocasio-Cortez (Democratic) Votes",
+          "Alexandria Ocasio-Cortez (Democratic) %",
+          "Curtis Sliwa (Republican) Votes",
+          "Curtis Sliwa (Republican) %",
+          "Andrew Cuomo (Fight And Deliver) Votes",
+          "Andrew Cuomo (Fight And Deliver) %",
+          "Zohran Mamdani (Independent) Votes",
+          "Zohran Mamdani (Independent) %",
+          "Harvey Epstein (Independent) Votes",
+          "Harvey Epstein (Independent) %",
+          "Winner"
+        ],
+        [
+          1,
+          9,
+          3,
+          33.33,
+          3,
+          33.33,
+          1,
+          11.11,
+          2,
+          22.22,
+          0,
+          0,
+          ""
+        ],
+        [
+          2,
+          10,
+          1,
+          10,
+          3,
+          30,
+          0,
+          0,
+          5,
+          50,
+          1,
+          10,
+          "Zohran Mamdani (Independent)"
+        ],
+        [
+          3,
+          7,
+          1,
+          14.29,
+          1,
+          14.29,
+          0,
+          0,
+          5,
+          71.43,
+          0,
+          0,
+          "Zohran Mamdani (Independent)"
+        ],
+        [
+          4,
+          16,
+          3,
+          18.75,
+          7,
+          43.75,
+          0,
+          0,
+          6,
+          37.5,
+          0,
+          0,
+          "Curtis Sliwa (Republican)"
+        ],
+        [
+          5,
+          12,
+          3,
+          25,
+          1,
+          8.33,
+          2,
+          16.67,
+          3,
+          25,
+          3,
+          25,
+          ""
+        ],
+        [
+          6,
+          8,
+          1,
+          12.5,
+          3,
+          37.5,
+          1,
+          12.5,
+          3,
+          37.5,
+          0,
+          0,
+          ""
+        ],
+        [
+          7,
+          11,
+          2,
+          18.18,
+          3,
+          27.27,
+          0,
+          0,
+          3,
+          27.27,
+          3,
+          27.27,
+          ""
+        ],
+        [
+          8,
+          9,
+          2,
+          22.22,
+          0,
+          0,
+          0,
+          0,
+          7,
+          77.78,
+          0,
+          0,
+          "Zohran Mamdani (Independent)"
+        ],
+        [
+          9,
+          8,
+          1,
+          12.5,
+          0,
+          0,
+          0,
+          0,
+          6,
+          75,
+          1,
+          12.5,
+          "Zohran Mamdani (Independent)"
+        ]
+      ]
+    }
+  ]
 }

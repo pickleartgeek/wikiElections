@@ -51,7 +51,7 @@ async function load(rel) {
 }
 
 /* ------------------------------------------------------------------ 1. mirror */
-const isOfficial = x => !!x.isOfficialElection;
+const isOfficial = x =>   !!(x.isOfficialElection ?? x.official ?? x.poll?.official);
 const wantKind = x => KIND === 'all' || (KIND === 'elections' ? isOfficial(x) : !isOfficial(x));
 
 async function mirror(stats) {
@@ -61,8 +61,14 @@ async function mirror(stats) {
     if (!wantKind(e)) continue;
     const local = BT('raw', e.file);
     let cur = null; try { cur = readJSON(local); } catch (err) {}
-    const need = FORCE || !cur || cur.status === 'open' || cur.status !== e.status || cur.title !== e.title;
-    if (!need) { stats.skipped++; continue; }
+    const current = cur?.poll || cur;
+
+const need =
+  FORCE ||
+  !cur ||
+  current.status === 'open' ||
+  current.status !== e.status ||
+  current.title !== e.title; if (!need) { stats.skipped++; continue; }
     try {
       const text = await load(e.file); JSON.parse(text);
       if (writeIfChanged(local, null, text)) { stats.fetchedChanged.push(e.id); } else stats.unchanged++;
@@ -118,10 +124,150 @@ const pollster = p => {
   }
   return p.createdBy;
 };
-function readRaw() {
-  const dir = BT('raw', 'polls'); if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => readJSON(path.join(dir, f)));
+
+function normaliseNewExport(raw) {
+  // Legacy exports already use the format expected by the parser.
+  if (!raw.poll) return raw;
+
+  const p = raw.poll;
+  const tables = raw.tables || [];
+
+  const overall = tables.find(t => t.name === 'Overall Results');
+  const byGroup = tables.find(t => t.name === 'By Group');
+
+  if (!overall || !Array.isArray(overall.rows)) {
+    throw new Error(`Missing Overall Results table: ${p.id}`);
+  }
+
+  const rows = overall.rows;
+  const header = rows[0] || [];
+
+  const optionRows = rows.slice(1).filter(row =>
+    Array.isArray(row) &&
+    row.length >= 3 &&
+    row[0] &&
+    !['Total ballots cast', 'Method'].includes(String(row[0]))
+  );
+
+  const options = optionRows.map((row, i) => ({
+    id: `opt_${i}`,
+    name: String(row[0])
+  }));
+
+  const totalRow = rows.find(row =>
+    Array.isArray(row) && row[0] === 'Total ballots cast'
+  );
+
+  const methodRow = rows.find(row =>
+    Array.isArray(row) && row[0] === 'Method'
+  );
+
+  const totalBallots = Number(totalRow?.[1] ?? 0);
+  const method = String(methodRow?.[1] || p.method || 'fptp').toLowerCase();
+
+  const tallies = {};
+  const finalPct = {};
+  let winnerId = null;
+
+  optionRows.forEach((row, i) => {
+    const id = options[i].id;
+    const votes = Number(row[1]) || 0;
+    const pct = Number(row[2]) || 0;
+
+    tallies[id] = votes;
+    finalPct[id] = pct;
+
+    if (row[3] && String(row[3]).toLowerCase() === 'winner') {
+      winnerId = id;
+    }
+  });
+
+  // Reconstruct group results using the column headings.
+  const groupPct = {};
+  const groupBallotCount = {};
+  const groupWinners = {};
+
+  if (byGroup && Array.isArray(byGroup.rows)) {
+    const groupHeader = byGroup.rows[0] || [];
+
+    options.forEach(option => {
+      const votesCol = groupHeader.indexOf(`${option.name} Votes`);
+      const pctCol = groupHeader.indexOf(`${option.name} %`);
+
+      option.groupVotesCol = votesCol;
+      option.groupPctCol = pctCol;
+    });
+
+    byGroup.rows.slice(1).forEach(row => {
+      if (!Array.isArray(row) || row.length < 2) return;
+
+      const group = String(row[0]);
+      const count = Number(row[1]);
+
+      if (!Number.isFinite(count)) return;
+
+      groupBallotCount[group] = count;
+      groupPct[group] = {};
+
+      options.forEach(option => {
+        const col = option.groupPctCol;
+        groupPct[group][option.id] =
+          col >= 0 ? Number(row[col]) || 0 : 0;
+      });
+
+      const winner = row[groupHeader.indexOf('Winner')];
+      if (winner) {
+        const found = options.find(o => o.name === String(winner));
+        if (found) groupWinners[group] = found.id;
+      }
+    });
+  }
+
+  // Only FPTP results are safely reconstructable as first-round tallies
+  // from the supplied tables. Do not invent RCV rounds.
+  const tally = {
+    method,
+    totalBallots,
+    finalPct,
+    ...(winnerId ? { winnerId } : {}),
+    ...(Object.keys(groupPct).length ? {
+      groupPct,
+      groupBallotCount,
+      groupWinners
+    } : {}),
+    ...(method === 'fptp' ? {
+      rounds: [{
+        round: 1,
+        tallies,
+        exhausted: 0
+      }]
+    } : {})
+  };
+
+  return {
+    ...raw,
+    ...p,
+    createdAt: p.createdAt ??
+      Number(/_(\d{13})$/.exec(p.id || '')?.[1]),
+    isOfficialElection: p.isOfficialElection ?? p.official ?? false,
+    resultsEmbargoed: p.resultsEmbargoed ?? false,
+    options,
+    tally
+  };
 }
+
+function readRaw() {
+  const dir = BT('raw', 'polls');
+  if (!fs.existsSync(dir)) return [];
+
+  return fs.readdirSync(dir)
+    .filter(f => f.endsWith('.json'))
+    .sort()
+    .map(f => normaliseNewExport(
+      readJSON(path.join(dir, f))
+    ));
+}
+
 function loadElections() {
   const dir = P('data', 'elections');
   return fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({ file: path.join(dir, f), data: readJSON(path.join(dir, f)) }));
@@ -155,6 +301,9 @@ function parsePolls(raw, report, stats) {
     if ((cfg.exclude || []).some(x => x === p.id || x === shortId)) return skip('excluded in config.json');   // hand-removed from the forecast
     if (p.resultsEmbargoed) return skip('embargoed');
     if (p.propositionsOnly || !p.tally || !rec.ballots) return skip('no ballots yet');
+    if (p.method === 'rcv' && !(p.tally.rounds && p.tally.rounds.length)) {
+    return skip('RCV first-round results unavailable in export');
+    }
     if (cls == null) return skip('not a class race poll');
     if (/hypothetical|mock/i.test(p.title)) return skip('hypothetical / mock');
     // debate-performance and similar opinion polls are not vote-intention polls: keep them out of the forecast
@@ -220,7 +369,21 @@ function parseElections(raw, report, stats) {
     const el = cls == null ? null : elections.filter(e => classOf(e.data.title) === cls && Math.abs(daysBetween(e.data.electionDate, rec.date)) <= 45)
       .sort((a, b) => Math.abs(daysBetween(a.data.electionDate, rec.date)) - Math.abs(daysBetween(b.data.electionDate, rec.date)))[0];
     const field = el ? el.data : null;
-    rec.opts = p.options.map(o => ({ name: o.name, id: field ? resolve(o.name, field).id : null, firstRound: (t.rounds && t.rounds[0] ? t.rounds[0].tallies[o.id] : (t.finalPct && t.finalPct[o.id] != null ? Math.round(t.finalPct[o.id] * rec.ballots / 100) : null)) }));
+    rec.opts = p.options.map(o => ({
+  name: o.name,
+  id: field ? resolve(o.name, field).id : null,
+  firstRound: t.rounds?.[0]
+    ? (t.rounds[0].tallies[o.id] ?? 0)
+    : (p.method === 'fptp' && t.finalPct?.[o.id] != null
+        ? Math.round(t.finalPct[o.id] * rec.ballots / 100)
+        : null)
+}));
+    if (p.method === 'rcv' && !(t.rounds && t.rounds.length)) {
+  rec.kind = 'race';
+  rec.note = 'RCV round-by-round results unavailable in export';
+  official.push(rec);
+  return;
+}
     if (t.rounds) rec.rounds = t.rounds.map(r => ({ round: r.round, tallies: Object.fromEntries(Object.entries(r.tallies).map(([k, v]) => [nm[k], v])), exhausted: r.exhausted }));
     if (t.winnerId) rec.winner = nm[t.winnerId];
     if (p.propositions && p.propositions.length) rec.propositions = p.propositions.map(x => ({ number: x.number, name: x.name, author: x.author, result: (p.propositionResults || {})[x.id] || null }));

@@ -13,7 +13,7 @@
   ],
   "aliases": {
     "_comment": "normalised ballot name (lowercase, letters+digits only, no u/) -> registry id. Same-name registry siblings (tmf/tmf1) are picked per election automatically.",
-    "junglejumpersfan": "tmf",
+    "junglejumpersfan": "tmf"
   },
   "pollsterRules": [
     {

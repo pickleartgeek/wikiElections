@@ -151,7 +151,8 @@ function normaliseNewExport(raw) {
 
   const options = optionRows.map((row, i) => ({
   id: `opt_${i}`,
-  name: String(row[0]).split(/\s+—\s+/)[0].trim()
+  name: String(row[0]).split(/\s+—\s+/)[0].trim(),
+  sourceName: String(row[0]).trim()
 }));
 
   const totalRow = rows.find(row =>
@@ -191,12 +192,26 @@ function normaliseNewExport(raw) {
     const groupHeader = byGroup.rows[0] || [];
 
     options.forEach(option => {
-      const votesCol = groupHeader.indexOf(`${option.name} Votes`);
-      const pctCol = groupHeader.indexOf(`${option.name} %`);
+  const headers = groupHeader.map(h =>
+    String(h).trim().toLowerCase().replace(/\s+/g, ' ')
+  );
 
-      option.groupVotesCol = votesCol;
-      option.groupPctCol = pctCol;
-    });
+  const possibleNames = [
+    option.sourceName,
+    option.name
+  ];
+
+  const votesCol = possibleNames
+    .map(name => headers.indexOf(`${name} votes`.toLowerCase()))
+    .find(index => index !== -1) ?? -1;
+
+  const pctCol = possibleNames
+    .map(name => headers.indexOf(`${name} %`.toLowerCase()))
+    .find(index => index !== -1) ?? -1;
+
+  option.groupVotesCol = votesCol;
+  option.groupPctCol = pctCol;
+});
 
     byGroup.rows.slice(1).forEach(row => {
       if (!Array.isArray(row) || row.length < 2) return;
@@ -217,9 +232,10 @@ function normaliseNewExport(raw) {
 
       const winner = row[groupHeader.indexOf('Winner')];
       if (winner) {
-        const found = options.find(o => o.name === String(winner));
-        if (found) groupWinners[group] = found.id;
-      }
+        const found = options.find(o =>
+  o.name === String(winner).trim() ||
+  o.sourceName === String(winner).trim()
+);
     });
   }
 

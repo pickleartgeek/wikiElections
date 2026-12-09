@@ -241,8 +241,10 @@ function normaliseNewExport(raw) {
         if (found) groupWinners[group] = found.id;
       }
     });
+  } // closes: if (byGroup && Array.isArray(byGroup.rows))
 
-  // Only FPTP results are safely reconstructable as first-round tallies
+  // First-round tallies are available from the Overall Results table,
+  // including for RCV elections. Later RCV rounds are not available.
   // from the supplied tables. Do not invent RCV rounds.
   const tally = {
     method,

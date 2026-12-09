@@ -7,7 +7,7 @@
       "date": "2026-12-08",
       "method": "fptp",
       "status": "open",
-      "ballots": 8,
+      "ballots": 15,
       "included": false,
       "reason": "not a class race poll"
     },
@@ -30,8 +30,17 @@
       "method": "rcv",
       "status": "open",
       "ballots": 10,
-      "included": false,
-      "reason": "options don't match class2-2026-12 field: u/iowa-orangejuice, u/Max_flares (=mf1, not in this field)"
+      "included": true,
+      "electionId": "class2-2026-12",
+      "pollster": "Union Wonderer Polling Institute",
+      "shares": {
+        "tmf": 0.1,
+        "dvwb": 0,
+        "gsx": 0,
+        "filipino": 0.4,
+        "eireann": 0.1,
+        "mf1": 0.1
+      }
     },
     {
       "id": "poll_t3_1y9s9os_1796094863720",
@@ -47,7 +56,8 @@
       "shares": {
         "filipino": 0.3,
         "tmf": 0.4,
-        "dvwb": 0.1
+        "dvwb": 0.1,
+        "mf1": 0.2
       }
     },
     {

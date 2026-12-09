@@ -230,14 +230,17 @@ function normaliseNewExport(raw) {
           col >= 0 ? Number(row[col]) || 0 : 0;
       });
 
-      const winner = row[groupHeader.indexOf('Winner')];
+            const winner = row[groupHeader.indexOf('Winner')];
+
       if (winner) {
         const found = options.find(o =>
-  o.name === String(winner).trim() ||
-  o.sourceName === String(winner).trim()
-);
+          o.name === String(winner).trim() ||
+          o.sourceName === String(winner).trim()
+        );
+
+        if (found) groupWinners[group] = found.id;
+      }
     });
-  }
 
   // Only FPTP results are safely reconstructable as first-round tallies
   // from the supplied tables. Do not invent RCV rounds.

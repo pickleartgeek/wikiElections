@@ -199,9 +199,9 @@
           "shares": {
             "tmf": 0,
             "dvwb": 0,
-            "abagel1": 0,
+            "abagel1": 0.3333,
             "gsx": 0,
-            "filipino": 0,
+            "filipino": 0.6667,
             "eireann": 0,
             "mf1": 0
           }
@@ -211,9 +211,9 @@
           "shares": {
             "tmf": 0,
             "dvwb": 0,
-            "abagel1": 0,
+            "abagel1": 0.5,
             "gsx": 0,
-            "filipino": 0,
+            "filipino": 0.5,
             "eireann": 0,
             "mf1": 0
           }
@@ -223,9 +223,9 @@
           "shares": {
             "tmf": 0,
             "dvwb": 0,
-            "abagel1": 0,
+            "abagel1": 0.6667,
             "gsx": 0,
-            "filipino": 0,
+            "filipino": 0.3333,
             "eireann": 0,
             "mf1": 0
           }
@@ -237,7 +237,7 @@
             "dvwb": 0,
             "abagel1": 0,
             "gsx": 0,
-            "filipino": 0,
+            "filipino": 1,
             "eireann": 0,
             "mf1": 0
           }

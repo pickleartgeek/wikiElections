@@ -137,7 +137,9 @@
       }
     },
     "race_calls": {
-      "winner": "tmf"
+      "winners": [
+        "tmf"
+      ]
     }
     }
   },

@@ -243,6 +243,93 @@
           }
         }
       }
+    },
+    {
+      "id": "bt-1yhp74x",
+      "pollster": "Spinner Insights",
+      "date": "2026-12-10",
+      "sample": 14,
+      "weight": 1,
+      "shares": {
+        "tmf": 0.2857,
+        "dvwb": 0.0714,
+        "abagel1": 0.3571,
+        "gsx": 0,
+        "filipino": 0.2857,
+        "mf1": 0
+      },
+      "source": "ballottsr",
+      "sourceId": "poll_t3_1yhp74x_1796925909770",
+      "status": "open",
+      "method": "rcv",
+      "groups": {
+        "2": {
+          "sample": 2,
+          "shares": {
+            "tmf": 1,
+            "dvwb": 0,
+            "abagel1": 0,
+            "gsx": 0,
+            "filipino": 0,
+            "mf1": 0
+          }
+        },
+        "4": {
+          "sample": 1,
+          "shares": {
+            "tmf": 0,
+            "dvwb": 0,
+            "abagel1": 1,
+            "gsx": 0,
+            "filipino": 0,
+            "mf1": 0
+          }
+        },
+        "5": {
+          "sample": 3,
+          "shares": {
+            "tmf": 0,
+            "dvwb": 0,
+            "abagel1": 1,
+            "gsx": 0,
+            "filipino": 0,
+            "mf1": 0
+          }
+        },
+        "6": {
+          "sample": 3,
+          "shares": {
+            "tmf": 0.6667,
+            "dvwb": 0,
+            "abagel1": 0.3333,
+            "gsx": 0,
+            "filipino": 0,
+            "mf1": 0
+          }
+        },
+        "7": {
+          "sample": 4,
+          "shares": {
+            "tmf": 0.25,
+            "dvwb": 0,
+            "abagel1": 0.75,
+            "gsx": 0,
+            "filipino": 0,
+            "mf1": 0
+          }
+        },
+        "9": {
+          "sample": 1,
+          "shares": {
+            "tmf": 0,
+            "dvwb": 0,
+            "abagel1": 0,
+            "gsx": 0,
+            "filipino": 0,
+            "mf1": 0
+          }
+        }
+      }
     }
   ]
 }

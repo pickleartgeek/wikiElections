@@ -1,6 +1,26 @@
 {
   "polls": [
     {
+      "id": "poll_t3_1yhp74x_1796925909770",
+      "title": "Spinner Insights Class 2 Poll",
+      "createdBy": "PickleArtGeek",
+      "date": "2026-12-10",
+      "method": "rcv",
+      "status": "open",
+      "ballots": 14,
+      "included": true,
+      "electionId": "class2-2026-12",
+      "pollster": "Spinner Insights",
+      "shares": {
+        "tmf": 0.2857,
+        "dvwb": 0.0714,
+        "abagel1": 0.3571,
+        "gsx": 0,
+        "filipino": 0.2857,
+        "mf1": 0
+      }
+    },
+    {
       "id": "poll_t3_1yg03lr_1796744075083",
       "title": "Would you rather have AOC run for President instead?",
       "createdBy": "PickleArtGeek",

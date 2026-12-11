@@ -2,6 +2,16 @@
   "subreddit": "thespinroom",
   "polls": [
     {
+      "id": "poll_t3_1yhp74x_1796925909770",
+      "title": "Spinner Insights Class 2 Poll",
+      "status": "open",
+      "createdAt": 1796925909770,
+      "method": "rcv",
+      "isOfficialElection": false,
+      "resultsEmbargoed": false,
+      "file": "polls/poll_t3_1yhp74x_1796925909770.json"
+    },
+    {
       "id": "poll_t3_1yg03lr_1796744075083",
       "title": "Would you rather have AOC run for President instead?",
       "status": "open",

@@ -4,8 +4,8 @@
   "title": "Class 2 December 2026 Election",
   "date": "2026-12-11",
   "party": "Regular",
-  "turnout": 0,
-  "precincts_reporting": 0,
+  "turnout": 0.7,
+  "precincts_reporting": 65,
   "precincts_total": 100,
   "first_round": {
     "races": {
@@ -20,7 +20,7 @@
         "2": {
           "dvwb": 0,
           "abagel1": 0,
-          "gsx": 0,
+          "gsx": 1,
           "filipino": 0,
           "mf1": 0
         },
@@ -36,41 +36,41 @@
           "abagel1": 0,
           "gsx": 0,
           "filipino": 0,
-          "mf1": 0
+          "mf1": 1
         },
         "5": {
           "dvwb": 0,
           "abagel1": 0,
           "gsx": 0,
-          "filipino": 0,
+          "filipino": 2,
           "mf1": 0
         },
         "6": {
-          "dvwb": 0,
+          "dvwb": 1,
           "abagel1": 0,
           "gsx": 0,
-          "filipino": 0,
+          "filipino": 1,
           "mf1": 0
         },
         "7": {
           "dvwb": 0,
-          "abagel1": 0,
+          "abagel1": 1,
           "gsx": 0,
-          "filipino": 0,
+          "filipino": 1,
           "mf1": 0
         },
         "8": {
-          "dvwb": 0,
-          "abagel1": 0,
+          "dvwb": 1,
+          "abagel1": 1,
           "gsx": 0,
           "filipino": 0,
-          "mf1": 0
+          "mf1": 1
         },
         "9": {
           "dvwb": 0,
           "abagel1": 0,
           "gsx": 0,
-          "filipino": 0,
+          "filipino": 2,
           "mf1": 0
         }
       }

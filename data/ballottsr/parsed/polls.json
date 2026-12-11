@@ -7,7 +7,7 @@
       "date": "2026-12-11",
       "method": "star",
       "status": "open",
-      "ballots": 6,
+      "ballots": 7,
       "included": false,
       "reason": "not a class race poll"
     },
@@ -18,15 +18,15 @@
       "date": "2026-12-11",
       "method": "fptp",
       "status": "open",
-      "ballots": 5,
+      "ballots": 6,
       "included": true,
       "electionId": "class2-2026-12",
-      "pollster": "practicalpurpose",
+      "pollster": "PracticalPurpose Polling",
       "shares": {
-        "dvwb": 0,
+        "dvwb": 0.1667,
         "abagel1": 0,
-        "gsx": 0.2,
-        "filipino": 0.8,
+        "gsx": 0.1667,
+        "filipino": 0.6667,
         "mf1": 0
       }
     },

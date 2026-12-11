@@ -1,6 +1,36 @@
 {
   "polls": [
     {
+      "id": "poll_t3_1yidrc8_1797001745612",
+      "title": "Who performed best in the Mod Debate",
+      "createdBy": "PickleArtGeek",
+      "date": "2026-12-11",
+      "method": "star",
+      "status": "open",
+      "ballots": 6,
+      "included": false,
+      "reason": "not a class race poll"
+    },
+    {
+      "id": "poll_t3_1yiedxx_1797003769623",
+      "title": "Class 2 Mod Voter Intention Poll (Practical Purpose Poll)",
+      "createdBy": "practicalpurpose",
+      "date": "2026-12-11",
+      "method": "fptp",
+      "status": "open",
+      "ballots": 5,
+      "included": true,
+      "electionId": "class2-2026-12",
+      "pollster": "practicalpurpose",
+      "shares": {
+        "dvwb": 0,
+        "abagel1": 0,
+        "gsx": 0.2,
+        "filipino": 0.8,
+        "mf1": 0
+      }
+    },
+    {
       "id": "poll_t3_1yhp74x_1796925909770",
       "title": "Spinner Insights Class 2 Poll",
       "createdBy": "PickleArtGeek",

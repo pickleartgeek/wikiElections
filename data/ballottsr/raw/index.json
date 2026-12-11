@@ -2,6 +2,16 @@
   "subreddit": "thespinroom",
   "polls": [
     {
+      "id": "poll_t3_1yig89n_1797007870152",
+      "title": "December 2026 Class 2 Mod Election",
+      "status": "open",
+      "createdAt": 1797007870152,
+      "method": "rcv",
+      "isOfficialElection": true,
+      "resultsEmbargoed": false,
+      "file": "polls/poll_t3_1yig89n_1797007870152.json"
+    },
+    {
       "id": "poll_t3_1yiedxx_1797003769623",
       "title": "Class 2 Mod Voter Intention Poll (Practical Purpose Poll)",
       "status": "open",

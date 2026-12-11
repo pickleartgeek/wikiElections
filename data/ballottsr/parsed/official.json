@@ -1,6 +1,57 @@
 {
   "elections": [
     {
+      "id": "poll_t3_1yig89n_1797007870152",
+      "title": "December 2026 Class 2 Mod Election",
+      "createdBy": "PickleArtGeek",
+      "date": "2026-12-11",
+      "method": "rcv",
+      "status": "open",
+      "ballots": 12,
+      "opts": [
+        {
+          "name": "u/Disguised_VW_Beetle",
+          "id": "dvwb",
+          "firstRound": 1
+        },
+        {
+          "name": "u/iowa-orangejuice",
+          "id": "abagel1",
+          "firstRound": 2
+        },
+        {
+          "name": "u/gunsmokexeon",
+          "id": "gsx",
+          "firstRound": 1
+        },
+        {
+          "name": "u/Filipinowonderer2442",
+          "id": "filipino",
+          "firstRound": 6
+        },
+        {
+          "name": "u/Max_flares",
+          "id": "mf1",
+          "firstRound": 2
+        }
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "tallies": {
+            "u/Disguised_VW_Beetle": 1,
+            "u/iowa-orangejuice": 2,
+            "u/gunsmokexeon": 1,
+            "u/Filipinowonderer2442": 6,
+            "u/Max_flares": 2
+          },
+          "exhausted": 0
+        }
+      ],
+      "kind": "race",
+      "resultId": "class2-2026-12"
+    },
+    {
       "id": "poll_t3_1xdggjc_1792768435389",
       "title": "Class 1 Official Mod Election + Ballot Propositions",
       "createdBy": "PickleArtGeek",

@@ -1,0 +1,142 @@
+{
+  "poll": {
+    "id": "poll_t3_1yidrc8_1797001745612",
+    "title": "Who performed best in the Mod Debate",
+    "method": "star",
+    "status": "open",
+    "createdBy": "PickleArtGeek",
+    "official": false
+  },
+  "tables": [
+    {
+      "name": "Overall Results",
+      "rows": [
+        [
+          "Option",
+          "Total Stars",
+          "Share of Max Stars %",
+          "Winner"
+        ],
+        [
+          "u/Disguised_VW_Beetle — Beetle's Spinroom",
+          8,
+          26.67,
+          ""
+        ],
+        [
+          "u/iowa-orangejuice — Unaffiliated",
+          20,
+          66.67,
+          ""
+        ],
+        [
+          "u/gunsmokexeon — Advertising Dianaland Party",
+          9,
+          30,
+          ""
+        ],
+        [
+          "u/Filipinowonderer2442 — The Spinner Party",
+          24,
+          80,
+          ""
+        ],
+        [
+          "u/Max_flares — Montana Independence Party",
+          4,
+          13.33,
+          ""
+        ],
+        [],
+        [
+          "Total ballots cast",
+          6
+        ],
+        [
+          "Method",
+          "STAR"
+        ]
+      ]
+    },
+    {
+      "name": "By Group",
+      "rows": [
+        [
+          "Group",
+          "Ballots Cast",
+          "u/Disguised_VW_Beetle — Beetle's Spinroom Votes",
+          "u/Disguised_VW_Beetle — Beetle's Spinroom %",
+          "u/iowa-orangejuice — Unaffiliated Votes",
+          "u/iowa-orangejuice — Unaffiliated %",
+          "u/gunsmokexeon — Advertising Dianaland Party Votes",
+          "u/gunsmokexeon — Advertising Dianaland Party %",
+          "u/Filipinowonderer2442 — The Spinner Party Votes",
+          "u/Filipinowonderer2442 — The Spinner Party %",
+          "u/Max_flares — Montana Independence Party Votes",
+          "u/Max_flares — Montana Independence Party %",
+          "Winner"
+        ],
+        [
+          5,
+          2,
+          1,
+          30,
+          2,
+          80,
+          1,
+          30,
+          1,
+          70,
+          1,
+          30,
+          "u/iowa-orangejuice — Unaffiliated"
+        ],
+        [
+          6,
+          1,
+          0,
+          20,
+          1,
+          60,
+          0,
+          0,
+          1,
+          100,
+          0,
+          0,
+          "u/Filipinowonderer2442 — The Spinner Party"
+        ],
+        [
+          7,
+          2,
+          0,
+          10,
+          1,
+          60,
+          1,
+          60,
+          2,
+          80,
+          0,
+          10,
+          ""
+        ],
+        [
+          9,
+          1,
+          1,
+          60,
+          1,
+          60,
+          0,
+          0,
+          1,
+          80,
+          0,
+          0,
+          ""
+        ]
+      ]
+    }
+  ]
+}

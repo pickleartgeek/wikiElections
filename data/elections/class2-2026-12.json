@@ -331,6 +331,76 @@
           }
         }
       }
+    },
+    {
+      "id": "bt-1yiedxx",
+      "pollster": "practicalpurpose",
+      "date": "2026-12-11",
+      "sample": 5,
+      "weight": 1,
+      "shares": {
+        "dvwb": 0,
+        "abagel1": 0,
+        "gsx": 0.2,
+        "filipino": 0.8,
+        "mf1": 0
+      },
+      "source": "ballottsr",
+      "sourceId": "poll_t3_1yiedxx_1797003769623",
+      "status": "open",
+      "method": "fptp",
+      "groups": {
+        "2": {
+          "sample": 1,
+          "shares": {
+            "dvwb": 0,
+            "abagel1": 0,
+            "gsx": 1,
+            "filipino": 0,
+            "mf1": 0
+          }
+        },
+        "5": {
+          "sample": 1,
+          "shares": {
+            "dvwb": 0,
+            "abagel1": 0,
+            "gsx": 0,
+            "filipino": 1,
+            "mf1": 0
+          }
+        },
+        "6": {
+          "sample": 1,
+          "shares": {
+            "dvwb": 0,
+            "abagel1": 0,
+            "gsx": 0,
+            "filipino": 1,
+            "mf1": 0
+          }
+        },
+        "7": {
+          "sample": 1,
+          "shares": {
+            "dvwb": 0,
+            "abagel1": 0,
+            "gsx": 0,
+            "filipino": 1,
+            "mf1": 0
+          }
+        },
+        "9": {
+          "sample": 1,
+          "shares": {
+            "dvwb": 0,
+            "abagel1": 0,
+            "gsx": 0,
+            "filipino": 1,
+            "mf1": 0
+          }
+        }
+      }
     }
   ]
 }

@@ -1,9 +1,88 @@
 [
   {
+  "id": "class2-2026-12",
+  "title": "Class 2 December 2026 Election",
+  "date": "2026-12-11",
+  "party": "Regular",
+  "turnout": 0,
+  "precincts_reporting": 0,
+  "precincts_total": 100,
+  "first_round": {
+    "races": {
+      "Class 2 December 2026 First Round": {
+        "1": {
+          "dvwb": 0,
+          "abagel1": 0,
+          "gsx": 0,
+          "filipino": 0,
+          "mf1": 0,
+        },
+        "2": {
+          "dvwb": 0,
+          "abagel1": 0,
+          "gsx": 0,
+          "filipino": 0,
+          "mf1": 0,
+        },
+        "3": {
+          "dvwb": 0,
+          "abagel1": 0,
+          "gsx": 0,
+          "filipino": 0,
+          "mf1": 0,
+        },
+        "4": {
+          "dvwb": 0,
+          "abagel1": 0,
+          "gsx": 0,
+          "filipino": 0,
+          "mf1": 0,
+        },
+        "5": {
+          "dvwb": 0,
+          "abagel1": 0,
+          "gsx": 0,
+          "filipino": 0,
+          "mf1": 0,
+        },
+        "6": {
+          "dvwb": 0,
+          "abagel1": 0,
+          "gsx": 0,
+          "filipino": 0,
+          "mf1": 0,
+        },
+        "7": {
+          "dvwb": 0,
+          "abagel1": 0,
+          "gsx": 0,
+          "filipino": 0,
+          "mf1": 0,
+        },
+        "8": {
+          "dvwb": 0,
+          "abagel1": 0,
+          "gsx": 0,
+          "filipino": 0,
+          "mf1": 0,
+        },
+        "9": {
+          "dvwb": 0,
+          "abagel1": 0,
+          "gsx": 0,
+          "filipino": 0,
+          "mf1": 0,
+        }
+      }
+    },
+    "race_calls": {}
+    }
+  },
+  {
   "id": "class2-2026-10",
   "title": "Class 2 October 2026 Special Election",
   "date": "2026-10-23",
-  "party": "Regular",
+  "party": "Special",
   "turnout": 1.4,
   "precincts_reporting": 95,
   "precincts_total": 100,
@@ -57,7 +136,9 @@
         }
       }
     },
-    "race_calls": {}
+    "race_calls": {
+      "winner": "tmf"
+    }
     }
   },
   {

@@ -137,12 +137,14 @@
       }
     },
     "race_calls": {
-      "winners": [
-        "tmf"
-      ]
-    }
-    }
-  },
+        "Class 2 October 2026 First Round": {
+          "status": "winner",
+          "winners": [
+            "tmf"
+          ]
+        }
+      }
+    },
   {
   "id": "class1-2026-10",
   "title": "Class 1 October 2026 Election",

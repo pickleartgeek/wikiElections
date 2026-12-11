@@ -2,6 +2,26 @@
   "subreddit": "thespinroom",
   "polls": [
     {
+      "id": "poll_t3_1yiedxx_1797003769623",
+      "title": "Class 2 Mod Voter Intention Poll (Practical Purpose Poll)",
+      "status": "open",
+      "createdAt": 1797003769623,
+      "method": "fptp",
+      "isOfficialElection": false,
+      "resultsEmbargoed": false,
+      "file": "polls/poll_t3_1yiedxx_1797003769623.json"
+    },
+    {
+      "id": "poll_t3_1yidrc8_1797001745612",
+      "title": "Who performed best in the Mod Debate",
+      "status": "open",
+      "createdAt": 1797001745612,
+      "method": "star",
+      "isOfficialElection": false,
+      "resultsEmbargoed": false,
+      "file": "polls/poll_t3_1yidrc8_1797001745612.json"
+    },
+    {
       "id": "poll_t3_1yhp74x_1796925909770",
       "title": "Spinner Insights Class 2 Poll",
       "status": "open",

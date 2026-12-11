@@ -6,15 +6,15 @@
   ],
   "activePollsId": "class2-2026-12",
   "banner": {
-    "eyebrow": "ELECTION SEASON",
+    "eyebrow": "TSR ELECTS: Class 2 December 2026",
     "headline": "The December 2026 Class 2 Mod Election is underway",
-    "subtext": "Follow the polling average and see who's running.",
-    "link": "elects"
+    "subtext": "Open the Wall to see live results coming in.",
+    "link": "elects/wall?=class2-2026-12"
   },
   "liveBox": {
-    "label": "CAMPAIGN: December 2026 Class 2 Mod Election",
-    "text": "Polling average and candidate tracker.",
-    "link": "elects"
+    "label": "VOTING: December 2026 Class 2 Mod Election",
+    "text": "Open the Magic Wall to experience Election period at wikiElections, in the best way possible.",
+    "link": "elects/wall?=class2-2026-12"
   },
   "offCycle": {
     "headline": "No elections currently underway",

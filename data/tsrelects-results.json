@@ -76,7 +76,12 @@
         }
       }
     },
-    "race_calls": {}
+    "race_calls": {
+      "status": "runoff"
+      "winners": [
+        filipino
+      ]
+    }
     }
   },
   {

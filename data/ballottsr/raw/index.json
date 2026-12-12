@@ -2,6 +2,16 @@
   "subreddit": "thespinroom",
   "polls": [
     {
+      "id": "poll_t3_1yj38xx_1797080254207",
+      "title": "Who did you rank 2nd in the Moderator 2 Elections?",
+      "status": "open",
+      "createdAt": 1797080254207,
+      "method": "fptp",
+      "isOfficialElection": false,
+      "resultsEmbargoed": false,
+      "file": "polls/poll_t3_1yj38xx_1797080254207.json"
+    },
+    {
       "id": "poll_t3_1yig89n_1797007870152",
       "title": "December 2026 Class 2 Mod Election",
       "status": "open",

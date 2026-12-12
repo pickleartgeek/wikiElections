@@ -1,0 +1,142 @@
+{
+  "poll": {
+    "id": "poll_t3_1yj38xx_1797080254207",
+    "title": "Who did you rank 2nd in the Moderator 2 Elections?",
+    "method": "fptp",
+    "status": "open",
+    "createdBy": "Filipinowonderer2442",
+    "official": false
+  },
+  "tables": [
+    {
+      "name": "Overall Results",
+      "rows": [
+        [
+          "Option",
+          "Votes",
+          "Vote Share %",
+          "Winner"
+        ],
+        [
+          "Filipinowonderer2442",
+          0,
+          0,
+          ""
+        ],
+        [
+          "Disguised VW Beetle",
+          2,
+          33.33,
+          ""
+        ],
+        [
+          "iowa-orangejuice",
+          2,
+          33.33,
+          ""
+        ],
+        [
+          "MaxFlares",
+          0,
+          0,
+          ""
+        ],
+        [
+          "gunsmokexeon",
+          2,
+          33.33,
+          ""
+        ],
+        [],
+        [
+          "Total ballots cast",
+          6
+        ],
+        [
+          "Method",
+          "FPTP"
+        ]
+      ]
+    },
+    {
+      "name": "By Group",
+      "rows": [
+        [
+          "Group",
+          "Ballots Cast",
+          "Filipinowonderer2442 Votes",
+          "Filipinowonderer2442 %",
+          "Disguised VW Beetle Votes",
+          "Disguised VW Beetle %",
+          "iowa-orangejuice Votes",
+          "iowa-orangejuice %",
+          "MaxFlares Votes",
+          "MaxFlares %",
+          "gunsmokexeon Votes",
+          "gunsmokexeon %",
+          "Winner"
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          1,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "Disguised VW Beetle"
+        ],
+        [
+          5,
+          2,
+          0,
+          0,
+          1,
+          50,
+          1,
+          50,
+          0,
+          0,
+          0,
+          0,
+          ""
+        ],
+        [
+          6,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          100,
+          "gunsmokexeon"
+        ],
+        [
+          7,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          50,
+          0,
+          0,
+          1,
+          50,
+          ""
+        ]
+      ]
+    }
+  ]
+}

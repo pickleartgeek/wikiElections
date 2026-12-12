@@ -1,13 +1,24 @@
 {
   "polls": [
     {
+      "id": "poll_t3_1yj38xx_1797080254207",
+      "title": "Who did you rank 2nd in the Moderator 2 Elections?",
+      "createdBy": "Filipinowonderer2442",
+      "date": "2026-12-12",
+      "method": "fptp",
+      "status": "open",
+      "ballots": 6,
+      "included": false,
+      "reason": "not a class race poll"
+    },
+    {
       "id": "poll_t3_1yidrc8_1797001745612",
       "title": "Who performed best in the Mod Debate",
       "createdBy": "PickleArtGeek",
       "date": "2026-12-11",
       "method": "star",
       "status": "open",
-      "ballots": 7,
+      "ballots": 8,
       "included": false,
       "reason": "not a class race poll"
     },
@@ -17,7 +28,7 @@
       "createdBy": "practicalpurpose",
       "date": "2026-12-11",
       "method": "fptp",
-      "status": "open",
+      "status": "closed",
       "ballots": 6,
       "included": true,
       "electionId": "class2-2026-12",

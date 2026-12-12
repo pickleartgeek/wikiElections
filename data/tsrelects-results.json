@@ -5,8 +5,8 @@
   "description": "Incumbent moderator JungleJumpersfan has decided to drop out of the election last minute, leaving a close race between TSP nominee Fillipinowonderer and independent iowa-orangejuice amid a crowded field.",
   "date": "2026-12-11",
   "party": "Regular",
-  "turnout": 0.7,
-  "precincts_reporting": 65,
+  "turnout": 1.1,
+  "precincts_reporting": 85,
   "precincts_total": 100,
   "first_round": {
     "races": {
@@ -20,7 +20,7 @@
         },
         "2": {
           "dvwb": 0,
-          "abagel1": 0,
+          "abagel1": 2,
           "gsx": 1,
           "filipino": 0,
           "mf1": 0
@@ -47,14 +47,14 @@
           "mf1": 0
         },
         "6": {
-          "dvwb": 1,
+          "dvwb": 2,
           "abagel1": 0,
           "gsx": 0,
           "filipino": 1,
           "mf1": 0
         },
         "7": {
-          "dvwb": 0,
+          "dvwb": 1,
           "abagel1": 2,
           "gsx": 0,
           "filipino": 1,

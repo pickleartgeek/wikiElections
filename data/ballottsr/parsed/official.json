@@ -7,17 +7,17 @@
       "date": "2026-12-11",
       "method": "rcv",
       "status": "open",
-      "ballots": 12,
+      "ballots": 21,
       "opts": [
         {
           "name": "u/Disguised_VW_Beetle",
           "id": "dvwb",
-          "firstRound": 1
+          "firstRound": 5
         },
         {
           "name": "u/iowa-orangejuice",
           "id": "abagel1",
-          "firstRound": 2
+          "firstRound": 5
         },
         {
           "name": "u/gunsmokexeon",
@@ -27,7 +27,7 @@
         {
           "name": "u/Filipinowonderer2442",
           "id": "filipino",
-          "firstRound": 6
+          "firstRound": 8
         },
         {
           "name": "u/Max_flares",
@@ -39,10 +39,10 @@
         {
           "round": 1,
           "tallies": {
-            "u/Disguised_VW_Beetle": 1,
-            "u/iowa-orangejuice": 2,
+            "u/Disguised_VW_Beetle": 5,
+            "u/iowa-orangejuice": 5,
             "u/gunsmokexeon": 1,
-            "u/Filipinowonderer2442": 6,
+            "u/Filipinowonderer2442": 8,
             "u/Max_flares": 2
           },
           "exhausted": 0

@@ -19,38 +19,38 @@
         ],
         [
           "u/Disguised_VW_Beetle — Beetle's Spinroom",
-          1,
-          8.33,
+          5,
+          23.81,
           ""
         ],
         [
           "u/iowa-orangejuice — Unaffiliated",
-          2,
-          16.67,
+          5,
+          23.81,
           ""
         ],
         [
           "u/gunsmokexeon — Advertising Dianaland Party",
           1,
-          8.33,
+          4.76,
           ""
         ],
         [
           "u/Filipinowonderer2442 — The Spinner Party",
-          6,
-          50,
+          8,
+          38.1,
           ""
         ],
         [
           "u/Max_flares — Montana Independence Party",
           2,
-          16.67,
+          9.52,
           ""
         ],
         [],
         [
           "Total ballots cast",
-          12
+          21
         ],
         [
           "Method",
@@ -78,7 +78,24 @@
         ],
         [
           2,
+          3,
+          0,
+          0,
+          2,
+          66.67,
           1,
+          33.33,
+          0,
+          0,
+          0,
+          0,
+          "u/iowa-orangejuice — Unaffiliated"
+        ],
+        [
+          3,
+          1,
+          0,
+          0,
           0,
           0,
           0,
@@ -87,9 +104,7 @@
           100,
           0,
           0,
-          0,
-          0,
-          "u/gunsmokexeon — Advertising Dianaland Party"
+          "u/Filipinowonderer2442 — The Spinner Party"
         ],
         [
           4,
@@ -108,14 +123,14 @@
         ],
         [
           5,
-          2,
+          3,
           0,
           0,
           0,
           0,
           0,
           0,
-          2,
+          3,
           100,
           0,
           0,
@@ -123,48 +138,48 @@
         ],
         [
           6,
+          3,
           2,
-          1,
-          50,
+          66.67,
           0,
           0,
           0,
           0,
           1,
-          50,
+          33.33,
           0,
           0,
-          ""
+          "u/Disguised_VW_Beetle — Beetle's Spinroom"
         ],
         [
           7,
+          4,
+          1,
+          25,
           2,
-          0,
-          0,
-          1,
           50,
           0,
           0,
           1,
-          50,
+          25,
           0,
           0,
-          ""
+          "u/iowa-orangejuice — Unaffiliated"
         ],
         [
           8,
+          4,
           2,
+          50,
+          1,
+          25,
+          0,
+          0,
           0,
           0,
           1,
-          50,
-          0,
-          0,
-          0,
-          0,
-          1,
-          50,
-          ""
+          25,
+          "u/Disguised_VW_Beetle — Beetle's Spinroom"
         ],
         [
           9,
@@ -200,144 +215,144 @@
           "The People's Veto Override Amendment",
           "u/practicalpurpose",
           "Yes",
-          7,
-          77.78,
-          9
+          15,
+          78.95,
+          19
         ],
         [
           "63",
           "The People's Veto Override Amendment",
           "u/practicalpurpose",
           "No",
-          2,
-          22.22,
-          9
-        ],
-        [
-          "65",
-          "The Egg Prop (Meme)",
-          "u/iowa-orangejuice",
-          "Yes",
-          7,
-          77.78,
-          9
-        ],
-        [
-          "65",
-          "The Egg Prop (Meme)",
-          "u/iowa-orangejuice",
-          "No",
-          2,
-          22.22,
-          9
-        ],
-        [
-          "66",
-          "The Candidate Identification Act (CIA)",
-          "u/JungleJumpersfan",
-          "Yes",
-          8,
-          80,
-          10
-        ],
-        [
-          "66",
-          "The Candidate Identification Act (CIA)",
-          "u/JungleJumpersfan",
-          "No",
-          2,
-          20,
-          10
-        ],
-        [
-          "67",
-          "BCConservative State Religion Act (Meme)",
-          "u/Nazibol1234",
-          "Yes",
           4,
-          40,
-          10
+          21.05,
+          19
         ],
         [
-          "67",
-          "BCConservative State Religion Act (Meme)",
-          "u/Nazibol1234",
-          "No",
-          6,
-          60,
-          10
-        ],
-        [
-          "68",
-          "International Mock Elections Proposal",
-          "u/eireannleft",
+          "65",
+          "The Egg Prop (Meme)",
+          "u/iowa-orangejuice",
           "Yes",
-          7,
-          70,
-          10
+          15,
+          78.95,
+          19
         ],
         [
-          "68",
-          "International Mock Elections Proposal",
-          "u/eireannleft",
+          "65",
+          "The Egg Prop (Meme)",
+          "u/iowa-orangejuice",
+          "No",
+          4,
+          21.05,
+          19
+        ],
+        [
+          "66",
+          "The Candidate Identification Act (CIA)",
+          "u/JungleJumpersfan",
+          "Yes",
+          17,
+          85,
+          20
+        ],
+        [
+          "66",
+          "The Candidate Identification Act (CIA)",
+          "u/JungleJumpersfan",
           "No",
           3,
-          30,
-          10
+          15,
+          20
         ],
         [
-          "69",
-          "National Anthem Recognition",
-          "u/Worth-Cupcake-1714",
+          "67",
+          "BCConservative State Religion Act (Meme)",
+          "u/Nazibol1234",
           "Yes",
-          8,
-          80,
-          10
-        ],
-        [
-          "69",
-          "National Anthem Recognition",
-          "u/Worth-Cupcake-1714",
-          "No",
-          2,
-          20,
-          10
-        ],
-        [
-          "70",
-          "Coin Toss Amendment",
-          "u/practicalpurpose",
-          "Yes",
-          2,
-          20,
-          10
-        ],
-        [
-          "70",
-          "Coin Toss Amendment",
-          "u/practicalpurpose",
-          "No",
-          8,
-          80,
-          10
-        ],
-        [
-          "71",
-          "Reforming Our Elections Act",
-          "u/PickleArtGeek",
-          "Yes",
-          4,
-          44.44,
-          9
-        ],
-        [
-          "71",
-          "Reforming Our Elections Act",
-          "u/PickleArtGeek",
-          "No",
           5,
-          55.56,
-          9
+          25,
+          20
+        ],
+        [
+          "67",
+          "BCConservative State Religion Act (Meme)",
+          "u/Nazibol1234",
+          "No",
+          15,
+          75,
+          20
+        ],
+        [
+          "68",
+          "International Mock Elections Proposal",
+          "u/eireannleft",
+          "Yes",
+          14,
+          70,
+          20
+        ],
+        [
+          "68",
+          "International Mock Elections Proposal",
+          "u/eireannleft",
+          "No",
+          6,
+          30,
+          20
+        ],
+        [
+          "69",
+          "National Anthem Recognition",
+          "u/Worth-Cupcake-1714",
+          "Yes",
+          13,
+          68.42,
+          19
+        ],
+        [
+          "69",
+          "National Anthem Recognition",
+          "u/Worth-Cupcake-1714",
+          "No",
+          6,
+          31.58,
+          19
+        ],
+        [
+          "70",
+          "Coin Toss Amendment",
+          "u/practicalpurpose",
+          "Yes",
+          9,
+          45,
+          20
+        ],
+        [
+          "70",
+          "Coin Toss Amendment",
+          "u/practicalpurpose",
+          "No",
+          11,
+          55,
+          20
+        ],
+        [
+          "71",
+          "Reforming Our Elections Act",
+          "u/PickleArtGeek",
+          "Yes",
+          9,
+          50,
+          18
+        ],
+        [
+          "71",
+          "Reforming Our Elections Act",
+          "u/PickleArtGeek",
+          "No",
+          9,
+          50,
+          18
         ]
       ]
     },

@@ -13,6 +13,6 @@
     "class1-2026-10: MISMATCH oc1: ballottsr 4 vs site 13; dvwb: ballottsr 1 vs site 5",
     "class2-2026-10: first-round totals match tsrelects-results.json",
     "class1-2026-10: first-round totals match tsrelects-results.json",
-    "class2-2026-12: MISMATCH dvwb: ballottsr 1 vs site 0; abagel1: ballottsr 2 vs site 0; gsx: ballottsr 1 vs site 0; filipino: ballottsr 6 vs site 0; mf1: ballottsr 2 vs site 0"
+    "class2-2026-12: MISMATCH dvwb: ballottsr 5 vs site 3; abagel1: ballottsr 5 vs site 3"
   ]
 }

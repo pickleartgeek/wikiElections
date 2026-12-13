@@ -7,7 +7,7 @@
       "date": "2026-12-11",
       "method": "rcv",
       "status": "open",
-      "ballots": 21,
+      "ballots": 22,
       "opts": [
         {
           "name": "u/Disguised_VW_Beetle",
@@ -22,7 +22,7 @@
         {
           "name": "u/gunsmokexeon",
           "id": "gsx",
-          "firstRound": 1
+          "firstRound": 2
         },
         {
           "name": "u/Filipinowonderer2442",
@@ -41,7 +41,7 @@
           "tallies": {
             "u/Disguised_VW_Beetle": 5,
             "u/iowa-orangejuice": 5,
-            "u/gunsmokexeon": 1,
+            "u/gunsmokexeon": 2,
             "u/Filipinowonderer2442": 8,
             "u/Max_flares": 2
           },

@@ -6,8 +6,8 @@
       "createdBy": "Filipinowonderer2442",
       "date": "2026-12-12",
       "method": "fptp",
-      "status": "open",
-      "ballots": 12,
+      "status": "closed",
+      "ballots": 13,
       "included": false,
       "reason": "not a class race poll"
     },

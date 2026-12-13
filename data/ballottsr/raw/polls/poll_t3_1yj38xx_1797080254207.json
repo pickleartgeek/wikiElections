@@ -3,7 +3,7 @@
     "id": "poll_t3_1yj38xx_1797080254207",
     "title": "Who did you rank 2nd in the Moderator 2 Elections?",
     "method": "fptp",
-    "status": "open",
+    "status": "closed",
     "createdBy": "Filipinowonderer2442",
     "official": false
   },
@@ -19,21 +19,21 @@
         ],
         [
           "Filipinowonderer2442",
-          0,
-          0,
+          1,
+          7.69,
           ""
         ],
         [
           "Disguised VW Beetle",
           4,
-          33.33,
+          30.77,
           ""
         ],
         [
           "iowa-orangejuice",
           6,
-          50,
-          ""
+          46.15,
+          "Winner"
         ],
         [
           "MaxFlares",
@@ -44,13 +44,13 @@
         [
           "gunsmokexeon",
           2,
-          16.67,
+          15.38,
           ""
         ],
         [],
         [
           "Total ballots cast",
-          12
+          13
         ],
         [
           "Method",
@@ -168,18 +168,18 @@
         ],
         [
           8,
+          2,
           1,
-          0,
-          0,
+          50,
           0,
           0,
           1,
-          100,
+          50,
           0,
           0,
           0,
           0,
-          "iowa-orangejuice"
+          ""
         ]
       ]
     }

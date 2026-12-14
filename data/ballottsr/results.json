@@ -15,8 +15,8 @@
           "December 2026 Class 2 First Round": {
             "2": {
               "dvwb": 0,
-              "abagel1": 2,
-              "gsx": 1,
+              "abagel1": 3,
+              "gsx": 0,
               "filipino": 0,
               "mf1": 0
             },
@@ -29,10 +29,10 @@
             },
             "4": {
               "dvwb": 0,
-              "abagel1": 0,
+              "abagel1": 1,
               "gsx": 0,
               "filipino": 0,
-              "mf1": 1
+              "mf1": 0
             },
             "5": {
               "dvwb": 0,
@@ -42,25 +42,25 @@
               "mf1": 0
             },
             "6": {
-              "dvwb": 2,
-              "abagel1": 0,
-              "gsx": 0,
-              "filipino": 1,
-              "mf1": 0
-            },
-            "7": {
-              "dvwb": 1,
+              "dvwb": 0,
               "abagel1": 2,
               "gsx": 0,
               "filipino": 1,
               "mf1": 0
             },
+            "7": {
+              "dvwb": 0,
+              "abagel1": 3,
+              "gsx": 0,
+              "filipino": 1,
+              "mf1": 0
+            },
             "8": {
-              "dvwb": 2,
-              "abagel1": 1,
-              "gsx": 1,
+              "dvwb": 0,
+              "abagel1": 5,
+              "gsx": 0,
               "filipino": 0,
-              "mf1": 1
+              "mf1": 0
             },
             "9": {
               "dvwb": 0,

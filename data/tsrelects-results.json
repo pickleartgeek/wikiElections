@@ -2,11 +2,11 @@
   {
   "id": "class2-2026-12",
   "title": "Class 2 December 2026 Election",
-  "description": "Incumbent moderator JungleJumpersfan has decided to drop out of the election last minute, leaving a close race between TSP nominee Fillipinowonderer and independent iowa-orangejuice amid a crowded field.",
+  "description": "Independent candidate iowa-orangejuice triumphed over TSP nominee Fillipinowonderer in a ranked-choice voting upset.",
   "date": "2026-12-11",
   "party": "Regular",
-  "turnout": 1.1,
-  "precincts_reporting": 85,
+  "turnout": 1.2,
+  "precincts_reporting": 100,
   "precincts_total": 100,
   "first_round": {
     "races": {
@@ -77,9 +77,9 @@
       }
     },
     "race_calls": {
-      "status": "runoff",
+      "status": "winner",
       "winners": [
-        "filipino"
+        "abagel1"
       ]
     }
     }
